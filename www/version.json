@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "releaseNotes": "Classic Standard + FURY mode, Special Boss Mechanics, Combo & Fever Mode, Dynamic Weather & Wind, Ghost Best Shot, and Achievements.",
+  "version": "1.0.1",
+  "releaseNotes": "Auto-landscape mode for Android APK and mobile browsers, rotate-to-landscape prompt, plus Classic Standard + FURY mode, Special Boss Mechanics, Combo & Fever Mode, Dynamic Weather & Wind, Ghost Best Shot, and Achievements.",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-23"
 }

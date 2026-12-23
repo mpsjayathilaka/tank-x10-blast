@@ -5049,7 +5049,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.0.1';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
@@ -5114,6 +5114,185 @@ btnFury.onclick = () => {
   }
 
   setTimeout(checkForUpdate, 1800);
+})();
+</script>
+
+<!-- Mobile Auto-Landscape Support & Portrait Rotate Overlay -->
+<style>
+  #rotateOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(6, 11, 22, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  @media (orientation: portrait) and (max-width: 900px) and (pointer: coarse) {
+    #rotateOverlay:not(.dismissed) {
+      display: flex;
+    }
+  }
+  .rotate-card {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+    border: 1.5px solid rgba(251, 191, 36, 0.35);
+    border-radius: 24px;
+    padding: 26px 22px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .rotate-icon-wrap {
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fbbf24;
+  }
+  .rotate-phone-svg {
+    width: 48px;
+    height: 48px;
+    animation: phoneTiltLandscape 2.2s ease-in-out infinite;
+  }
+  @keyframes phoneTiltLandscape {
+    0%, 18% { transform: rotate(0deg); }
+    45%, 72% { transform: rotate(-90deg); }
+    92%, 100% { transform: rotate(0deg); }
+  }
+  .rotate-card h2 {
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0;
+    background: linear-gradient(90deg, #ffffff, #fde68a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .rotate-card p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.45;
+    margin: 0;
+  }
+  #btnSwitchLandscape {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    margin-top: 4px;
+  }
+  #btnContinuePortrait {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 16px;
+    cursor: pointer;
+    margin-top: 2px;
+  }
+  #btnContinuePortrait:active {
+    transform: scale(0.96);
+    color: #f8fafc;
+  }
+</style>
+<div id="rotateOverlay" role="dialog" aria-modal="true" aria-labelledby="rotateHeading">
+  <div class="rotate-card">
+    <div class="rotate-icon-wrap">
+      <svg class="rotate-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+        <line x1="10.5" y1="18.2" x2="13.5" y2="18.2"/>
+        <path d="M19.5 6.5a7.5 7.5 0 0 1 1.8 5.2" stroke="#38bdf8" stroke-width="1.8"/>
+        <polyline points="20.2 9.6 21.3 11.7 23 10.1" stroke="#38bdf8" stroke-width="1.8"/>
+      </svg>
+    </div>
+    <h2 id="rotateHeading">Rotate to Landscape</h2>
+    <p>Turn your phone sideways for the best widescreen Tank &times;10 Blast battlefield.</p>
+    <button class="btn-3d btn-gold" id="btnSwitchLandscape" type="button">Switch to Landscape</button>
+    <button id="btnContinuePortrait" type="button">Continue Anyway</button>
+  </div>
+</div>
+<script>
+(function() {
+  let firstTouchTried = false;
+
+  async function requestLandscapeMode() {
+    try {
+      const root = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (root.requestFullscreen) {
+          await root.requestFullscreen().catch(() => {});
+        } else if (root.webkitRequestFullscreen) {
+          root.webkitRequestFullscreen();
+        }
+      }
+    } catch (_) {}
+    try {
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        await screen.orientation.lock('landscape').catch(() => {});
+      }
+    } catch (_) {}
+    try {
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
+    } catch (_) {}
+  }
+
+  function isTouchDevice(e) {
+    if (e && e.pointerType === 'touch') return true;
+    try {
+      return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  window.addEventListener('pointerdown', (e) => {
+    if (firstTouchTried || !isTouchDevice(e)) return;
+    if (e.target && e.target.closest && e.target.closest('#btnContinuePortrait')) return;
+    firstTouchTried = true;
+    requestLandscapeMode();
+  }, { passive: true });
+
+  const switchBtn = document.getElementById('btnSwitchLandscape');
+  const continueBtn = document.getElementById('btnContinuePortrait');
+  const rotateOverlay = document.getElementById('rotateOverlay');
+
+  if (switchBtn) {
+    switchBtn.addEventListener('click', () => {
+      requestLandscapeMode();
+    });
+  }
+  if (continueBtn && rotateOverlay) {
+    continueBtn.addEventListener('click', () => {
+      rotateOverlay.classList.add('dismissed');
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
+
+  function triggerResize() {
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
+  }
+  window.addEventListener('orientationchange', triggerResize);
+  try {
+    if (screen.orientation && typeof screen.orientation.addEventListener === 'function') {
+      screen.orientation.addEventListener('change', triggerResize);
+    }
+  } catch (_) {}
 })();
 </script>
 

@@ -67,6 +67,29 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Lock MainActivity to sensorLandscape in AndroidManifest.xml
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifestPath = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(manifestPath, "utf8");
+            const activityRe = /<activity\b[^>]*android:name="[^"]*\.MainActivity"[^>]*>/;
+            const match = xml.match(activityRe);
+            if (!match) {
+              console.error("Could not find MainActivity in AndroidManifest.xml");
+              process.exit(1);
+            }
+            let tag = match[0];
+            if (/android:screenOrientation="[^"]*"/.test(tag)) {
+              tag = tag.replace(/android:screenOrientation="[^"]*"/, "android:screenOrientation=\"sensorLandscape\"");
+            } else {
+              tag = tag.replace(/<activity\b/, "<activity\n            android:screenOrientation=\"sensorLandscape\"");
+            }
+            xml = xml.replace(activityRe, () => tag);
+            fs.writeFileSync(manifestPath, xml, "utf8");
+            console.log("Patched MainActivity:\n" + tag);
+          '
+
       - name: Build Debug APK
         working-directory: android
         run: |
