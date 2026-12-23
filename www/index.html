@@ -1264,198 +1264,480 @@
     flex-direction: column;
     gap: 10px;
   }
+  .garage-lbl-short { display: none; }
 
   /* =========================================================================
-     MOBILE LANDSCAPE ZERO-SCROLL 2-COLUMN LOBBY & SLIM GAMEPLAY HUD
-     Targets 800x360, 844x390, 915x412 and all compact landscape viewports
+     CLASH / BRAWL-STYLE GLOSSY ARCADE LANDSCAPE LOBBY & SLIM GAMEPLAY HUD
+     Open scenic battlefield center · Zero scroll on 800x360 / 844x390 / 915x412
      ========================================================================= */
   @media (orientation: landscape) and (max-height: 540px) {
     #lobbyShell {
-      background: linear-gradient(180deg, rgba(6, 11, 22, 0.62) 0%, rgba(11, 18, 34, 0.14) 36%, rgba(6, 11, 22, 0.66) 100%);
+      background: linear-gradient(180deg, rgba(6, 11, 22, 0.52) 0%, rgba(11, 18, 34, 0.16) 36%, rgba(6, 11, 22, 0.64) 100%);
     }
+    /* Open Center Canvas on Home: vibrant desert canyon shines completely unobstructed! */
     #lobbyShell.home-active {
-      background: radial-gradient(ellipse at 50% 48%, rgba(6, 11, 22, 0.08) 0%, rgba(6, 11, 22, 0.56) 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(6, 11, 22, 0.18) 0%,
+        rgba(6, 11, 22, 0.0) 20%,
+        rgba(6, 11, 22, 0.0) 72%,
+        rgba(6, 11, 22, 0.42) 100%
+      );
     }
 
-    /* Slim Top HUD Bar (~40px) */
+    /* Slim Top Bar (~40px): right-aligned glossy beveled pills on Home */
     .lobby-header {
       height: 40px;
       min-height: 40px;
-      padding: 4px max(12px, var(--safe-right)) 4px max(12px, var(--safe-left));
-      background: linear-gradient(180deg, rgba(7, 12, 24, 0.86), rgba(7, 12, 24, 0.28));
+      padding: 5px max(12px, var(--safe-right)) 3px max(12px, var(--safe-left));
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.82), rgba(7, 12, 24, 0.2));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+    #lobbyShell.home-active .lobby-header {
+      justify-content: flex-end;
+      gap: 7px;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    /* Beveled Slate-Blue Rank Pill */
     .rank-chip {
-      height: 30px;
+      height: 31px;
       padding: 2px 11px 2px 4px;
       gap: 6px;
-      background: rgba(11, 18, 34, 0.86);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #475569 0%, #273752 54%, #172136 100%);
+      border: 2px solid #090f1d;
+      box-shadow: 0 3px 0 #060a14, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(186, 230, 253, 0.42);
     }
     .rank-avatar {
-      width: 22px;
-      height: 22px;
-      font-size: 12px;
+      width: 21px;
+      height: 21px;
+      font-size: 11px;
+      border: 1.5px solid #451a03;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
     }
     .rank-text {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       line-height: 1;
     }
-    .rank-title { font-size: 11px; letter-spacing: 0.5px; }
-    .rank-stars { font-size: 11px; color: #f8fafc; }
-
-    .resource-row { gap: 6px; }
-    .coin-pill {
-      height: 30px;
-      padding: 2px 5px 2px 10px;
-      font-size: 12px;
-      gap: 6px;
+    .rank-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fde68a;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1.5px 0 #090f1d;
     }
-    .coin-plus { width: 20px; height: 20px; font-size: 14px; }
+    .rank-stars {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1.5px 0 #090f1d;
+    }
+
+    .resource-row { gap: 7px; }
+    /* Glossy Gold Coins Pill */
+    .coin-pill {
+      height: 31px;
+      padding: 2px 4px 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      gap: 6px;
+      color: #ffffff;
+      text-shadow: 0 1.5px 0 #451a03;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 52%, #b45309 100%);
+      border: 2px solid #451a03;
+      box-shadow: 0 3px 0 #451a03, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+    }
+    .coin-plus {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      border: 1.5px solid #14532d;
+      background: linear-gradient(180deg, #86efac, #22c55e 60%, #15803d);
+      color: #ffffff;
+      font-size: 14px;
+      text-shadow: 0 1px 0 #14532d;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    /* Square Rounded Gear Settings Button */
     .lobby-header .icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 31px;
+      height: 31px;
       border-radius: 10px;
       font-size: 13px;
+      color: #e2e8f0;
+      background: linear-gradient(180deg, #64748b 0%, #334155 55%, #1e293b 100%);
+      border: 2px solid #090f1d;
+      box-shadow: 0 3px 0 #060a14, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.35);
     }
 
     /* Middle Body */
     .lobby-body {
-      padding: 6px max(16px, var(--safe-right)) 6px max(16px, var(--safe-left));
+      padding: 6px max(14px, var(--safe-right)) 6px max(14px, var(--safe-left));
       justify-content: flex-start;
     }
     #lobbyShell.home-active .lobby-body {
       overflow: hidden;
-      justify-content: center;
-      padding: 4px max(18px, var(--safe-right)) 4px max(18px, var(--safe-left));
+      padding: 0 max(14px, var(--safe-right)) 5px max(14px, var(--safe-left));
+      justify-content: flex-end;
+      pointer-events: none;
     }
     .tab-pane {
-      max-width: min(860px, 100%);
+      max-width: min(880px, 100%);
     }
 
-    /* 2-Column Floating Home Lobby */
+    /* HOME TAB: Open Center + Top-Left Tilted Logo + Bottom-Left Quick Row + Bottom-Right Play Cluster */
     #tab-home {
-      justify-content: center;
-      flex: 0 1 auto;
+      max-width: 100%;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+      animation: none;
     }
     .home-hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr);
-      align-items: center;
-      gap: clamp(12px, 2.6vw, 24px);
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
       width: 100%;
-      flex: 0 1 auto;
+      flex: 0 0 auto;
+      pointer-events: none;
     }
     .home-col-left {
+      display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      gap: 9px;
-      min-width: 0;
+      gap: 0;
+      pointer-events: none;
     }
+
+    /* Top-Left Slightly Tilted 3D Glossy Gold Arcade Logo (no box behind it!) */
     .hero-brand {
+      position: absolute;
+      top: 12px;
+      left: max(14px, var(--safe-left));
+      z-index: 28;
       text-align: left;
-      margin-top: 0;
-      width: 100%;
+      margin: 0;
+      width: auto;
+      pointer-events: none;
+      transform: rotate(-2.4deg);
+      transform-origin: left center;
     }
-    .brand-pill {
-      font-size: 9.5px;
-      letter-spacing: 0.9px;
-      padding: 3px 10px;
-      margin-bottom: 4px;
+    .hero-brand .brand-pill,
+    .hero-brand .hero-sub {
+      display: none;
     }
     .hero-title {
-      font-size: clamp(24px, 4.1vw, 35px);
-      line-height: 1.02;
-      letter-spacing: 0.6px;
+      position: relative;
+      display: inline-block;
+      font-size: clamp(22px, 3.6vw, 32px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.7px;
+      padding: 2px 14px 4px 3px;
+      /* Base layer: crisp thick dark outline + hard 3D brown extrusion */
+      background: none;
+      -webkit-background-clip: border-box;
+      color: #241003;
+      -webkit-text-fill-color: #241003;
+      -webkit-text-stroke: 5px #1e0d03;
+      text-shadow: 0 3px 0 #3d1803, 0 5px 0 #1c0a02, 0 8px 14px rgba(0, 0, 0, 0.55);
+      filter: none;
     }
-    .hero-sub {
-      font-size: 11px;
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #f1f5f9;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+    .hero-title::before {
+      /* Top layer: glossy white-to-gold-to-orange inner fill */
+      content: attr(data-text);
+      position: absolute;
+      inset: 2px 14px 4px 3px;
+      z-index: 2;
+      -webkit-text-stroke: 0 transparent;
+      text-shadow: none;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 34%, #fbbf24 64%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-title::after {
+      content: '✦';
+      position: absolute;
+      top: -6px;
+      right: 0;
+      z-index: 3;
+      font-size: 16px;
+      -webkit-text-stroke: 0 transparent;
+      color: #fef08a;
+      -webkit-text-fill-color: #fef08a;
+      text-shadow: 0 0 10px #fde047, 0 0 4px #ffffff;
+      animation: sparkleTwinkle 1.8s ease-in-out infinite;
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.75; }
+      50% { transform: scale(1.22) rotate(20deg); opacity: 1; }
     }
 
-    /* Left Column Quick Action Row: 3 compact dark-glass cards */
+    /* Bottom-Left Quick Row: 3 Chunky Glossy Beveled Arcade Buttons */
     .home-quick-row {
-      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
       gap: 7px;
+      width: auto;
       margin: 0;
+      pointer-events: auto;
     }
     .quick-card {
-      padding: 7px 5px;
-      border-radius: 13px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(9, 14, 28, 0.90));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+      width: clamp(86px, 11.4vw, 108px);
+      height: 54px;
+      padding: 5px 5px 4px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      overflow: visible;
+      color: #ffffff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .quick-card::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      right: 6px;
+      height: 36%;
+      border-radius: 9px 9px 14px 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .quick-card:hover { transform: translateY(-1px); }
+    .quick-card:active { transform: translateY(3px) scale(0.98); }
+
+    /* Warm Orange-Red DAILY GIFT */
+    #btnDailyGift {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 50%, #dc2626 100%);
+      border: 2px solid #450a0a;
+      box-shadow: 0 4px 0 #7f1d1d, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    }
+    /* Teal / Warm Sand DAILY MAP */
+    #btnDailyChallenge {
+      background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 54%, #115e59 100%);
+      border: 2px solid #042f2e;
+      box-shadow: 0 4px 0 #083344, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(254, 243, 199, 0.6);
+    }
+    /* Bright Lime-Green FREE +100 */
+    #btnLobbyFreeAd {
+      background: linear-gradient(180deg, #a3e635 0%, #65a30d 52%, #15803d 100%);
+      border: 2px solid #14532d;
+      box-shadow: 0 4px 0 #14532d, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+    }
+    .quick-card .notif-dot {
+      top: -5px;
+      right: -4px;
+      width: 13px;
+      height: 13px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px #ef4444;
+      z-index: 3;
     }
     .quick-ico {
-      height: 20px;
-      margin-bottom: 2px;
+      height: 19px;
+      margin-bottom: 1px;
     }
-    .quick-ico .ic-lg { width: 17px; height: 17px; }
-    .quick-lbl { font-size: 10.5px; line-height: 1.15; white-space: nowrap; }
-    .quick-sub { font-size: 9px; margin-top: 1px; white-space: nowrap; }
-
-    /* Right Column Floating Stage Card */
-    .stage-spotlight {
+    .quick-ico .ic-lg {
+      width: 18px;
+      height: 18px;
+      color: #ffffff !important;
+      filter: drop-shadow(0 1.5px 0 rgba(0, 0, 0, 0.55));
+    }
+    #btnDailyChallenge .quick-ico .ic-lg { color: #fef3c7 !important; }
+    .quick-lbl {
+      font-size: 9.8px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+    .quick-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.65);
       margin-top: 0;
-      padding: 11px 13px;
-      border-radius: 19px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(9, 14, 28, 0.92));
-      border: 1px solid rgba(251, 191, 36, 0.34);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-    .stage-nav-row { margin-bottom: 7px; }
-    .stage-kicker { font-size: 9.5px; letter-spacing: 0.7px; }
-    .stage-name { font-size: 16px; margin: 1px 0; }
-    .stage-stars { font-size: 13.5px; letter-spacing: 2px; }
-    .play-cta {
-      padding: 10px 14px;
-      font-size: 15px;
-      border-radius: 14px;
-      margin-bottom: 7px;
-    }
-    .mode-pair { gap: 7px; }
-    .mode-pair .btn-3d {
-      padding: 8px 6px;
-      font-size: 10.5px;
-      border-radius: 11px;
       white-space: nowrap;
     }
 
-    /* Slim Horizontal Bottom Nav Bar (~42px) */
-    .lobby-nav {
-      height: 42px;
-      min-height: 42px;
-      padding: 4px max(12px, var(--safe-right)) max(4px, var(--safe-bottom)) max(12px, var(--safe-left));
+    /* Bottom-Right Play Cluster: Huge Glossy Yellow-Gold BATTLE NOW + Stacked ENDLESS & GARAGE */
+    .stage-spotlight {
+      position: relative;
+      margin-top: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      display: grid;
+      grid-template-columns: auto auto;
+      grid-template-rows: auto auto;
+      column-gap: 7px;
+      row-gap: 4px;
+      align-items: end;
+      pointer-events: auto;
+    }
+    /* Sleek compact active stage tag floating cleanly right above BATTLE NOW */
+    .stage-nav-row {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      margin: 0;
+      justify-content: center !important;
+    }
+    .stage-meta {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      background: rgba(8, 13, 26, 0.92);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(9, 15, 29, 0.76);
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    .stage-kicker { display: none; }
+    .stage-name {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fef3c7;
+      margin: 0;
+      white-space: nowrap;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-stars {
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Huge Chunky Glossy Yellow-Gold BATTLE NOW Button */
+    .play-cta {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      width: clamp(166px, 22vw, 206px);
+      height: 64px;
+      margin: 0;
+      padding: 0 14px;
+      border-radius: 17px;
+      font-size: clamp(15px, 2.1vw, 18px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #291202;
+      text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 44%, #f59e0b 84%, #d97706 100%);
+      border: 2.5px solid #451a03;
+      box-shadow: 0 5px 0 #92400e, 0 9px 22px rgba(0, 0, 0, 0.52), inset 0 3px 0 rgba(255, 255, 255, 0.78);
+    }
+    .play-cta:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #92400e, 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* Stacked ENDLESS (Purple) + GARAGE (Sky-Blue) Directly Beside BATTLE NOW */
+    .stage-spotlight .mode-pair {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: clamp(96px, 12.6vw, 118px);
+    }
+    .stage-spotlight .mode-pair .btn-3d {
+      height: 29px;
+      padding: 0 8px;
+      font-size: 10.5px;
+      font-weight: 900;
+      border-radius: 11px;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+      text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.6);
+    }
+    #btnHomeEndless {
+      background: linear-gradient(180deg, #c084fc 0%, #9333ea 54%, #6b21a8 100%);
+      color: #ffffff;
+      border: 2px solid #3b0764;
+      box-shadow: 0 3px 0 #3b0764, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.48);
+    }
+    #btnHomeGarage {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 54%, #0369a1 100%);
+      color: #ffffff;
+      border: 2px solid #082f49;
+      box-shadow: 0 3px 0 #082f49, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.52);
+    }
+    #btnHomeGarage .garage-lbl-full { display: none; }
+    #btnHomeGarage .garage-lbl-short { display: inline; }
+
+    /* Slim Centered Floating Bottom Dock (~44px tall) */
+    .lobby-nav {
+      width: min(560px, calc(100% - 24px));
+      height: 44px;
+      min-height: 44px;
+      margin: 0 auto max(5px, var(--safe-bottom));
+      padding: 4px 6px;
+      gap: 5px;
+      border-radius: 17px;
+      background: linear-gradient(180deg, rgba(30, 52, 92, 0.94) 0%, rgba(13, 23, 44, 0.97) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 4px 0 #050914, 0 8px 24px rgba(0, 0, 0, 0.58), inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
     }
     .nav-tab {
       flex-direction: row;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      padding: 5px 8px;
-      border-radius: 11px;
-      border: 1px solid transparent;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      color: #cbd5e1;
     }
     .nav-tab.active {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.15));
-      border-color: rgba(251, 191, 36, 0.45);
-      color: var(--gold);
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65), 0 0 8px rgba(251, 191, 36, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.5);
     }
-    .nav-tab.active::before {
-      top: -1px;
-      left: 28%;
-      right: 28%;
-      height: 2.5px;
+    .nav-tab.active::before { display: none; }
+    .nav-tab.active .nav-ico {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.75));
     }
-    .nav-tab .notif-dot { top: 2px; right: 6px; width: 9px; height: 9px; }
-    .ic-nav { width: 16px; height: 16px; margin: 0; }
-    .nav-lbl { font-size: 11.5px; font-weight: 800; line-height: 1; }
+    .nav-tab .notif-dot { top: 1px; right: 4px; width: 9px; height: 9px; border-width: 1.5px; }
+    .ic-nav { width: 15px; height: 15px; margin: 0; }
+    .nav-lbl {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+    }
 
     /* Compact Multi-Column Secondary Tabs (Stages, Garage, Quests, Shop) */
     .section-card {
@@ -1627,7 +1909,7 @@
           <div class="home-col-left">
             <div class="hero-brand">
               <div class="brand-pill"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg> ×10 MULTIPLY ARTILLERY</div>
-              <h1 class="hero-title">TANK ×10 BLAST</h1>
+              <h1 class="hero-title" data-text="TANK ×10 BLAST">TANK ×10 BLAST</h1>
               <p class="hero-sub" id="heroSub">Aim through +5 → ×10 gates, trigger TNT chains &amp; crush boss fortresses!</p>
             </div>
 
@@ -1663,7 +1945,7 @@
             <button class="btn-3d btn-gold btn-shine play-cta" id="btnBattle"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg> BATTLE NOW</button>
             <div class="mode-pair">
               <button class="btn-3d btn-purple" id="btnHomeEndless">∞ ENDLESS <small id="homeBestWave"></small></button>
-              <button class="btn-3d btn-slate" id="btnHomeGarage"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20c1.4 0 2-1 2-2 0-.6-.2-1-.5-1.4-.3-.3-.5-.8-.5-1.3a1.7 1.7 0 0 1 1.7-1.7H17a5 5 0 0 0 5-5c0-4.7-4.5-8.6-10-8.6z"/></svg> SKINS &amp; UPGRADES</button>
+              <button class="btn-3d btn-slate" id="btnHomeGarage"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20c1.4 0 2-1 2-2 0-.6-.2-1-.5-1.4-.3-.3-.5-.8-.5-1.3a1.7 1.7 0 0 1 1.7-1.7H17a5 5 0 0 0 5-5c0-4.7-4.5-8.6-10-8.6z"/></svg> <span class="garage-lbl-full">SKINS &amp; UPGRADES</span><span class="garage-lbl-short">GARAGE</span></button>
             </div>
           </div>
         </div>
@@ -2662,7 +2944,7 @@
      BIOMES, 15 CAMPAIGN LEVELS, ENDLESS & SEEDED DAILY CHALLENGE
      ========================================================================= */
   const BIOMES = {
-    desert:   { label: 'DESERT',   sky: ['#0ea5e9', '#7dd3fc', '#fde68a'], m1: 'rgba(100,116,139,0.26)', m2: 'rgba(180,83,9,0.24)',   top: '#65a30d', grass: '#a3e635', soil1: '#92400e', soil2: '#451a03' },
+    desert:   { label: 'DESERT',   sky: ['#0284c7', '#7dd3fc', '#fb923c'], m1: 'rgba(154,52,18,0.28)',  m2: 'rgba(194,65,12,0.34)',  top: '#65a30d', grass: '#a3e635', soil1: '#92400e', soil2: '#451a03' },
     canyon:   { label: 'CANYON',   sky: ['#f97316', '#fdba74', '#fef3c7'], m1: 'rgba(124,45,18,0.28)',  m2: 'rgba(154,52,18,0.34)', top: '#b45309', grass: '#f59e0b', soil1: '#7c2d12', soil2: '#431407' },
     glacier:  { label: 'GLACIER',  sky: ['#0284c7', '#67e8f9', '#e0f2fe'], m1: 'rgba(30,64,175,0.22)',  m2: 'rgba(56,189,248,0.24)', top: '#e2e8f0', grass: '#ffffff', soil1: '#334155', soil2: '#0f172a' },
     twilight: { label: 'TWILIGHT', sky: ['#4f46e5', '#c084fc', '#fbcfe8'], m1: 'rgba(49,46,129,0.35)',  m2: 'rgba(88,28,135,0.32)', top: '#15803d', grass: '#4ade80', soil1: '#3f3f46', soil2: '#18181b' },
@@ -3040,7 +3322,7 @@
 
   function computeBaseScale() {
     if (screenState === 'home') {
-      return isPortrait() ? Math.max(vw / 760, vh / 1350) : Math.min(vw / WORLD_W, vh / WORLD_H) * 1.04;
+      return isPortrait() ? Math.max(vw / 760, vh / 1350) : Math.min(vw / WORLD_W, vh / WORLD_H) * 1.02;
     }
     if (isPortrait() && !cam.peekFull) {
       return Math.max(vw / 940, vh / 1450);
@@ -3050,8 +3332,8 @@
 
   function updateCameraTargets(instant = false) {
     if (screenState === 'home') {
-      cam.targetX = isPortrait() ? 380 : 635;
-      cam.targetY = isPortrait() ? 450 : 385;
+      cam.targetX = isPortrait() ? 380 : 640;
+      cam.targetY = isPortrait() ? 450 : 458;
       cam.targetZoom = 1.0;
     } else if (isPortrait() && !cam.peekFull) {
       if (mode === 'flying' && missiles.length > 0) {
@@ -5716,7 +5998,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.6';
+  const APP_VERSION = '1.0.7';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {

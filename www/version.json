@@ -1,6 +1,6 @@
 {
-  "version": "1.0.6",
-  "releaseNotes": "Added layered haptic vibration feedback for ×10 gates, TNT chains, boss hits, and wins with Settings toggle",
+  "version": "1.0.7",
+  "releaseNotes": "Clash-style glossy arcade landscape lobby with open battlefield view and fullscreen immersive mode",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-23"
 }
