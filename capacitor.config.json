@@ -1,0 +1,9 @@
+{
+  "appId": "com.mpsjayathilaka.tankx10blast",
+  "appName": "Tank x10 Blast",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
