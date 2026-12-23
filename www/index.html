@@ -1889,7 +1889,7 @@
         <div class="rank-avatar" id="rankAvatar">★</div>
         <div class="rank-text">
           <div class="rank-title" id="rankTitle">RECRUIT</div>
-          <div class="rank-stars" id="rankStars">0 / 45</div>
+          <div class="rank-stars" id="rankStars">0 / 75</div>
         </div>
       </div>
       <div class="resource-row">
@@ -1937,7 +1937,7 @@
           <div class="stage-spotlight">
             <div class="stage-nav-row" style="justify-content:center;">
               <div class="stage-meta">
-                <div class="stage-kicker" id="spotKicker">STAGE 1 / 15 · DESERT</div>
+                <div class="stage-kicker" id="spotKicker">STAGE 1 / 25 · DESERT</div>
                 <div class="stage-name" id="spotName">Desert Outpost</div>
                 <div class="stage-stars" id="spotStars">☆☆☆</div>
               </div>
@@ -1956,7 +1956,7 @@
         <div class="section-card">
           <div class="section-head">
             <h2><span id="lblCampaignHead">Campaign Map</span></h2>
-            <span class="section-tag" id="stagesStarCount">0/45</span>
+            <span class="section-tag" id="stagesStarCount">0/75</span>
           </div>
           <div class="stage-grid" id="stageGrid"></div>
         </div>
@@ -2070,7 +2070,7 @@
   <div id="gameHud" class="hidden">
     <div class="hud-top">
       <div class="hud-group">
-        <div class="pill pill-sky" id="hudLevel">LVL 1/15</div>
+        <div class="pill pill-sky" id="hudLevel">LVL 1/25</div>
         <div class="pill pill-gold" id="hudCoins"><svg class="ic ic-gold" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#92400e" stroke-width="1.3"/><path d="M12 8.5v7M10 10.5h3.2a1.5 1.5 0 0 1 0 3H10" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg> 0</div>
         <div class="pill" id="hudScore">★ 0</div>
       </div>
@@ -2551,7 +2551,7 @@
   }
 
   const DEFAULT_SAVE = {
-    stars: Array(15).fill(0),
+    stars: Array(25).fill(0),
     coins: 60,
     bestWave: 0,
     upgrades: { power: 0, ammo: 0, sight: 0, blast: 0 },
@@ -2589,7 +2589,7 @@
           achievements: { ...DEFAULT_SAVE.achievements, ...(p.achievements || {}) },
           achievementsClaimed: { ...DEFAULT_SAVE.achievementsClaimed, ...(p.achievementsClaimed || {}) },
           bestShots: (p.bestShots && typeof p.bestShots === 'object') ? p.bestShots : {},
-          stars: Array.isArray(p.stars) ? Array.from({ length: 15 }, (_, i) => Number(p.stars[i]) || 0) : Array(15).fill(0),
+          stars: Array.isArray(p.stars) ? Array.from({ length: 25 }, (_, i) => Number(p.stars[i]) || 0) : Array(25).fill(0),
           skinsOwned: Array.isArray(p.skinsOwned) && p.skinsOwned.length ? p.skinsOwned : ['olive']
         };
       }
@@ -2623,7 +2623,7 @@
     { key: 'swarm50',        name: '50× Swarm Master', desc: 'Hit a 50+ missile swarm in one shot', goal: 1, reward: 120 },
     { key: 'tnt_king',       name: 'TNT Chain King',   desc: 'Detonate 5 TNT barrels total',        goal: 5, reward: 100 },
     { key: 'fever_pro',      name: 'Fever Striker',    desc: 'Trigger 3-gate Fever Mode',           goal: 1, reward: 110 },
-    { key: 'boss_slayer',    name: 'Boss Slayer',      desc: 'Defeat a Boss Fortress (LVL 5/10/15)', goal: 1, reward: 150 },
+    { key: 'boss_slayer',    name: 'Boss Slayer',      desc: 'Defeat a Boss Fortress (LVL 5/10/15/20/25)', goal: 1, reward: 150 },
     { key: 'core_hunter',    name: 'Core Hunter',      desc: 'Destroy a Boss Weak-Point Core',      goal: 1, reward: 90 },
     { key: 'sharp_shooter',  name: 'Sharpshooter',     desc: 'Win any stage with 3+ rockets left',  goal: 1, reward: 80 }
   ];
@@ -2941,11 +2941,55 @@
   const sfx = new SoundFX();
 
   /* =========================================================================
-     BIOMES, 15 CAMPAIGN LEVELS, ENDLESS & SEEDED DAILY CHALLENGE
+     BIOMES, 10 HD BG_PACK BACKGROUNDS, 25 CAMPAIGN LEVELS & ENDLESS/DAILY
      ========================================================================= */
+  const BG_PACK = [
+    'assets/bg/bg_01_desert.jpg',
+    'assets/bg/bg_02_canyon.jpg',
+    'assets/bg/bg_03_jungle.jpg',
+    'assets/bg/bg_04_glacier.jpg',
+    'assets/bg/bg_05_sakura.jpg',
+    'assets/bg/bg_06_cyber.jpg',
+    'assets/bg/bg_07_autumn.jpg',
+    'assets/bg/bg_08_swamp.jpg',
+    'assets/bg/bg_09_ocean.jpg',
+    'assets/bg/bg_10_volcano.jpg'
+  ];
+  const BIOME_BG_MAP = {
+    desert:   'assets/bg/bg_01_desert.jpg',
+    canyon:   'assets/bg/bg_02_canyon.jpg',
+    jungle:   'assets/bg/bg_03_jungle.jpg',
+    glacier:  'assets/bg/bg_04_glacier.jpg',
+    twilight: 'assets/bg/bg_05_sakura.jpg',
+    cyber:    'assets/bg/bg_06_cyber.jpg',
+    volcano:  'assets/bg/bg_10_volcano.jpg',
+    nebula:   'assets/bg/bg_06_cyber.jpg'
+  };
+  const _bgImgCache = {};
+  function getBgImage(src) {
+    if (!src) return null;
+    if (!_bgImgCache[src]) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      _bgImgCache[src] = img;
+    }
+    const img = _bgImgCache[src];
+    return (img && img.complete && img.naturalWidth > 0) ? img : null;
+  }
+  function getLevelBgSrc(L) {
+    if (!L) return BG_PACK[0];
+    if (L.bg) return L.bg;
+    if (L.biome && BIOME_BG_MAP[L.biome]) return BIOME_BG_MAP[L.biome];
+    return BG_PACK[levelIdx % BG_PACK.length];
+  }
+  // Eagerly preload core lobby & campaign biome art
+  ['assets/bg/bg_01_desert.jpg', 'assets/bg/bg_02_canyon.jpg', 'assets/bg/bg_03_jungle.jpg'].forEach(getBgImage);
+
   const BIOMES = {
     desert:   { label: 'DESERT',   sky: ['#0284c7', '#7dd3fc', '#fb923c'], m1: 'rgba(154,52,18,0.28)',  m2: 'rgba(194,65,12,0.34)',  top: '#65a30d', grass: '#a3e635', soil1: '#92400e', soil2: '#451a03' },
     canyon:   { label: 'CANYON',   sky: ['#f97316', '#fdba74', '#fef3c7'], m1: 'rgba(124,45,18,0.28)',  m2: 'rgba(154,52,18,0.34)', top: '#b45309', grass: '#f59e0b', soil1: '#7c2d12', soil2: '#431407' },
+    jungle:   { label: 'JUNGLE',   sky: ['#06b6d4', '#6ee7b7', '#d9f99d'], m1: 'rgba(6,78,59,0.34)',    m2: 'rgba(21,128,61,0.38)', top: '#16a34a', grass: '#84cc16', soil1: '#713f12', soil2: '#422006' },
     glacier:  { label: 'GLACIER',  sky: ['#0284c7', '#67e8f9', '#e0f2fe'], m1: 'rgba(30,64,175,0.22)',  m2: 'rgba(56,189,248,0.24)', top: '#e2e8f0', grass: '#ffffff', soil1: '#334155', soil2: '#0f172a' },
     twilight: { label: 'TWILIGHT', sky: ['#4f46e5', '#c084fc', '#fbcfe8'], m1: 'rgba(49,46,129,0.35)',  m2: 'rgba(88,28,135,0.32)', top: '#15803d', grass: '#4ade80', soil1: '#3f3f46', soil2: '#18181b' },
     volcano:  { label: 'VOLCANO',  sky: ['#1e1b4b', '#9f1239', '#fb923c'], m1: 'rgba(69,10,10,0.42)',   m2: 'rgba(127,29,29,0.38)', top: '#57534e', grass: '#ef4444', soil1: '#292524', soil2: '#0c0a09' },
@@ -3122,7 +3166,7 @@
         { x: 645, y: 205, h: 195, onDur: 1.25, offDur: 1.75, phase: 0.2 },
         { x: 805, y: 215, h: 210, onDur: 1.25, offDur: 1.75, phase: 1.7 }
       ],
-      tipSi: 'FINAL BOSS! Shatter all 3 Cores, time the twin Lasers & unleash +8 → ×10 → FIRE → ×3!', tipEn: 'FINAL BOSS! Shatter all 3 Cores, time the twin Lasers & unleash +8 → ×10 → FIRE → ×3!',
+      tipSi: 'NEBULA BOSS! Shatter all 3 Cores, time the twin Lasers & unleash +8 → ×10 → FIRE → ×3!', tipEn: 'NEBULA BOSS! Shatter all 3 Cores, time the twin Lasers & unleash +8 → ×10 → FIRE → ×3!',
       obstacles: [{ x: 445, y: 405, w: 36, h: 205, type: 'steel' }, { x: 615, y: 335, w: 36, h: 165, type: 'steel', moveY: 85, speed: 1.9, phase: 0.0 }, { x: 775, y: 375, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.75, phase: 1.6 }],
       bumpers: [{ x: 605, y: 104, w: 150, h: 18, angle: 0.18 }],
       gates: [
@@ -3130,6 +3174,126 @@
         { id: 'g2', x: 535, y: 195, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 48, speed: 1.55, phase: 0.6 },
         { id: 'g3', x: 715, y: 215, w: 32, h: 118, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316', moveY: 50, speed: 1.45, phase: 2.3 },
         { id: 'g4', x: 880, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT III: RED ROCK CANYON (STAGES 16–20) ---------- */
+    { name: 'Mesa Crosswind', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', weather: 'sandstorm', wind: -58, ammo: 8, fortHp: 1120, tnt: 2, enemies: 7,
+      tipSi: 'Strong canyon crosswind! Chain +5 → ×3 → ×3 and crack the stone bunker & TNT!', tipEn: 'Strong canyon crosswind! Chain +5 → ×3 → ×3 and crack the stone bunker & TNT!',
+      obstacles: [{ x: 485, y: 410, w: 38, h: 200, type: 'stone', hp: 110 }, { x: 755, y: 375, w: 36, h: 155, type: 'stone', hp: 120, moveY: 65, speed: 1.45, phase: 0.6 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 385, y: 270, w: 30, h: 105, mode: 'add', val: 5, label: '+5', color: '#22c55e' },
+        { id: 'g2', x: 590, y: 235, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#38bdf8', moveY: 42, speed: 1.35, phase: 0.9 },
+        { id: 'g3', x: 795, y: 255, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Laser Gorge', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', weather: 'sandstorm', wind: 44, ammo: 8, fortHp: 1280, tnt: 2, enemies: 7,
+      lasers: [{ x: 645, y: 215, h: 200, onDur: 1.4, offDur: 1.85, phase: 0.4 }],
+      tipSi: 'Wait for the Gorge Laser to blink OFF, dodge the ÷2 decoy & strike the gold ×10!', tipEn: 'Wait for the Gorge Laser to blink OFF, dodge the ÷2 decoy & strike the gold ×10!',
+      obstacles: [{ x: 470, y: 395, w: 36, h: 215, type: 'steel' }, { x: 810, y: 380, w: 34, h: 150, type: 'stone', hp: 115, moveY: 65, speed: 1.5, phase: 1.3 }],
+      bumpers: [{ x: 545, y: 112, w: 135, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 380, y: 255, w: 30, h: 105, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+        { id: 'g2', x: 560, y: 300, w: 30, h: 95, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 78, speed: 1.75, phase: 0.0 },
+        { id: 'g3', x: 710, y: 215, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 44, speed: 1.4, phase: 1.8 }
+      ]
+    },
+    { name: 'Twin Turbine Ridge', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', weather: 'sandstorm', wind: 36, ammo: 8, fortHp: 1420, tnt: 3, enemies: 8,
+      windFans: [
+        { x: 465, y: 335, w: 62, h: 155, fx: 0, fy: -560, speed: 13 },
+        { x: 705, y: 245, w: 62, h: 150, fx: 0, fy: 490, speed: 14 }
+      ],
+      tipSi: 'Two turbines deflect low shots — aim HIGH through the updraft into ×10 → FIRE!', tipEn: 'Two turbines deflect low shots — aim HIGH through the updraft into ×10 → FIRE!',
+      obstacles: [{ x: 540, y: 390, w: 36, h: 220, type: 'steel' }, { x: 790, y: 365, w: 34, h: 160, type: 'stone', hp: 130, moveY: 70, speed: 1.55, phase: 0.8 }],
+      bumpers: [{ x: 585, y: 106, w: 145, h: 18, angle: 0.21 }],
+      gates: [
+        { id: 'g1', x: 380, y: 250, w: 30, h: 105, mode: 'add', val: 6, label: '+6', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 195, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 42, speed: 1.35, phase: 0.5 },
+        { id: 'g3', x: 840, y: 255, w: 32, h: 115, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Shielded Citadel', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', weather: 'sandstorm', wind: -48, ammo: 9, fortHp: 1580, shieldHp: 340, shieldRegen: 30, tnt: 3, flak: { cooldown: 0.48, hp: 95 }, enemies: 8,
+      tipSi: 'Overwhelm the regenerating shield! Chain ×5 → ×10 → FIRE and pop the 3 TNT barrels!', tipEn: 'Overwhelm the regenerating shield! Chain ×5 → ×10 → FIRE and pop the 3 TNT barrels!',
+      obstacles: [{ x: 465, y: 390, w: 36, h: 220, type: 'steel' }, { x: 685, y: 345, w: 36, h: 165, type: 'steel', moveY: 80, speed: 1.7, phase: 0.4 }],
+      bumpers: [{ x: 575, y: 108, w: 140, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 580, y: 205, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 46, speed: 1.45, phase: 1.1 },
+        { id: 'g3', x: 825, y: 255, w: 32, h: 115, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Canyon Dreadnought (BOSS)', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', boss: true, weather: 'sandstorm', wind: -60, ammo: 9, fortHp: 1920, shieldHp: 400, shieldRegen: 34, tnt: 4, flak: { cooldown: 0.44, hp: 105 }, enemies: 8,
+      weakPoints: [{ rx: 108, ry: -155, r: 20, hp: 105 }],
+      lasers: [{ x: 755, y: 205, h: 210, onDur: 1.35, offDur: 1.7, phase: 0.5 }],
+      tipSi: 'CANYON BOSS! Fight the -60 sandstorm, time the Laser, snipe the ×3.5 Core & break the Shield!', tipEn: 'CANYON BOSS! Fight the -60 sandstorm, time the Laser, snipe the ×3.5 Core & break the Shield!',
+      obstacles: [{ x: 455, y: 395, w: 36, h: 215, type: 'steel' }, { x: 635, y: 340, w: 36, h: 165, type: 'steel', moveY: 85, speed: 1.85, phase: 0.2 }, { x: 820, y: 385, w: 34, h: 155, type: 'stone', hp: 145, moveY: 65, speed: 1.55, phase: 1.9 }],
+      bumpers: [{ x: 585, y: 106, w: 145, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 370, y: 235, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 545, y: 195, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 48, speed: 1.5, phase: 0.8 },
+        { id: 'g3', x: 705, y: 225, w: 32, h: 115, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316', moveY: 46, speed: 1.4, phase: 2.2 },
+        { id: 'g4', x: 870, y: 260, w: 30, h: 105, mode: 'mul', val: 2, label: '×2', color: '#22c55e' }
+      ]
+    },
+    /* ---------- ACT IV: TROPICAL EMERALD JUNGLE (STAGES 21–25) ---------- */
+    { name: 'Canopy Ambush', biome: 'jungle', bg: 'assets/bg/bg_03_jungle.jpg', weather: 'rain', wind: 42, ammo: 8, fortHp: 1480, woodFort: true, tnt: 3, enemies: 8,
+      tipSi: 'Lush jungle rain! Time the fast ×2 → ×5 canopy gates and ignite the TNT chain!', tipEn: 'Lush jungle rain! Time the fast ×2 → ×5 canopy gates and ignite the TNT chain!',
+      obstacles: [{ x: 475, y: 405, w: 36, h: 205, type: 'stone', hp: 120 }, { x: 735, y: 360, w: 34, h: 155, type: 'stone', hp: 125, moveY: 75, speed: 1.65, phase: 1.1 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 385, y: 255, w: 30, h: 105, mode: 'mul', val: 2, label: '×2', color: '#22c55e', moveY: 60, speed: 1.9, phase: 0.0 },
+        { id: 'g2', x: 590, y: 225, w: 32, h: 115, mode: 'mul', val: 5, label: '×5', color: '#38bdf8', moveY: 62, speed: 1.95, phase: 1.4 },
+        { id: 'g3', x: 825, y: 250, w: 32, h: 115, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Waterfall Ricochet', biome: 'jungle', bg: 'assets/bg/bg_03_jungle.jpg', weather: 'rain', wind: -38, ammo: 8, fortHp: 1640, shieldHp: 260, shieldRegen: 22, tnt: 3, enemies: 8,
+      windFans: [{ x: 465, y: 255, w: 64, h: 170, fx: 0, fy: -600, speed: 14 }],
+      tipSi: 'Ride the waterfall updraft into the elevated ×10 gate and ricochet off the canopy pad!', tipEn: 'Ride the waterfall updraft into the elevated ×10 gate and ricochet off the canopy pad!',
+      obstacles: [{ x: 525, y: 370, w: 38, h: 240, type: 'steel' }, { x: 765, y: 375, w: 36, h: 155, type: 'stone', hp: 135, moveY: 70, speed: 1.55, phase: 0.7 }],
+      bumpers: [{ x: 605, y: 102, w: 150, h: 18, angle: 0.22 }],
+      gates: [
+        { id: 'g1', x: 380, y: 245, w: 30, h: 105, mode: 'add', val: 6, label: '+6', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 165, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.35, phase: 0.4 },
+        { id: 'g3', x: 845, y: 245, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Monsoon Barrage', biome: 'jungle', bg: 'assets/bg/bg_03_jungle.jpg', weather: 'rain', wind: -58, ammo: 9, fortHp: 1780, shieldHp: 340, shieldRegen: 30, tnt: 3,
+      flaks: [{ rx: 36, cooldown: 0.56, hp: 90 }, { rx: 180, cooldown: 0.62, hp: 90 }],
+      enemies: 8,
+      tipSi: 'Monsoon crosswind & DUAL Flak turrets! Flood the sky with +8 → ×10 → FIRE!', tipEn: 'Monsoon crosswind & DUAL Flak turrets! Flood the sky with +8 → ×10 → FIRE!',
+      obstacles: [{ x: 465, y: 395, w: 36, h: 215, type: 'steel' }, { x: 680, y: 350, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.75, phase: 0.6 }],
+      bumpers: [{ x: 560, y: 108, w: 140, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 565, y: 205, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 46, speed: 1.45, phase: 1.0 },
+        { id: 'g3', x: 810, y: 245, w: 32, h: 115, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Emerald Gauntlet', biome: 'jungle', bg: 'assets/bg/bg_03_jungle.jpg', weather: 'rain', wind: 54, ammo: 9, fortHp: 1960, shieldHp: 380, shieldRegen: 32, tnt: 4, flak: { cooldown: 0.45, hp: 105 }, enemies: 8,
+      weakPoints: [{ rx: 68, ry: -215, r: 19, hp: 100 }, { rx: 152, ry: -105, r: 19, hp: 100 }],
+      lasers: [{ x: 755, y: 200, h: 210, onDur: 1.3, offDur: 1.7, phase: 0.7 }],
+      tipSi: 'Slip past the Laser & ÷2 decoy, unleash ×5 → ×10 → FIRE & shatter both ×3.5 Cores!', tipEn: 'Slip past the Laser & ÷2 decoy, unleash ×5 → ×10 → FIRE & shatter both ×3.5 Cores!',
+      obstacles: [{ x: 460, y: 390, w: 36, h: 220, type: 'steel' }, { x: 640, y: 340, w: 36, h: 165, type: 'steel', moveY: 85, speed: 1.85, phase: 0.3 }, { x: 825, y: 385, w: 34, h: 155, type: 'stone', hp: 145, moveY: 65, speed: 1.6, phase: 1.8 }],
+      bumpers: [{ x: 545, y: 108, w: 145, h: 18, angle: 0.21 }],
+      gates: [
+        { id: 'g1', x: 375, y: 235, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 530, y: 295, w: 30, h: 95, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 82, speed: 1.85, phase: 0.1 },
+        { id: 'g3', x: 590, y: 195, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 46, speed: 1.5, phase: 2.3 },
+        { id: 'g4', x: 865, y: 250, w: 32, h: 115, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Jungle Overlord (BOSS)', biome: 'jungle', bg: 'assets/bg/bg_03_jungle.jpg', boss: true, weather: 'rain', wind: -56, ammo: 10, fortHp: 2350, shieldHp: 460, shieldRegen: 38, tnt: 4, flak: { cooldown: 0.42, hp: 115 }, enemies: 8,
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 105 }, { rx: 108, ry: -145, r: 20, hp: 110 }, { rx: 158, ry: -95, r: 20, hp: 105 }],
+      windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -590, speed: 14 }],
+      lasers: [{ x: 765, y: 205, h: 215, onDur: 1.3, offDur: 1.75, phase: 0.4 }],
+      tipSi: 'FINAL BOSS: JUNGLE OVERLORD! Ride the updraft, dodge the Laser, shatter all 3 Cores & blast the 4 TNTs!', tipEn: 'FINAL BOSS: JUNGLE OVERLORD! Ride the updraft, dodge the Laser, shatter all 3 Cores & blast the 4 TNTs!',
+      obstacles: [{ x: 445, y: 400, w: 36, h: 210, type: 'steel' }, { x: 620, y: 335, w: 36, h: 165, type: 'steel', moveY: 85, speed: 1.85, phase: 0.0 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }],
+      bumpers: [{ x: 600, y: 102, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 538, y: 195, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 48, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 215, w: 32, h: 118, mode: 'fire', val: 2, label: '🔥×2', color: '#f97316', moveY: 50, speed: 1.45, phase: 2.3 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
       ]
     }
   ];
@@ -3158,8 +3322,8 @@
       gates.push({ id: 'pg4', x: 675, y: 455, w: 30, h: 95, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 65, speed: 1.7, phase: 1.8 });
     }
     return {
-      name: titleStr, biome, boss: isBoss,
-      ammo: isDaily ? 4 : 7, bounceAmmo: 2, heavyAmmo: 2,
+      name: titleStr, biome, bg: BG_PACK[seedNum % BG_PACK.length], boss: isBoss,
+      ammo: isDaily ? 4 : 7,
       tipSi: isDaily ? 'Daily Challenge! Clear in 4 rockets for +150 Coins!' : `∞ ${titleStr}`,
       tipEn: isDaily ? 'Today\'s Daily Challenge! Clear in 4 shots for +150 Coins!' : `∞ ${titleStr}`,
       fortHp: hp,
@@ -3295,6 +3459,7 @@
   }
   function getRankInfo() {
     const s = getTotalStars();
+    if (s >= 60) return { title: 'OVERLORD', ico: '🏆' };
     if (s >= 38) return { title: 'LEGEND', ico: '💎' };
     if (s >= 26) return { title: 'MARSHAL', ico: '👑' };
     if (s >= 18) return { title: 'GENERAL', ico: '⭐' };
@@ -3747,7 +3912,11 @@
   function buildFortress(L) {
     const fx = 975, fw = 216, fh = 264, colW = 72, rowH = 88;
     const blocks = [];
-    const layout = [
+    const layout = L.woodFort ? [
+      { c: 0, r: 0, mat: 'stone', weight: 1.2 },  { c: 1, r: 0, mat: 'stone', weight: 1.35 }, { c: 2, r: 0, mat: 'stone', weight: 1.2 },
+      { c: 0, r: 1, mat: 'wood',  weight: 1.0 },  { c: 1, r: 1, mat: 'stone', weight: 1.15 }, { c: 2, r: 1, mat: 'wood',  weight: 1.0 },
+      { c: 0, r: 2, mat: 'wood',  weight: 0.85 }, { c: 1, r: 2, mat: 'wood',  weight: 0.95 }, { c: 2, r: 2, mat: 'wood',  weight: 0.85 }
+    ] : [
       { c: 0, r: 0, mat: 'stone', weight: 1.25 }, { c: 1, r: 0, mat: 'iron', weight: 1.45 }, { c: 2, r: 0, mat: 'stone', weight: 1.25 },
       { c: 0, r: 1, mat: 'stone', weight: 1.05 }, { c: 1, r: 1, mat: 'stone', weight: 1.2 },  { c: 2, r: 1, mat: 'stone', weight: 1.05 },
       { c: 0, r: 2, mat: 'wood',  weight: 0.85 }, { c: 1, r: 2, mat: L.boss ? 'iron' : 'stone', weight: 1.15 }, { c: 2, r: 2, mat: 'wood', weight: 0.85 }
@@ -3779,11 +3948,17 @@
       const s = enemySlots[i % enemySlots.length];
       enemies.push({ x: fx + s.rx, y: GROUND_Y + s.ry, vx: 0, vy: 0, rot: 0, bobPhase: Math.random() * Math.PI * 2, knocked: false });
     }
-    const flak = L.flak ? { x: fx + 36, y: GROUND_Y - fh - 16, angle: Math.PI, cooldown: L.flak.cooldown, timer: 0.4, freezeTimer: 0, hp: L.flak.hp, maxHp: L.flak.hp, alive: true, flash: 0 } : null;
+    const flakDefs = Array.isArray(L.flaks) ? L.flaks : (L.flak ? [L.flak] : []);
+    const flaks = flakDefs.map((fd, idx) => ({
+      x: fx + (fd.rx != null ? fd.rx : (idx === 0 ? 36 : 180)),
+      y: GROUND_Y - fh - 16, angle: Math.PI, cooldown: fd.cooldown,
+      timer: 0.4 + idx * 0.35, freezeTimer: 0, hp: fd.hp, maxHp: fd.hp, alive: true, flash: 0
+    }));
+    const flak = flaks[0] || null;
     const shield = (L.shieldHp || 0) > 0 ? { hp: L.shieldHp, maxHp: L.shieldHp, regen: L.shieldRegen || 0, regenDelay: 0, flash: 0, crystalX: fx + fw / 2, crystalY: GROUND_Y - fh - 38 } : null;
     const weakPoints = (L.weakPoints || []).map(wp => ({ x: fx + wp.rx, y: GROUND_Y + wp.ry, r: wp.r || 18, hp: wp.hp || 60, maxHp: wp.hp || 60, alive: true, flash: 0 }));
     const realMax = blocks.reduce((s, b) => s + b.maxHp, 0);
-    return { x: fx, y: GROUND_Y, w: fw, h: fh, hp: realMax, maxHp: realMax, blocks, tnts, enemies, flak, shield, weakPoints, hitFlash: 0 };
+    return { x: fx, y: GROUND_Y, w: fw, h: fh, hp: realMax, maxHp: realMax, blocks, tnts, enemies, flak, flaks, shield, weakPoints, hitFlash: 0 };
   }
 
   function recalcFortHp() {
@@ -4262,8 +4437,10 @@
       const d = Math.hypot(cx - tnt.x, cy - tnt.y);
       if (d < rad + 36) damageBlock(b, tntDmg * Math.max(0.35, 1 - d / (rad + 60)), true);
     }
-    if (fort.flak && fort.flak.alive && Math.hypot(fort.flak.x - tnt.x, fort.flak.y - tnt.y) < rad + 40) {
-      fort.flak.hp -= tntDmg; if (fort.flak.hp <= 0) destroyFlak();
+    for (const fl of (fort.flaks || [])) {
+      if (fl.alive && Math.hypot(fl.x - tnt.x, fl.y - tnt.y) < rad + 40) {
+        fl.hp -= tntDmg; if (fl.hp <= 0) destroyFlak(fl);
+      }
     }
     if (fort.shield && fort.shield.hp > 0) {
       fort.shield.hp = Math.max(0, fort.shield.hp - tntDmg * 0.9); fort.shield.flash = 1; fort.shield.regenDelay = 1.6;
@@ -4291,13 +4468,13 @@
     awardCoins(15); score += 400;
   }
 
-  function destroyFlak() {
-    if (!fort.flak || !fort.flak.alive) return;
-    fort.flak.alive = false;
+  function destroyFlak(fl = fort && fort.flak) {
+    if (!fl || !fl.alive) return;
+    fl.alive = false;
     sfx.explode(1.8); shakeMag = Math.max(shakeMag, 14);
-    spawnExplosion(fort.flak.x, fort.flak.y, 24, 1.5);
-    spawnDebris(fort.flak.x - 16, fort.flak.y - 16, 32, 32, '#ef4444', 8);
-    addFloater(fort.flak.x, fort.flak.y - 22, '🔫 TURRET DESTROYED!', '#fbbf24', 22);
+    spawnExplosion(fl.x, fl.y, 24, 1.5);
+    spawnDebris(fl.x - 16, fl.y - 16, 32, 32, '#ef4444', 8);
+    addFloater(fl.x, fl.y - 22, '🔫 TURRET DESTROYED!', '#fbbf24', 22);
     awardCoins(15); score += 300;
   }
 
@@ -4361,8 +4538,8 @@
     spawnShockwave(fx, fy, 135, '#7dd3fc');
     spawnExplosion(fx, fy, 12, 0.9, ['#e0f2fe', '#7dd3fc', '#38bdf8', '#ffffff']);
     addFloater(fx, fy - 24, 'FROZEN 5s!', '#7dd3fc', 20);
-    if (fort.flak && fort.flak.alive) {
-      fort.flak.freezeTimer = 5.0;
+    for (const fl of (fort.flaks || [])) {
+      if (fl.alive) fl.freezeTimer = 5.0;
     }
     if (fort.shield && fort.shield.hp > 0) fort.shield.regenDelay = 5.0;
   }
@@ -4380,7 +4557,7 @@
     }
     if (fort.shield && fort.shield.hp > 0) fort.shield.hp = 0;
     for (const tnt of fort.tnts) if (tnt.alive) detonateTNT(tnt);
-    if (fort.flak && fort.flak.alive) destroyFlak();
+    for (const fl of (fort.flaks || [])) if (fl.alive) destroyFlak(fl);
     for (const e of fort.enemies) {
       if (!e.knocked) { e.knocked = true; e.vx = 120 + Math.random() * 240; e.vy = -320 - Math.random() * 220; }
     }
@@ -4538,7 +4715,7 @@
         }
       }
       if (fort.weakPoints) for (const wp of fort.weakPoints) wp.flash = Math.max(0, wp.flash - dt * 5);
-      if (fort.flak) { fort.flak.flash = Math.max(0, fort.flak.flash - dt * 5); if (fort.flak.freezeTimer > 0) fort.flak.freezeTimer = Math.max(0, fort.flak.freezeTimer - dt); }
+      for (const fl of (fort.flaks || [])) { fl.flash = Math.max(0, fl.flash - dt * 5); if (fl.freezeTimer > 0) fl.freezeTimer = Math.max(0, fl.freezeTimer - dt); }
       for (const blk of fort.blocks) blk.hitFlash = Math.max(0, blk.hitFlash - dt * 5);
     }
     shakeMag = Math.max(0, shakeMag - rawDt * 30);
@@ -4583,22 +4760,24 @@
       if (tnt.alive && tnt.fuse > 0) { tnt.fuse -= dt; if (tnt.fuse <= 0) detonateTNT(tnt); }
     }
 
-    // Flak Turret AI
-    if (fort.flak && fort.flak.alive && fort.flak.freezeTimer <= 0 && missiles.length > 0) {
-      const f = fort.flak;
-      let target = null, bestD = 520;
-      for (const m of missiles) {
-        const d = Math.hypot(m.x - f.x, m.y - f.y);
-        if (d < bestD && m.x > 340) { bestD = d; target = m; }
-      }
-      if (target) {
-        f.angle = Math.atan2(target.y - f.y, target.x - f.x);
-        f.timer -= dt;
-        if (f.timer <= 0) {
-          f.timer = f.cooldown; f.flash = 1; sfx.flakZap();
-          const bSpd = 980, tF = bestD / bSpd;
-          const ang = Math.atan2((target.y + target.vy * tF * 0.6) - f.y, (target.x + target.vx * tF * 0.6) - f.x);
-          flakBolts.push({ x: f.x + Math.cos(ang) * 24, y: f.y + Math.sin(ang) * 24, vx: Math.cos(ang) * bSpd, vy: Math.sin(ang) * bSpd, life: 0.9 });
+    // Flak Turret AI (supports single & dual turrets!)
+    if (missiles.length > 0) {
+      for (const f of (fort.flaks || [])) {
+        if (!f.alive || f.freezeTimer > 0) continue;
+        let target = null, bestD = 520;
+        for (const m of missiles) {
+          const d = Math.hypot(m.x - f.x, m.y - f.y);
+          if (d < bestD && m.x > 340) { bestD = d; target = m; }
+        }
+        if (target) {
+          f.angle = Math.atan2(target.y - f.y, target.x - f.x);
+          f.timer -= dt;
+          if (f.timer <= 0) {
+            f.timer = f.cooldown; f.flash = 1; sfx.flakZap();
+            const bSpd = 980, tF = bestD / bSpd;
+            const ang = Math.atan2((target.y + target.vy * tF * 0.6) - f.y, (target.x + target.vx * tF * 0.6) - f.x);
+            flakBolts.push({ x: f.x + Math.cos(ang) * 24, y: f.y + Math.sin(ang) * 24, vx: Math.cos(ang) * bSpd, vy: Math.sin(ang) * bSpd, life: 0.9 });
+          }
         }
       }
     }
@@ -4749,13 +4928,17 @@
         if (removed) continue;
       }
 
-      if (fort.flak && fort.flak.alive && Math.hypot(m.x - fort.flak.x, m.y - fort.flak.y) < 26 + m.r) {
-        fort.flak.hp -= m.damage * 1.4; fort.flak.flash = 1;
-        spawnExplosion(m.x, m.y, 10, 0.9);
-        if (m.shell === 'freeze') applyFreezeEffect(fort.flak.x, fort.flak.y);
-        if (fort.flak.hp <= 0) destroyFlak();
-        missiles.splice(i, 1); continue;
+      for (const fl of (fort.flaks || [])) {
+        if (fl.alive && Math.hypot(m.x - fl.x, m.y - fl.y) < 26 + m.r) {
+          fl.hp -= m.damage * 1.4; fl.flash = 1;
+          triggerHaptic('impact');
+          spawnExplosion(m.x, m.y, 10, 0.9);
+          if (m.shell === 'freeze') applyFreezeEffect(fl.x, fl.y);
+          if (fl.hp <= 0) destroyFlak(fl);
+          missiles.splice(i, 1); removed = true; break;
+        }
       }
+      if (removed) continue;
 
       for (const tnt of fort.tnts) {
         if (tnt.alive && Math.hypot(m.x - tnt.x, m.y - tnt.y) < tnt.r + m.r + 6) {
@@ -4860,75 +5043,79 @@
      ========================================================================= */
   function drawSkyAndBackdrop(l, r, t, b) {
     const B = BIOMES[currentLevel.biome || 'desert'];
+    const bgImg = getBgImage(getLevelBgSrc(currentLevel));
     const grad = ctx.createLinearGradient(0, Math.min(-240, t), 0, GROUND_Y);
     grad.addColorStop(0, B.sky[0]); grad.addColorStop(0.54, B.sky[1]); grad.addColorStop(1, B.sky[2]);
-    ctx.fillStyle = grad; ctx.fillRect(l, t, r - l, GROUND_Y - t + 4);
+    ctx.fillStyle = grad; ctx.fillRect(l, t, r - l, Math.max(GROUND_Y, b) - t + 4);
 
-    // Twinkling stars for Twilight, Volcano, Cyber & Nebula biomes
-    if (currentLevel.biome === 'twilight' || currentLevel.biome === 'volcano' || currentLevel.biome === 'cyber' || currentLevel.biome === 'nebula') {
-      for (let i = 0; i < 24; i++) {
-        const sx = (i * 197 + 45) % WORLD_W;
-        const sy = 32 + ((i * 73) % 210);
-        const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(time * 2.5 + i));
-        ctx.fillStyle = `rgba(255,255,255,${a})`;
-        ctx.beginPath(); ctx.arc(sx, sy, 1.3 + (i % 2), 0, Math.PI * 2); ctx.fill();
+    if (bgImg) {
+      const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight;
+      const ratio = iw / ih;
+      const viewW = r - l;
+      const targetBottom = Math.max(GROUND_Y + 125, b + 8);
+      const targetH = targetBottom - t;
+      let drawW = viewW, drawH = drawW / ratio;
+      if (drawH < targetH) { drawH = targetH; drawW = drawH * ratio; }
+      const drawX = (l + r) / 2 - drawW / 2;
+      // Align illustrated ground strip (~84% down image) cleanly with GROUND_Y
+      const drawY = Math.min(t, GROUND_Y - drawH * 0.835);
+      ctx.drawImage(bgImg, drawX, drawY, drawW, drawH);
+    } else {
+      // Procedural sky + clouds + mountains fallback while HD art loads
+      if (currentLevel.biome === 'twilight' || currentLevel.biome === 'volcano' || currentLevel.biome === 'cyber' || currentLevel.biome === 'nebula') {
+        for (let i = 0; i < 24; i++) {
+          const sx = (i * 197 + 45) % WORLD_W;
+          const sy = 32 + ((i * 73) % 210);
+          const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(time * 2.5 + i));
+          ctx.fillStyle = `rgba(255,255,255,${a})`;
+          ctx.beginPath(); ctx.arc(sx, sy, 1.3 + (i % 2), 0, Math.PI * 2); ctx.fill();
+        }
       }
-    }
-
-    // Volumetric rotating sun rays
-    ctx.save();
-    ctx.translate(270, 135);
-    ctx.rotate(time * 0.04);
-    for (let i = 0; i < 12; i++) {
-      ctx.rotate(Math.PI / 6);
-      const rg = ctx.createLinearGradient(0, 0, 340, 0);
-      rg.addColorStop(0, 'rgba(255, 251, 235, 0.14)');
-      rg.addColorStop(1, 'rgba(255, 251, 235, 0)');
-      ctx.fillStyle = rg;
-      ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(340, -34); ctx.lineTo(340, 34); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-
-    // Multi-ring sun bloom
-    const sunGrad = ctx.createRadialGradient(270, 135, 16, 270, 135, 180);
-    sunGrad.addColorStop(0, 'rgba(255,253,240,1)');
-    sunGrad.addColorStop(0.24, 'rgba(254,240,138,0.68)');
-    sunGrad.addColorStop(0.55, 'rgba(251,146,60,0.2)');
-    sunGrad.addColorStop(1, 'rgba(251,146,60,0)');
-    ctx.fillStyle = sunGrad; ctx.beginPath(); ctx.arc(270, 135, 180, 0, Math.PI * 2); ctx.fill();
-
-    // Shaded volumetric clouds
-    for (const c of clouds) {
-      ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s);
-      ctx.fillStyle = currentLevel.biome === 'volcano' ? 'rgba(69,10,10,0.34)' : currentLevel.biome === 'cyber' ? 'rgba(15,23,42,0.45)' : currentLevel.biome === 'nebula' ? 'rgba(59,7,100,0.38)' : 'rgba(148,163,184,0.26)';
-      ctx.beginPath(); ctx.arc(0, 6, 26, 0, Math.PI * 2); ctx.arc(28, 2, 30, 0, Math.PI * 2); ctx.arc(58, 6, 24, 0, Math.PI * 2); ctx.fill();
-      const cg = ctx.createLinearGradient(0, -34, 0, 22);
-      if (currentLevel.biome === 'volcano') { cg.addColorStop(0, 'rgba(251,146,60,0.45)'); cg.addColorStop(1, 'rgba(127,29,29,0.25)'); }
-      else if (currentLevel.biome === 'cyber') { cg.addColorStop(0, 'rgba(56,189,248,0.42)'); cg.addColorStop(1, 'rgba(30,58,138,0.28)'); }
-      else if (currentLevel.biome === 'nebula') { cg.addColorStop(0, 'rgba(232,121,249,0.44)'); cg.addColorStop(1, 'rgba(88,28,135,0.26)'); }
-      else { cg.addColorStop(0, 'rgba(255,255,255,0.95)'); cg.addColorStop(1, 'rgba(226,232,240,0.75)'); }
-      ctx.fillStyle = cg;
-      ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.arc(26, -10, 31, 0, Math.PI * 2);
-      ctx.arc(58, 0, 23, 0, Math.PI * 2); ctx.arc(28, 9, 21, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.translate(270, 135);
+      ctx.rotate(time * 0.04);
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate(Math.PI / 6);
+        const rg = ctx.createLinearGradient(0, 0, 340, 0);
+        rg.addColorStop(0, 'rgba(255, 251, 235, 0.14)');
+        rg.addColorStop(1, 'rgba(255, 251, 235, 0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(340, -34); ctx.lineTo(340, 34); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
+      }
       ctx.restore();
+      const sunGrad = ctx.createRadialGradient(270, 135, 16, 270, 135, 180);
+      sunGrad.addColorStop(0, 'rgba(255,253,240,1)');
+      sunGrad.addColorStop(0.24, 'rgba(254,240,138,0.68)');
+      sunGrad.addColorStop(0.55, 'rgba(251,146,60,0.2)');
+      sunGrad.addColorStop(1, 'rgba(251,146,60,0)');
+      ctx.fillStyle = sunGrad; ctx.beginPath(); ctx.arc(270, 135, 180, 0, Math.PI * 2); ctx.fill();
+      for (const c of clouds) {
+        ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s);
+        ctx.fillStyle = currentLevel.biome === 'volcano' ? 'rgba(69,10,10,0.34)' : currentLevel.biome === 'cyber' ? 'rgba(15,23,42,0.45)' : currentLevel.biome === 'nebula' ? 'rgba(59,7,100,0.38)' : 'rgba(148,163,184,0.26)';
+        ctx.beginPath(); ctx.arc(0, 6, 26, 0, Math.PI * 2); ctx.arc(28, 2, 30, 0, Math.PI * 2); ctx.arc(58, 6, 24, 0, Math.PI * 2); ctx.fill();
+        const cg = ctx.createLinearGradient(0, -34, 0, 22);
+        if (currentLevel.biome === 'volcano') { cg.addColorStop(0, 'rgba(251,146,60,0.45)'); cg.addColorStop(1, 'rgba(127,29,29,0.25)'); }
+        else if (currentLevel.biome === 'cyber') { cg.addColorStop(0, 'rgba(56,189,248,0.42)'); cg.addColorStop(1, 'rgba(30,58,138,0.28)'); }
+        else if (currentLevel.biome === 'nebula') { cg.addColorStop(0, 'rgba(232,121,249,0.44)'); cg.addColorStop(1, 'rgba(88,28,135,0.26)'); }
+        else { cg.addColorStop(0, 'rgba(255,255,255,0.95)'); cg.addColorStop(1, 'rgba(226,232,240,0.75)'); }
+        ctx.fillStyle = cg;
+        ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.arc(26, -10, 31, 0, Math.PI * 2);
+        ctx.arc(58, 0, 23, 0, Math.PI * 2); ctx.arc(28, 9, 21, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = B.m1;
+      ctx.beginPath(); ctx.moveTo(l, GROUND_Y); ctx.lineTo(-120, 470); ctx.lineTo(180, 430); ctx.lineTo(395, 515);
+      ctx.lineTo(625, 388); ctx.lineTo(865, 505); ctx.lineTo(1095, 412); ctx.lineTo(1380, 490); ctx.lineTo(r, GROUND_Y); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,251,235,0.22)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(180, 430); ctx.lineTo(395, 515); ctx.moveTo(625, 388); ctx.lineTo(865, 505); ctx.stroke();
+      ctx.fillStyle = B.m2;
+      ctx.beginPath(); ctx.moveTo(l, GROUND_Y); ctx.lineTo(-100, 520); ctx.lineTo(130, 505); ctx.lineTo(315, 545);
+      ctx.lineTo(545, 465); ctx.lineTo(795, 535); ctx.lineTo(1010, 480); ctx.lineTo(1360, 520); ctx.lineTo(r, GROUND_Y); ctx.closePath(); ctx.fill();
     }
 
-    // Far mountains + sunlit ridge highlights
-    ctx.fillStyle = B.m1;
-    ctx.beginPath(); ctx.moveTo(l, GROUND_Y); ctx.lineTo(-120, 470); ctx.lineTo(180, 430); ctx.lineTo(395, 515);
-    ctx.lineTo(625, 388); ctx.lineTo(865, 505); ctx.lineTo(1095, 412); ctx.lineTo(1380, 490); ctx.lineTo(r, GROUND_Y); ctx.closePath(); ctx.fill();
-
-    ctx.strokeStyle = 'rgba(255,251,235,0.22)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(180, 430); ctx.lineTo(395, 515); ctx.moveTo(625, 388); ctx.lineTo(865, 505); ctx.stroke();
-
-    // Midground hills
-    ctx.fillStyle = B.m2;
-    ctx.beginPath(); ctx.moveTo(l, GROUND_Y); ctx.lineTo(-100, 520); ctx.lineTo(130, 505); ctx.lineTo(315, 545);
-    ctx.lineTo(545, 465); ctx.lineTo(795, 535); ctx.lineTo(1010, 480); ctx.lineTo(1360, 520); ctx.lineTo(r, GROUND_Y); ctx.closePath(); ctx.fill();
-
-    // Biome atmospheric particles (snow / embers / sunlit dust)
+    // Biome atmospheric particles (snow / embers / jungle fireflies / sunlit dust)
     for (const am of ambientMotes) {
-      const a = 0.3 + 0.35 * Math.sin(time * 2.4 + am.phase);
+      const a = 0.28 + 0.32 * Math.sin(time * 2.4 + am.phase);
       ctx.fillStyle = currentLevel.biome === 'glacier'
         ? `rgba(255,255,255,${a + 0.2})`
         : currentLevel.biome === 'volcano'
@@ -4937,13 +5124,22 @@
             ? `rgba(56,189,248,${a + 0.25})`
             : currentLevel.biome === 'nebula'
               ? `rgba(232,121,249,${a + 0.28})`
-              : `rgba(254,249,195,${a})`;
+              : currentLevel.biome === 'jungle'
+                ? `rgba(190,242,100,${a + 0.22})`
+                : `rgba(254,249,195,${a})`;
       ctx.beginPath(); ctx.arc(am.x, am.y, am.r, 0, Math.PI * 2); ctx.fill();
     }
   }
 
   function drawGround(l, r, b) {
     const B = BIOMES[currentLevel.biome || 'desert'];
+    const bgImg = getBgImage(getLevelBgSrc(currentLevel));
+    if (bgImg) {
+      // Keep the hand-illustrated HD ground visible; only draw craters + subtle edge fill below image
+      ctx.fillStyle = 'rgba(15,23,42,0.42)';
+      for (const cr of craters) { ctx.beginPath(); ctx.ellipse(cr.x, GROUND_Y + 4, cr.r, cr.r * 0.35, 0, 0, Math.PI * 2); ctx.fill(); }
+      return;
+    }
     const h = Math.max(WORLD_H - GROUND_Y + 420, b - GROUND_Y + 40);
     const gGrad = ctx.createLinearGradient(0, GROUND_Y, 0, GROUND_Y + 260);
     gGrad.addColorStop(0, B.top); gGrad.addColorStop(0.08, B.soil1); gGrad.addColorStop(1, B.soil2);
@@ -5355,16 +5551,18 @@
   }
 
   function drawWeakPoints() {
-    if (fort && fort.flak && fort.flak.alive && fort.flak.freezeTimer > 0) {
-      ctx.save();
-      ctx.fillStyle = 'rgba(125,211,252,0.38)';
-      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(fort.flak.x, fort.flak.y, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.font = '900 10px system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-      const ft = `FROZEN ${fort.flak.freezeTimer.toFixed(1)}s`;
-      ctx.strokeText(ft, fort.flak.x, fort.flak.y - 34); ctx.fillText(ft, fort.flak.x, fort.flak.y - 34);
-      ctx.restore();
+    for (const fl of (fort && fort.flaks ? fort.flaks : [])) {
+      if (fl.alive && fl.freezeTimer > 0) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(125,211,252,0.38)';
+        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(fl.x, fl.y, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '900 10px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+        const ft = `FROZEN ${fl.freezeTimer.toFixed(1)}s`;
+        ctx.strokeText(ft, fl.x, fl.y - 34); ctx.fillText(ft, fl.x, fl.y - 34);
+        ctx.restore();
+      }
     }
     if (!fort || !fort.weakPoints) return;
     for (let i = 0; i < fort.weakPoints.length; i++) {
@@ -5477,8 +5675,8 @@
       ctx.restore();
     }
 
-    if (f.flak && f.flak.alive) {
-      const fl = f.flak;
+    for (const fl of (f.flaks || [])) {
+      if (!fl.alive) continue;
       ctx.save(); ctx.translate(fl.x, fl.y);
       ctx.fillStyle = fl.flash > 0.3 ? '#fef08a' : '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(0, 0, 19, Math.PI, 0); ctx.lineTo(22, 12); ctx.lineTo(-22, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -5998,7 +6196,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.7';
+  const APP_VERSION = '1.0.8';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
