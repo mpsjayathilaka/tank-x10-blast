@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
-  "releaseNotes": "Redesigned zero-scroll 2-column landscape lobby, full-screen immersive mode, and clean rewarded-only home screen",
+  "version": "1.0.5",
+  "releaseNotes": "Connected live Google AdMob production ads",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-23"
 }

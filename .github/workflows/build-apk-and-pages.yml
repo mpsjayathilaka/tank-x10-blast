@@ -95,11 +95,10 @@ jobs:
 
       - name: Configure Google AdMob App ID in AndroidManifest.xml and strings.xml
         run: |
-          # PRODUCTION SETUP: Replace the Google Test App ID below with your real AdMob App ID
-          # from AdMob Console -> Apps -> App settings (format: ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY)
+          # Production Google AdMob App ID for Tank x10 Blast (Android)
           node -e '
             const fs = require("fs");
-            const ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713";
+            const ADMOB_APP_ID = "ca-app-pub-6233543538800529~2518312428";
 
             // 1. Add AdMob APPLICATION_ID meta-data inside <application> in AndroidManifest.xml
             const manifestPath = "android/app/src/main/AndroidManifest.xml";

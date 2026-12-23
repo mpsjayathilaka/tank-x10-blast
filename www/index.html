@@ -1920,22 +1920,17 @@
 
   /* =========================================================================
      GOOGLE ADMOB CONFIGURATION (Capacitor 6 Native Android + Web Fallback)
-     -------------------------------------------------------------------------
-     HOW TO SWITCH TO REAL PRODUCTION ADS BEFORE PLAY STORE RELEASE:
-     1. Change `testing: true` -> `testing: false` below.
-     2. Replace the `android` ad unit IDs below with your real AdMob Ad Unit IDs
-        from AdMob Console -> Apps -> Ad units.
-     3. Replace `ADMOB_APP_ID` in `.github/workflows/build-apk-and-pages.yml`
-        (injected into AndroidManifest.xml + res/values/strings.xml) with your
-        real AdMob App ID (format: ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY).
+     Production AdMob IDs connected for Tank x10 Blast (Android).
+     App ID (configured in AndroidManifest.xml / strings.xml):
+       ca-app-pub-6233543538800529~2518312428
      ========================================================================= */
   const ADMOB_CONFIG = {
-    testing: true, // <-- Set to `false` when switching to live production AdMob IDs
-    // Official Google AdMob Android Test Ad Unit IDs (replace with your real IDs for production)
+    testing: false, // Production live ads enabled
+    // Production Google AdMob Android Ad Unit IDs (Tank x10 Blast)
     android: {
-      bannerId:       'ca-app-pub-3940256099942544/9214589741', // Adaptive Banner — paste your real Banner Ad Unit ID here
-      rewardedId:     'ca-app-pub-3940256099942544/5224354917', // Rewarded Video  — paste your real Rewarded Ad Unit ID here
-      interstitialId: 'ca-app-pub-3940256099942544/1033173712'  // Interstitial    — paste your real Interstitial Ad Unit ID here
+      bannerId:       'ca-app-pub-6233543538800529/3118087385', // tank-x10-blast-banner
+      rewardedId:     'ca-app-pub-6233543538800529/7002005423', // tank-x10-blast-rewarded (100 Coins)
+      interstitialId: 'ca-app-pub-6233543538800529/2168481146'  // tank-x10-blast-interstitial
     },
     // Official Google AdMob iOS Test Ad Unit IDs (optional — for future iOS builds)
     ios: {
@@ -5580,7 +5575,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.4';
+  const APP_VERSION = '1.0.5';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
