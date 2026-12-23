@@ -1128,6 +1128,18 @@
   .day-val { font-size: 11.5px; font-weight: 900; color: var(--gold); }
 
   /* Settings Rows */
+  .settings-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .settings-pair .setting-row {
+    margin-bottom: 0;
+    padding: 10px 10px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
   .setting-row {
     display: flex;
     align-items: center;
@@ -1885,9 +1897,11 @@
       <div class="brand-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.31.13.65.2 1 .2H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> SETTINGS</div>
       <h2>GAME SETTINGS</h2>
       <div style="margin:12px 0 16px;">
-        <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg> Sound Effects</span><button class="toggle-pill on" id="setSound">ON</button></div>
-        <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></svg> Haptic Vibration</span><button class="toggle-pill on" id="setHaptics">ON</button></div>
-        <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Aim Tutorial Hint</span><button class="toggle-pill on" id="setTut">ON</button></div>
+        <div class="settings-pair">
+          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg> Sound</span><button class="toggle-pill on" id="setSound" type="button">ON</button></div>
+          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></svg> Vibration / Haptics</span><button class="toggle-pill on" id="setHaptics" type="button">ON</button></div>
+        </div>
+        <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Aim Tutorial Hint</span><button class="toggle-pill on" id="setTut" type="button">ON</button></div>
       </div>
       <div class="modal-actions">
         <button class="btn-3d btn-gold" id="btnCloseSettings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> SAVE &amp; CLOSE</button>
@@ -2266,6 +2280,7 @@
     dailyPuzzleDone: '',
     bonusCrateReady: false,
     noAds: false,
+    haptics: true,
     settings: { sound: true, haptics: true, lang: 'en', tutorial: true },
     missionDate: '',
     missions: { x10: 0, tnt: 0, wins: 0, dmg: 0 },
@@ -2285,6 +2300,7 @@
           ...DEFAULT_SAVE,
           ...p,
           upgrades: { ...DEFAULT_SAVE.upgrades, ...(p.upgrades || {}) },
+          haptics: typeof p.haptics === 'boolean' ? p.haptics : (p.settings && typeof p.settings.haptics === 'boolean' ? p.settings.haptics : true),
           settings: { ...DEFAULT_SAVE.settings, ...(p.settings || {}) },
           missions: { ...DEFAULT_SAVE.missions, ...(p.missions || {}) },
           missionsClaimed: { ...DEFAULT_SAVE.missionsClaimed, ...(p.missionsClaimed || {}) },
@@ -2374,9 +2390,120 @@
   };
 
   function getLang() { return 'en'; }
+
+  /* =========================================================================
+     LAYERED HAPTIC FEEDBACK ENGINE (Capacitor Native Haptics + Web Fallback)
+     ========================================================================= */
+  const _hapticLastTs = { impact: 0, gate: 0, hazard: 0 };
+  const HAPTIC_IMPACT_COOLDOWN_MS = 100;
+
+  function getCapacitorHaptics() {
+    try {
+      const cap = window.Capacitor;
+      if (!cap || !cap.Plugins || !cap.Plugins.Haptics) return null;
+      if (typeof cap.isNativePlatform === 'function' && !cap.isNativePlatform()) return null;
+      return cap.Plugins.Haptics;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function triggerHaptic(type) {
+    if (save.haptics === false) return;
+    const now = performance.now();
+    if (type === 'impact' || type === 'hit') {
+      if (now - _hapticLastTs.impact < HAPTIC_IMPACT_COOLDOWN_MS) return;
+      _hapticLastTs.impact = now;
+    } else if (type === 'gate') {
+      if (now - _hapticLastTs.gate < HAPTIC_IMPACT_COOLDOWN_MS) return;
+      _hapticLastTs.gate = now;
+    } else if (type === 'hazard') {
+      if (now - _hapticLastTs.hazard < HAPTIC_IMPACT_COOLDOWN_MS) return;
+      _hapticLastTs.hazard = now;
+    }
+
+    const Haptics = getCapacitorHaptics();
+    try {
+      switch (type) {
+        case 'fire':
+          if (Haptics && Haptics.impact) {
+            Haptics.impact({ style: 'LIGHT' }).catch(() => {});
+          } else if (navigator.vibrate) {
+            navigator.vibrate(12);
+          }
+          break;
+        case 'gate':
+          if (Haptics && Haptics.impact) {
+            Haptics.impact({ style: 'LIGHT' }).catch(() => {});
+          } else if (navigator.vibrate) {
+            navigator.vibrate(15);
+          }
+          break;
+        case 'x10':
+        case 'fever':
+          if (Haptics && Haptics.impact) {
+            Haptics.impact({ style: 'HEAVY' }).catch(() => {});
+            setTimeout(() => {
+              if (save.haptics !== false) Haptics.impact({ style: 'HEAVY' }).catch(() => {});
+            }, 55);
+          } else if (navigator.vibrate) {
+            navigator.vibrate([25, 30, 45]);
+          }
+          break;
+        case 'impact':
+        case 'hit':
+          if (Haptics && Haptics.impact) {
+            Haptics.impact({ style: 'LIGHT' }).catch(() => {});
+          } else if (navigator.vibrate) {
+            navigator.vibrate(12);
+          }
+          break;
+        case 'boom':
+          if (Haptics && Haptics.impact) {
+            Haptics.impact({ style: 'HEAVY' }).catch(() => {});
+            setTimeout(() => {
+              if (save.haptics !== false) Haptics.impact({ style: 'HEAVY' }).catch(() => {});
+            }, 75);
+          } else if (navigator.vibrate) {
+            navigator.vibrate([50, 25, 70]);
+          }
+          break;
+        case 'win':
+          if (Haptics && Haptics.notification) {
+            Haptics.notification({ type: 'SUCCESS' }).catch(() => {});
+          } else if (navigator.vibrate) {
+            navigator.vibrate([30, 40, 30, 40, 60]);
+          }
+          break;
+        case 'hazard':
+          if (Haptics && Haptics.notification) {
+            Haptics.notification({ type: 'WARNING' }).catch(() => {});
+          } else if (navigator.vibrate) {
+            navigator.vibrate([40, 30, 40]);
+          }
+          break;
+        case 'reward':
+        default:
+          if (Haptics && Haptics.impact) {
+            Haptics.impact({ style: 'MEDIUM' }).catch(() => {});
+          } else if (navigator.vibrate) {
+            navigator.vibrate(25);
+          }
+          break;
+      }
+    } catch (_) {}
+  }
+
   function vibrate(pattern) {
-    if (!save.settings.haptics) return;
-    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+    if (save.haptics === false) return;
+    const Haptics = getCapacitorHaptics();
+    try {
+      if (Haptics && Haptics.impact) {
+        Haptics.impact({ style: Array.isArray(pattern) ? 'MEDIUM' : 'LIGHT' }).catch(() => {});
+      } else if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+      }
+    } catch (_) {}
   }
 
   /* =========================================================================
@@ -3323,11 +3450,12 @@
 
   function refreshSettingsUI() {
     const s = save.settings;
+    const hapticsOn = save.haptics !== false;
     const bS = document.getElementById('setSound');
     const bH = document.getElementById('setHaptics');
-const bT = document.getElementById('setTut');
+    const bT = document.getElementById('setTut');
     bS.textContent = s.sound ? 'ON' : 'OFF'; bS.classList.toggle('on', s.sound);
-    bH.textContent = s.haptics ? 'ON' : 'OFF'; bH.classList.toggle('on', s.haptics);
+    bH.textContent = hapticsOn ? 'ON' : 'OFF'; bH.classList.toggle('on', hapticsOn);
     bT.textContent = s.tutorial ? 'ON' : 'OFF'; bT.classList.toggle('on', s.tutorial);
   }
 
@@ -3618,7 +3746,7 @@ const bT = document.getElementById('setTut');
     currentShotArc = prevShotArc ? prevShotArc.slice() : null;
     currentShotSwarm = 1;
     sfx.fire(isHeavy || isTriple);
-    vibrate(isHeavy || isTriple ? [35, 25, 35] : 22);
+    triggerHaptic('fire');
 
     activeShotHitCount = 0;
     volleyChainCount = 0;
@@ -3684,7 +3812,7 @@ const bT = document.getElementById('setTut');
       showCombo('FEVER MODE! +35 Coins');
       addFloater(refMissile.x, refMissile.y - 38, 'FEVER ×1.3 DMG! +35 Coins', '#fb923c', 26);
       spawnShockwave(refMissile.x, refMissile.y, 145, '#f97316');
-      vibrate([30, 18, 40]);
+      triggerHaptic('fever');
       for (let i = 0; i < missiles.length; i++) {
         missiles[i].damage *= 1.3;
         missiles[i].onFire = true;
@@ -3700,6 +3828,7 @@ const bT = document.getElementById('setTut');
     if (gate.mode === 'div') {
       gate.divCounter++;
       sfx.hazard();
+      triggerHaptic('hazard');
       if (missiles.length > 1 && gate.divCounter % 2 === 1) {
         spawnExplosion(missile.x, missile.y, 7, 0.7, ['#ef4444', '#fca5a5', '#7f1d1d']);
         missiles.splice(missileIndex, 1);
@@ -3717,6 +3846,7 @@ const bT = document.getElementById('setTut');
       if (gate.subRemaining > 0) {
         gate.subRemaining--;
         sfx.hazard();
+        triggerHaptic('hazard');
         spawnExplosion(missile.x, missile.y, 8, 0.8, ['#ef4444', '#fca5a5']);
         if (gate.subRemaining === gate.val - 1) addFloater(gate.x, gate.y - gate.h / 2 - 12, `-${gate.val}!`, '#ef4444', 22);
         missiles.splice(missileIndex, 1);
@@ -3731,7 +3861,7 @@ const bT = document.getElementById('setTut');
         missile.damage *= 1.85;
         missile.color = '#f97316';
         missile.isBoosted = true;
-        sfx.fireGate(); addFury(6); registerGateCombo(gate, missile);
+        sfx.fireGate(); triggerHaptic('gate'); addFury(6); registerGateCombo(gate, missile);
         if (gate.pulse > 0.9) {
           spawnShockwave(gate.x, gate.y, 90, '#f97316');
           addFloater(gate.x, gate.y - gate.h / 2 - 12, 'BLAZING ×2!', '#fb923c', 25);
@@ -3766,7 +3896,7 @@ const bT = document.getElementById('setTut');
           trail: [], age: 0, color: gate.color, isBoosted: true
         });
       }
-      sfx.multiply(gate.val, volleyChainCount); vibrate(24); addFury(12);
+      sfx.multiply(gate.val, volleyChainCount); triggerHaptic('gate'); addFury(12);
       spawnShockwave(gate.x, gate.y, 85, gate.color);
       spawnExplosion(missile.x, missile.y, 14, 1.0);
       addFloater(gate.x, gate.y - gate.h / 2 - 14, `${gate.label} MISSILES!`, gate.color, 24);
@@ -3811,11 +3941,12 @@ const bT = document.getElementById('setTut');
       if (factor >= 10 && slowMoTimer <= 0) {
         slowMoTimer = 0.12; flashAlpha = 0.28;
         shakeMag = Math.max(shakeMag, 11);
-        vibrate([25, 15, 35]);
+        triggerHaptic('x10');
         spawnShockwave(gate.x, gate.y, 125, '#fbbf24');
         trackMission('x10', 1);
       } else {
         shakeMag = Math.max(shakeMag, 6);
+        if (factor < 10) triggerHaptic('gate');
       }
 
       addFury(factor >= 10 ? 18 : 6);
@@ -3835,7 +3966,7 @@ const bT = document.getElementById('setTut');
     trackMission('tnt', 1); trackAchievement('tnt_king', 1);
     const rad = 148 * getBlastMult();
     const tntDmg = 95 * (1 + save.upgrades.power * 0.12);
-    sfx.explode(2.2); vibrate([45, 25, 65]);
+    sfx.explode(2.2); triggerHaptic('boom');
     shakeMag = Math.max(shakeMag, 22); flashAlpha = Math.max(flashAlpha, 0.38);
     spawnShockwave(tnt.x, tnt.y, rad, '#ef4444');
     spawnExplosion(tnt.x, tnt.y, 34, 2.0);
@@ -3870,7 +4001,7 @@ const bT = document.getElementById('setTut');
   }
 
   function shatterShield() {
-    sfx.shieldBreak(); vibrate([30, 20, 40]); shakeMag = Math.max(shakeMag, 16);
+    sfx.shieldBreak(); triggerHaptic('boom'); shakeMag = Math.max(shakeMag, 16);
     spawnShockwave(fort.x + fort.w / 2, GROUND_Y - fort.h / 2, 220, '#38bdf8');
     spawnExplosion(fort.shield.crystalX, fort.shield.crystalY, 26, 1.5, ['#e0f2fe', '#38bdf8', '#0284c7', '#ffffff']);
     addFloater(fort.shield.crystalX, fort.shield.crystalY - 18, 'SHIELD SHATTERED!', '#38bdf8', 26);
@@ -3933,6 +4064,7 @@ const bT = document.getElementById('setTut');
 
     const isBig = isHeavy || onFire || activeShotHitCount % 4 === 1 || fort.hp <= 0;
     sfx.explode(isBig ? 1.5 : 0.85);
+    triggerHaptic('impact');
     shakeMag = Math.max(shakeMag, isBig ? 11 : 4);
     spawnExplosion(hitX, hitY, isBig ? 18 : 8, isBig ? 1.3 : 0.85);
     if (isBig) spawnShockwave(hitX, hitY, splashR, onFire ? '#f97316' : '#fde047');
@@ -3955,7 +4087,7 @@ const bT = document.getElementById('setTut');
 
   function triggerFortressCollapse() {
     collapseTriggered = true;
-    sfx.explode(2.5); vibrate([60, 30, 80]); shakeMag = 26; flashAlpha = 0.45;
+    sfx.explode(2.5); triggerHaptic('boom'); shakeMag = 26; flashAlpha = 0.45;
     for (const b of fort.blocks) {
       if (b.alive) { b.alive = false; spawnDebris(b.x, b.y, b.w, b.h, '#64748b', 6); }
     }
@@ -3985,6 +4117,7 @@ const bT = document.getElementById('setTut');
 
     if (won) {
       sfx.win();
+      triggerHaptic('win');
       trackMission('wins', 1); if (currentLevel && currentLevel.boss) trackAchievement('boss_slayer', 1);
       const ammoBonus = ammo * 250;
       const swarmBonus = bestSwarm * 15;
@@ -4298,6 +4431,7 @@ const bT = document.getElementById('setTut');
 
       if (fort.shield && fort.shield.hp > 0 && Math.hypot(m.x - fort.shield.crystalX, m.y - fort.shield.crystalY) < 26 + m.r) {
         fort.shield.hp = Math.max(0, fort.shield.hp - m.damage * 3.2); fort.shield.flash = 1; fort.shield.regenDelay = 1.6;
+        triggerHaptic('impact');
         spawnExplosion(m.x, m.y, 14, 1.1, ['#38bdf8', '#ffffff']);
         addFloater(m.x, m.y - 16, 'CRIT!', '#38bdf8', 22);
         if (m.shell === 'freeze') applyFreezeEffect(m.x, m.y);
@@ -4320,6 +4454,7 @@ const bT = document.getElementById('setTut');
             hitFortressArea(wp.x, wp.y, critDmg, true, m.onFire);
             if (wp.hp <= 0) {
               wp.alive = false;
+              triggerHaptic('boom');
               awardCoins(25);
               spawnShockwave(wp.x, wp.y, 130, '#fbbf24');
               addFloater(wp.x, wp.y - 34, 'CORE DESTROYED +25 Coins', '#fbbf24', 22);
@@ -5405,7 +5540,13 @@ const bT = document.getElementById('setTut');
     settingsOverlay.classList.add('hidden'); refreshLobbyUI();
   };
   document.getElementById('setSound').onclick = () => { save.settings.sound = !save.settings.sound; persistSave(); refreshSettingsUI(); refreshLobbyUI(); };
-  document.getElementById('setHaptics').onclick = () => { save.settings.haptics = !save.settings.haptics; persistSave(); refreshSettingsUI(); };
+  document.getElementById('setHaptics').onclick = () => {
+    save.haptics = !(save.haptics !== false);
+    save.settings.haptics = save.haptics;
+    persistSave();
+    refreshSettingsUI();
+    if (save.haptics) triggerHaptic('fire');
+  };
   document.getElementById('setTut').onclick = () => { save.settings.tutorial = !save.settings.tutorial; persistSave(); refreshSettingsUI(); };
   let resetArmed = false, resetTimer = null;
   const resetTrashHtml = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Reset Save Progress';
@@ -5575,7 +5716,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.5';
+  const APP_VERSION = '1.0.6';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {

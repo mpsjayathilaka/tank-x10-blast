@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
-  "releaseNotes": "Connected live Google AdMob production ads",
+  "version": "1.0.6",
+  "releaseNotes": "Added layered haptic vibration feedback for ×10 gates, TNT chains, boss hits, and wins with Settings toggle",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-23"
 }
