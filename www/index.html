@@ -1597,21 +1597,29 @@
   'use strict';
 
   /* =========================================================================
-     ADMOB CONFIGURATION & CROSS-PLATFORM AD MANAGER
-     Replace test IDs below with your real AdMob IDs before Play Store release!
+     GOOGLE ADMOB CONFIGURATION (Capacitor 6 Native Android + Web Fallback)
+     -------------------------------------------------------------------------
+     HOW TO SWITCH TO REAL PRODUCTION ADS BEFORE PLAY STORE RELEASE:
+     1. Change `testing: true` -> `testing: false` below.
+     2. Replace the `android` ad unit IDs below with your real AdMob Ad Unit IDs
+        from AdMob Console -> Apps -> Ad units.
+     3. Replace `ADMOB_APP_ID` in `.github/workflows/build-apk-and-pages.yml`
+        (injected into AndroidManifest.xml + res/values/strings.xml) with your
+        real AdMob App ID (format: ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY).
      ========================================================================= */
   const ADMOB_CONFIG = {
-    testingMode: true,
-    // Official Google AdMob Test Unit IDs (Safe for development & testing!)
+    testing: true, // <-- Set to `false` when switching to live production AdMob IDs
+    // Official Google AdMob Android Test Ad Unit IDs (replace with your real IDs for production)
     android: {
-      bannerId: 'ca-app-pub-3940256099942544/6300978111',
-      interstitialId: 'ca-app-pub-3940256099942544/1033173712',
-      rewardedId: 'ca-app-pub-3940256099942544/5224354917'
+      bannerId:       'ca-app-pub-3940256099942544/9214589741', // Adaptive Banner — paste your real Banner Ad Unit ID here
+      rewardedId:     'ca-app-pub-3940256099942544/5224354917', // Rewarded Video  — paste your real Rewarded Ad Unit ID here
+      interstitialId: 'ca-app-pub-3940256099942544/1033173712'  // Interstitial    — paste your real Interstitial Ad Unit ID here
     },
+    // Official Google AdMob iOS Test Ad Unit IDs (optional — for future iOS builds)
     ios: {
-      bannerId: 'ca-app-pub-3940256099942544/2934735716',
-      interstitialId: 'ca-app-pub-3940256099942544/4411468910',
-      rewardedId: 'ca-app-pub-3940256099942544/1712485313'
+      bannerId:       'ca-app-pub-3940256099942544/2435281174', // Adaptive Banner (iOS)
+      rewardedId:     'ca-app-pub-3940256099942544/1712485313', // Rewarded Video (iOS)
+      interstitialId: 'ca-app-pub-3940256099942544/4411468910'  // Interstitial (iOS)
     },
     interstitialEveryNMatches: 3,   // Ethical pacing: max 1 interstitial every 3 matches
     interstitialCooldownMs: 90000   // Minimum 90 seconds between interstitials
@@ -1624,50 +1632,134 @@
       this.lastInterstitialTs = 0;
       this.matchesSinceAd = 0;
       this.simTimer = null;
+      this.initPromise = null;
+      this.nativeBannerCreated = false;
+      this.nativeBannerVisible = false;
+      this.desiredBannerVisible = false;
+      this.rewardedBusy = false;
+      this.interstitialBusy = false;
       this.initNative();
     }
     detectPlatform() {
       return /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : 'android';
     }
+    getCapacitorAdMob() {
+      const cap = window.Capacitor;
+      if (!cap || !cap.Plugins || !cap.Plugins.AdMob) return null;
+      if (typeof cap.isNativePlatform === 'function' && !cap.isNativePlatform()) return null;
+      return cap.Plugins.AdMob;
+    }
     detectBridge() {
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) return 'capacitor';
+      if (this.getCapacitorAdMob()) return 'capacitor';
       if (window.admob && typeof window.admob.RewardedAd === 'function') return 'cordova';
       if (window.AndroidAdMob) return 'webview';
       return 'web_preview';
     }
     getIds() {
-      return ADMOB_CONFIG[this.platform];
+      return ADMOB_CONFIG[this.platform] || ADMOB_CONFIG.android;
     }
-    async initNative() {
-      try {
-        if (this.bridge === 'capacitor') {
-          await window.Capacitor.Plugins.AdMob.initialize({
-            requestTrackingAuthorization: true,
-            initializeForTesting: ADMOB_CONFIG.testingMode
-          });
-        }
-      } catch (e) {}
-    }
-    showBanner(location = 'lobby') {
-      const noAds = save.noAds;
+    applyNativeBannerInset(heightPx) {
+      const h = Math.max(0, Number(heightPx) || 0);
       const lobbyBar = document.getElementById('adBannerBar');
       const resultBar = document.getElementById('resultBannerSlot');
-      if (noAds) {
+      const resOv = document.getElementById('resultOverlay');
+      if (resultBar) resultBar.classList.add('hidden');
+      if (lobbyBar) {
+        const previewSlot = lobbyBar.querySelector('.ad-banner-slot');
+        if (previewSlot) previewSlot.style.display = 'none';
+        if (h > 0 && this.desiredBannerVisible && screenState === 'home') {
+          lobbyBar.classList.remove('hidden');
+          lobbyBar.style.minHeight = `${h}px`;
+          lobbyBar.style.height = `${h}px`;
+          lobbyBar.style.background = 'transparent';
+          lobbyBar.style.borderTop = 'none';
+        } else {
+          lobbyBar.classList.add('hidden');
+          lobbyBar.style.height = '';
+          lobbyBar.style.minHeight = '';
+        }
+      }
+      if (resOv) {
+        resOv.style.paddingBottom = (h > 0 && this.desiredBannerVisible && screenState === 'result') ? `${h + 14}px` : '';
+      }
+    }
+    initNative() {
+      if (this.initPromise) return this.initPromise;
+      this.bridge = this.detectBridge();
+      const AdMob = this.getCapacitorAdMob();
+      if (!AdMob) {
+        this.initPromise = Promise.resolve(false);
+        return this.initPromise;
+      }
+      this.initPromise = (async () => {
+        try {
+          await AdMob.initialize({
+            requestTrackingAuthorization: true,
+            initializeForTesting: ADMOB_CONFIG.testing
+          });
+          if (typeof AdMob.addListener === 'function') {
+            AdMob.addListener('bannerAdFailedToLoad', () => {
+              this.nativeBannerCreated = false;
+              this.nativeBannerVisible = false;
+              this.applyNativeBannerInset(0);
+            }).catch(() => {});
+            AdMob.addListener('bannerAdSizeChanged', (info) => {
+              this.applyNativeBannerInset(info && info.height ? info.height : 0);
+            }).catch(() => {});
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      })();
+      return this.initPromise;
+    }
+    async showBanner(location = 'lobby') {
+      const noAds = typeof save !== 'undefined' && save.noAds;
+      const lobbyBar = document.getElementById('adBannerBar');
+      const resultBar = document.getElementById('resultBannerSlot');
+      if (noAds || location === 'game') {
+        this.desiredBannerVisible = false;
         if (lobbyBar) lobbyBar.classList.add('hidden');
         if (resultBar) resultBar.classList.add('hidden');
         this.hideNativeBanner();
         return;
       }
-      if (this.bridge === 'capacitor') {
+      this.desiredBannerVisible = true;
+      this.bridge = this.detectBridge();
+      const AdMob = this.getCapacitorAdMob();
+      if (AdMob) {
+        // Hide web preview placeholder boxes while native AdMob banner renders
+        if (resultBar) resultBar.classList.add('hidden');
+        if (lobbyBar) {
+          const previewSlot = lobbyBar.querySelector('.ad-banner-slot');
+          if (previewSlot) previewSlot.style.display = 'none';
+          if (location !== 'lobby') lobbyBar.classList.add('hidden');
+        }
         try {
-          window.Capacitor.Plugins.AdMob.showBanner({
-            adId: this.getIds().bannerId,
-            adSize: 'ADAPTIVE_BANNER',
-            position: 'BOTTOM_CENTER',
-            isTesting: ADMOB_CONFIG.testingMode
-          });
-        } catch (e) {}
-      } else if (this.bridge === 'webview' && window.AndroidAdMob.showBanner) {
+          await this.initNative();
+          if (!this.desiredBannerVisible || (typeof save !== 'undefined' && save.noAds) || screenState === 'game') {
+            return;
+          }
+          if (!this.nativeBannerCreated) {
+            await AdMob.showBanner({
+              adId: this.getIds().bannerId,
+              adSize: 'ADAPTIVE_BANNER',
+              position: 'BOTTOM_CENTER',
+              margin: 0,
+              isTesting: ADMOB_CONFIG.testing
+            });
+            this.nativeBannerCreated = true;
+            this.nativeBannerVisible = true;
+          } else if (!this.nativeBannerVisible) {
+            await AdMob.resumeBanner();
+            this.nativeBannerVisible = true;
+          }
+        } catch (e) {
+          this.nativeBannerCreated = false;
+          this.nativeBannerVisible = false;
+        }
+      } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.showBanner) {
         window.AndroidAdMob.showBanner();
       } else {
         if (lobbyBar) lobbyBar.classList.toggle('hidden', location !== 'lobby');
@@ -1675,33 +1767,82 @@
       }
     }
     hideBanner() {
+      this.desiredBannerVisible = false;
       const lobbyBar = document.getElementById('adBannerBar');
       const resultBar = document.getElementById('resultBannerSlot');
+      const resOv = document.getElementById('resultOverlay');
       if (lobbyBar) lobbyBar.classList.add('hidden');
       if (resultBar) resultBar.classList.add('hidden');
+      if (resOv) resOv.style.paddingBottom = '';
       this.hideNativeBanner();
     }
     hideNativeBanner() {
       try {
-        if (this.bridge === 'capacitor') window.Capacitor.Plugins.AdMob.hideBanner();
-        else if (this.bridge === 'webview' && window.AndroidAdMob.hideBanner) window.AndroidAdMob.hideBanner();
+        const AdMob = this.getCapacitorAdMob();
+        if (AdMob) {
+          if (this.nativeBannerCreated && this.nativeBannerVisible) {
+            this.nativeBannerVisible = false;
+            AdMob.hideBanner().catch(() => {});
+          }
+        } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.hideBanner) {
+          window.AndroidAdMob.hideBanner();
+        }
       } catch (e) {}
     }
     async showRewarded(label, onReward) {
-      if (this.bridge === 'capacitor') {
+      this.bridge = this.detectBridge();
+      const AdMob = this.getCapacitorAdMob();
+      if (AdMob) {
+        if (this.rewardedBusy) return;
+        this.rewardedBusy = true;
+        let rewardGranted = false;
+        let cleaned = false;
+        const handles = [];
+        const cleanup = () => {
+          if (cleaned) return;
+          cleaned = true;
+          this.rewardedBusy = false;
+          while (handles.length) {
+            const h = handles.pop();
+            try { if (h && typeof h.remove === 'function') h.remove(); } catch (_) {}
+          }
+        };
         try {
-          const AdMob = window.Capacitor.Plugins.AdMob;
-          await AdMob.prepareRewardVideoAd({ adId: this.getIds().rewardedId, isTesting: ADMOB_CONFIG.testingMode });
-          const res = await AdMob.showRewardVideoAd();
-          if (res) onReward();
+          await this.initNative();
+          if (typeof AdMob.addListener === 'function') {
+            const hReward = await AdMob.addListener('onRewardedVideoAdReward', () => {
+              if (!rewardGranted) {
+                rewardGranted = true;
+                if (typeof onReward === 'function') onReward();
+              }
+            });
+            const hDismiss = await AdMob.addListener('onRewardedVideoAdDismissed', () => cleanup());
+            const hFailShow = await AdMob.addListener('onRewardedVideoAdFailedToShow', () => {
+              cleanup();
+              if (typeof showToast === 'function') showToast('Ad failed to show — try again in a moment!', false);
+            });
+            handles.push(hReward, hDismiss, hFailShow);
+          }
+          await AdMob.prepareRewardVideoAd({
+            adId: this.getIds().rewardedId,
+            isTesting: ADMOB_CONFIG.testing
+          });
+          // Strictly grant reward only when onRewardedVideoAdReward fires
+          AdMob.showRewardVideoAd().catch(() => {
+            cleanup();
+          });
           return;
-        } catch (e) {}
-      } else if (this.bridge === 'webview' && window.AndroidAdMob.showRewarded) {
-        window.__onNativeAdReward = () => onReward();
+        } catch (e) {
+          cleanup();
+          if (typeof showToast === 'function') showToast('Ad not ready right now — check connection & try again!', false);
+          return;
+        }
+      } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.showRewarded) {
+        window.__onNativeAdReward = () => { if (typeof onReward === 'function') onReward(); };
         window.AndroidAdMob.showRewarded(label);
         return;
       }
-      // Safe Interactive Web Preview Simulator
+      // Safe Interactive Web Preview Simulator (Browser / GitHub Pages fallback)
       this.openSimulator('REWARDED VIDEO', label, 4, true, onReward);
     }
     async maybeShowInterstitial(isFirstLevel, onDone) {
@@ -1718,15 +1859,42 @@
       this.matchesSinceAd = 0;
       this.lastInterstitialTs = now;
 
-      if (this.bridge === 'capacitor') {
-        try {
-          const AdMob = window.Capacitor.Plugins.AdMob;
-          await AdMob.prepareInterstitial({ adId: this.getIds().interstitialId, isTesting: ADMOB_CONFIG.testingMode });
-          await AdMob.showInterstitial();
+      this.bridge = this.detectBridge();
+      const AdMob = this.getCapacitorAdMob();
+      if (AdMob) {
+        if (this.interstitialBusy) { if (onDone) onDone(); return; }
+        this.interstitialBusy = true;
+        let finished = false;
+        const handles = [];
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          this.interstitialBusy = false;
+          while (handles.length) {
+            const h = handles.pop();
+            try { if (h && typeof h.remove === 'function') h.remove(); } catch (_) {}
+          }
           if (onDone) onDone();
+        };
+        try {
+          await this.initNative();
+          if (typeof AdMob.addListener === 'function') {
+            const hDismiss = await AdMob.addListener('interstitialAdDismissed', () => finish());
+            const hFail = await AdMob.addListener('interstitialAdFailedToShow', () => finish());
+            handles.push(hDismiss, hFail);
+          }
+          await AdMob.prepareInterstitial({
+            adId: this.getIds().interstitialId,
+            isTesting: ADMOB_CONFIG.testing
+          });
+          await AdMob.showInterstitial();
+          if (typeof AdMob.addListener !== 'function') finish();
           return;
-        } catch (e) {}
-      } else if (this.bridge === 'webview' && window.AndroidAdMob.showInterstitial) {
+        } catch (e) {
+          finish();
+          return;
+        }
+      } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.showInterstitial) {
         window.__onNativeInterstitialDone = () => { if (onDone) onDone(); };
         window.AndroidAdMob.showInterstitial();
         return;
@@ -2787,7 +2955,9 @@
     badgeCountTag.textContent = `${unlockedBadges} / ${ACHIEVEMENT_DEFS.length}`;
 
     // Shop Status
-    adSdkModeTag.textContent = adMob.bridge.toUpperCase().replace('_', ' ');
+    adSdkModeTag.textContent = adMob.bridge === 'capacitor'
+      ? (ADMOB_CONFIG.testing ? 'ADMOB NATIVE (TEST)' : 'ADMOB NATIVE')
+      : adMob.bridge.toUpperCase().replace('_', ' ');
     btnToggleNoAds.textContent = save.noAds ? 'ACTIVE ✓' : 'ENABLE (TEST)';
     btnToggleNoAds.className = `btn-3d ${save.noAds ? 'btn-green' : 'btn-slate'}`;
     document.getElementById('btnShopAdCrate').textContent = save.bonusCrateReady ? 'READY ✓' : 'FREE';
@@ -5134,7 +5304,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.2';
+  const APP_VERSION = '1.0.3';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {

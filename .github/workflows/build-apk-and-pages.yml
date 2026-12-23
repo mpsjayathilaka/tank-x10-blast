@@ -90,6 +90,47 @@ jobs:
             console.log("Patched MainActivity:\n" + tag);
           '
 
+      - name: Configure Google AdMob App ID in AndroidManifest.xml and strings.xml
+        run: |
+          # PRODUCTION SETUP: Replace the Google Test App ID below with your real AdMob App ID
+          # from AdMob Console -> Apps -> App settings (format: ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY)
+          node -e '
+            const fs = require("fs");
+            const ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713";
+
+            // 1. Add AdMob APPLICATION_ID meta-data inside <application> in AndroidManifest.xml
+            const manifestPath = "android/app/src/main/AndroidManifest.xml";
+            let manifest = fs.readFileSync(manifestPath, "utf8");
+            const metaRe = /<meta-data\b[^>]*android:name="com\.google\.android\.gms\.ads\.APPLICATION_ID"[^>]*\/>/;
+            const metaTag = "        <meta-data\n            android:name=\"com.google.android.gms.ads.APPLICATION_ID\"\n            android:value=\"@string/admob_app_id\" />";
+            if (metaRe.test(manifest)) {
+              manifest = manifest.replace(metaRe, () => metaTag.trim());
+            } else if (manifest.includes("</application>")) {
+              manifest = manifest.replace("</application>", () => metaTag + "\n    </application>");
+            } else {
+              console.error("Could not find </application> in AndroidManifest.xml");
+              process.exit(1);
+            }
+            fs.writeFileSync(manifestPath, manifest, "utf8");
+            console.log("Configured AdMob APPLICATION_ID meta-data in AndroidManifest.xml");
+
+            // 2. Add admob_app_id string inside <resources> in strings.xml
+            const stringsPath = "android/app/src/main/res/values/strings.xml";
+            let stringsXml = fs.readFileSync(stringsPath, "utf8");
+            const strRe = /<string\s+name="admob_app_id"[^>]*>[\s\S]*?<\/string>/;
+            const strTag = "    <string name=\"admob_app_id\">" + ADMOB_APP_ID + "</string>";
+            if (strRe.test(stringsXml)) {
+              stringsXml = stringsXml.replace(strRe, () => strTag.trim());
+            } else if (stringsXml.includes("</resources>")) {
+              stringsXml = stringsXml.replace("</resources>", () => strTag + "\n</resources>");
+            } else {
+              console.error("Could not find </resources> in strings.xml");
+              process.exit(1);
+            }
+            fs.writeFileSync(stringsPath, stringsXml, "utf8");
+            console.log("Configured admob_app_id in strings.xml: " + ADMOB_APP_ID);
+          '
+
       - name: Build Debug APK
         working-directory: android
         run: |
