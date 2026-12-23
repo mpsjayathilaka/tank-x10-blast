@@ -641,18 +641,10 @@
   .nav-ico { font-size: 19px; line-height: 1; }
   .nav-lbl { font-size: 10px; font-weight: 800; }
 
-  /* ================= ADMOB BANNER SLOT (MENUS ONLY — NEVER DURING GAMEPLAY!) ================= */
-  #adBannerBar {
-    width: 100%;
-    min-height: 52px;
-    padding: 4px 10px max(4px, var(--safe-bottom));
-    background: #060b16;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    z-index: 40;
+  /* ================= ADMOB BANNER SLOT (HIDDEN — REWARDED & INTERSTITIAL ADS ONLY) ================= */
+  #adBannerBar,
+  #resultBannerSlot {
+    display: none !important;
   }
   .ad-banner-slot {
     width: min(320px, 100%);
@@ -1255,6 +1247,334 @@
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
+  .home-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* =========================================================================
+     MOBILE LANDSCAPE ZERO-SCROLL 2-COLUMN LOBBY & SLIM GAMEPLAY HUD
+     Targets 800x360, 844x390, 915x412 and all compact landscape viewports
+     ========================================================================= */
+  @media (orientation: landscape) and (max-height: 540px) {
+    #lobbyShell {
+      background: linear-gradient(180deg, rgba(6, 11, 22, 0.62) 0%, rgba(11, 18, 34, 0.14) 36%, rgba(6, 11, 22, 0.66) 100%);
+    }
+    #lobbyShell.home-active {
+      background: radial-gradient(ellipse at 50% 48%, rgba(6, 11, 22, 0.08) 0%, rgba(6, 11, 22, 0.56) 100%);
+    }
+
+    /* Slim Top HUD Bar (~40px) */
+    .lobby-header {
+      height: 40px;
+      min-height: 40px;
+      padding: 4px max(12px, var(--safe-right)) 4px max(12px, var(--safe-left));
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.86), rgba(7, 12, 24, 0.28));
+    }
+    .rank-chip {
+      height: 30px;
+      padding: 2px 11px 2px 4px;
+      gap: 6px;
+      background: rgba(11, 18, 34, 0.86);
+    }
+    .rank-avatar {
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+    }
+    .rank-text {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1;
+    }
+    .rank-title { font-size: 11px; letter-spacing: 0.5px; }
+    .rank-stars { font-size: 11px; color: #f8fafc; }
+
+    .resource-row { gap: 6px; }
+    .coin-pill {
+      height: 30px;
+      padding: 2px 5px 2px 10px;
+      font-size: 12px;
+      gap: 6px;
+    }
+    .coin-plus { width: 20px; height: 20px; font-size: 14px; }
+    .lobby-header .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    /* Middle Body */
+    .lobby-body {
+      padding: 6px max(16px, var(--safe-right)) 6px max(16px, var(--safe-left));
+      justify-content: flex-start;
+    }
+    #lobbyShell.home-active .lobby-body {
+      overflow: hidden;
+      justify-content: center;
+      padding: 4px max(18px, var(--safe-right)) 4px max(18px, var(--safe-left));
+    }
+    .tab-pane {
+      max-width: min(860px, 100%);
+    }
+
+    /* 2-Column Floating Home Lobby */
+    #tab-home {
+      justify-content: center;
+      flex: 0 1 auto;
+    }
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(12px, 2.6vw, 24px);
+      width: 100%;
+      flex: 0 1 auto;
+    }
+    .home-col-left {
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+    .hero-brand {
+      text-align: left;
+      margin-top: 0;
+      width: 100%;
+    }
+    .brand-pill {
+      font-size: 9.5px;
+      letter-spacing: 0.9px;
+      padding: 3px 10px;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: clamp(24px, 4.1vw, 35px);
+      line-height: 1.02;
+      letter-spacing: 0.6px;
+    }
+    .hero-sub {
+      font-size: 11px;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f1f5f9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Left Column Quick Action Row: 3 compact dark-glass cards */
+    .home-quick-row {
+      width: 100%;
+      gap: 7px;
+      margin: 0;
+    }
+    .quick-card {
+      padding: 7px 5px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(9, 14, 28, 0.90));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .quick-ico {
+      height: 20px;
+      margin-bottom: 2px;
+    }
+    .quick-ico .ic-lg { width: 17px; height: 17px; }
+    .quick-lbl { font-size: 10.5px; line-height: 1.15; white-space: nowrap; }
+    .quick-sub { font-size: 9px; margin-top: 1px; white-space: nowrap; }
+
+    /* Right Column Floating Stage Card */
+    .stage-spotlight {
+      margin-top: 0;
+      padding: 11px 13px;
+      border-radius: 19px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(9, 14, 28, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .stage-nav-row { margin-bottom: 7px; }
+    .stage-kicker { font-size: 9.5px; letter-spacing: 0.7px; }
+    .stage-name { font-size: 16px; margin: 1px 0; }
+    .stage-stars { font-size: 13.5px; letter-spacing: 2px; }
+    .play-cta {
+      padding: 10px 14px;
+      font-size: 15px;
+      border-radius: 14px;
+      margin-bottom: 7px;
+    }
+    .mode-pair { gap: 7px; }
+    .mode-pair .btn-3d {
+      padding: 8px 6px;
+      font-size: 10.5px;
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+
+    /* Slim Horizontal Bottom Nav Bar (~42px) */
+    .lobby-nav {
+      height: 42px;
+      min-height: 42px;
+      padding: 4px max(12px, var(--safe-right)) max(4px, var(--safe-bottom)) max(12px, var(--safe-left));
+      gap: 6px;
+      background: rgba(8, 13, 26, 0.92);
+    }
+    .nav-tab {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.15));
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
+    .nav-tab.active::before {
+      top: -1px;
+      left: 28%;
+      right: 28%;
+      height: 2.5px;
+    }
+    .nav-tab .notif-dot { top: 2px; right: 6px; width: 9px; height: 9px; }
+    .ic-nav { width: 16px; height: 16px; margin: 0; }
+    .nav-lbl { font-size: 11.5px; font-weight: 800; line-height: 1; }
+
+    /* Compact Multi-Column Secondary Tabs (Stages, Garage, Quests, Shop) */
+    .section-card {
+      padding: 10px 12px;
+      border-radius: 16px;
+      margin-bottom: 8px;
+    }
+    .section-head { margin-bottom: 7px; }
+    .section-head h2 { font-size: 13.5px; }
+    .stage-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .stage-tile {
+      padding: 7px 8px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+    .st-top { font-size: 9.5px; }
+    .st-name { font-size: 11px; }
+    .st-stars { font-size: 10.5px; }
+
+    #tab-garage:not(.hidden) {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+      gap: 10px;
+      align-items: start;
+    }
+    #tab-missions:not(.hidden) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 10px;
+      align-items: start;
+    }
+    #tab-missions .section-card { margin-top: 0 !important; }
+    #tab-shop:not(.hidden) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .skin-card { padding: 7px; border-radius: 12px; gap: 4px; }
+    .skin-swatch { width: 42px; height: 22px; font-size: 12px; }
+    .skin-name { font-size: 11px; }
+    .upg-item { padding: 7px 9px; border-radius: 12px; }
+    .upg-info h3 { font-size: 12px; }
+    .upg-info p { font-size: 10px; }
+    .upg-buy { min-width: 68px; padding: 6px 8px; font-size: 11px; }
+    .mission-item { padding: 7px 10px; margin-bottom: 6px; }
+    .mission-title { font-size: 11.5px; }
+    .badge-card { padding: 7px 8px; gap: 4px; }
+    .badge-ico { width: 24px; height: 24px; }
+    .badge-name { font-size: 10.5px; }
+    .badge-desc { font-size: 9.5px; }
+    .shop-row { padding: 8px 10px; margin-bottom: 6px; border-radius: 13px; }
+    .shop-info h3 { font-size: 12px; }
+    .shop-info p { font-size: 10px; }
+
+    /* Slim Active Gameplay HUD Pinned Close to Screen Edges */
+    .hud-top {
+      top: 6px;
+      left: max(10px, var(--safe-left));
+      right: max(10px, var(--safe-right));
+    }
+    #gameHud .pill { padding: 4px 9px; font-size: 11px; gap: 4px; }
+    #gameHud .icon-btn { width: 30px; height: 30px; border-radius: 10px; font-size: 13px; }
+    .ammo-strip {
+      top: 40px;
+      left: max(10px, var(--safe-left));
+      padding: 3px 8px;
+    }
+    .ammo-strip .ic { width: 13px; height: 13px; }
+    .wind-pill {
+      top: 40px;
+      right: max(10px, var(--safe-right));
+      padding: 3px 8px;
+      font-size: 10px;
+    }
+    .swarm-pill {
+      top: 40px;
+      font-size: 12.5px;
+      padding: 4px 12px;
+    }
+    .combo-meter {
+      top: 68px;
+      min-width: 150px;
+      padding: 4px 10px 6px;
+    }
+    .toast-pill {
+      top: 40px;
+      font-size: 11px;
+      padding: 4px 12px;
+    }
+    .hud-bottom {
+      bottom: 6px;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      width: auto;
+      max-width: calc(100% - 20px);
+      gap: 7px;
+    }
+    .dock-row { flex-wrap: nowrap; gap: 7px; }
+    .fury-btn { padding: 6px 11px; font-size: 11px; }
+    .aim-hint { padding: 6px 11px; font-size: 11px; gap: 6px; }
+    .btn-fire-mini { padding: 7px 16px; font-size: 12px; }
+    .cancel-drop { bottom: 48px; padding: 5px 13px; font-size: 11px; }
+
+    /* Compact Landscape Modals (Result / Pause / Daily / Settings) */
+    .overlay { padding: 8px 14px; }
+    .modal-card {
+      padding: 13px 16px;
+      border-radius: 20px;
+      max-width: 470px;
+      max-height: calc(100dvh - 16px);
+    }
+    .modal-card h2 { font-size: 19px; margin: 2px 0 3px; }
+    .modal-sub { font-size: 11.5px; margin-bottom: 8px; }
+    .big-stars { font-size: 26px; margin: 0 0 4px; }
+    .stats-row { margin: 7px 0 10px; gap: 6px; }
+    .stat-box { padding: 6px 4px; border-radius: 11px; }
+    .stat-val { font-size: 14px; }
+    .modal-actions { gap: 6px; }
+    .modal-actions .btn-3d { padding: 9px 12px; font-size: 13px; border-radius: 12px; }
+    .modal-pair .btn-3d { padding: 8px 10px; font-size: 12px; }
+    .day-grid { margin: 7px 0 10px; gap: 5px; }
+    .day-cell { padding: 5px 3px; border-radius: 10px; }
+    .day-ico { font-size: 15px; margin: 1px 0; }
+    .setting-row { padding: 8px 11px; margin-bottom: 6px; font-size: 12px; }
+  }
+
 </style>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -1268,7 +1588,7 @@
   <canvas id="gameCanvas"></canvas>
 
   <!-- ===================== MOBILE GAME HOME LOBBY ===================== -->
-  <div id="lobbyShell">
+  <div id="lobbyShell" class="home-active">
     <!-- Top Profile & Resource Header -->
     <header class="lobby-header">
       <div class="rank-chip">
@@ -1292,29 +1612,31 @@
       <!-- TAB 1: HOME HUB -->
       <section class="tab-pane" id="tab-home">
         <div class="home-hero">
-          <div class="hero-brand">
-            <div class="brand-pill"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg> ×10 MULTIPLY ARTILLERY</div>
-            <h1 class="hero-title">TANK ×10 BLAST</h1>
-            <p class="hero-sub" id="heroSub">Aim through +5 → ×10 gates, trigger TNT chains &amp; crush boss fortresses!</p>
-          </div>
+          <div class="home-col-left">
+            <div class="hero-brand">
+              <div class="brand-pill"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg> ×10 MULTIPLY ARTILLERY</div>
+              <h1 class="hero-title">TANK ×10 BLAST</h1>
+              <p class="hero-sub" id="heroSub">Aim through +5 → ×10 gates, trigger TNT chains &amp; crush boss fortresses!</p>
+            </div>
 
-          <div class="home-quick-row">
-            <button class="quick-card gold-border" id="btnDailyGift">
-              <span class="notif-dot hidden" id="dotDailyGift"></span>
-              <span class="quick-ico"><svg class="ic ic-lg ic-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8c-2 0-4-1-4-2.5S9.5 3 11 4.5L12 8zm0 0c2 0 4-1 4-2.5S14.5 3 13 4.5L12 8z"/></svg></span>
-              <span class="quick-lbl" id="lblDailyGift">Daily Gift</span>
-              <span class="quick-sub" id="subDailyGift">Day 1</span>
-            </button>
-            <button class="quick-card purple-border" id="btnDailyChallenge">
-              <span class="quick-ico"><svg class="ic ic-lg ic-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span>
-              <span class="quick-lbl" id="lblDailyChal">Daily Map</span>
-              <span class="quick-sub" id="subDailyChal">+150 <svg class="ic ic-gold" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#92400e" stroke-width="1.3"/><path d="M12 8.5v7M10 10.5h3.2a1.5 1.5 0 0 1 0 3H10" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg></span>
-            </button>
-            <button class="quick-card green-border" id="btnLobbyFreeAd">
-              <span class="quick-ico"><svg class="ic ic-lg ic-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg></span>
-              <span class="quick-lbl" id="lblFreeAd">Free +100</span>
-              <span class="quick-sub">Watch Ad</span>
-            </button>
+            <div class="home-quick-row">
+              <button class="quick-card gold-border" id="btnDailyGift">
+                <span class="notif-dot hidden" id="dotDailyGift"></span>
+                <span class="quick-ico"><svg class="ic ic-lg ic-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8c-2 0-4-1-4-2.5S9.5 3 11 4.5L12 8zm0 0c2 0 4-1 4-2.5S14.5 3 13 4.5L12 8z"/></svg></span>
+                <span class="quick-lbl" id="lblDailyGift">Daily Gift</span>
+                <span class="quick-sub" id="subDailyGift">Day 1</span>
+              </button>
+              <button class="quick-card purple-border" id="btnDailyChallenge">
+                <span class="quick-ico"><svg class="ic ic-lg ic-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span>
+                <span class="quick-lbl" id="lblDailyChal">Daily Map</span>
+                <span class="quick-sub" id="subDailyChal">+150 <svg class="ic ic-gold" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#92400e" stroke-width="1.3"/><path d="M12 8.5v7M10 10.5h3.2a1.5 1.5 0 0 1 0 3H10" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              </button>
+              <button class="quick-card green-border" id="btnLobbyFreeAd">
+                <span class="quick-ico"><svg class="ic ic-lg ic-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg></span>
+                <span class="quick-lbl" id="lblFreeAd">Free +100</span>
+                <span class="quick-sub">Watch Ad</span>
+              </button>
+            </div>
           </div>
 
           <!-- Selected Stage Spotlight + Play CTA -->
@@ -1414,7 +1736,7 @@
           </div>
           <div class="shop-row">
             <div class="shop-info">
-              <h3>Remove Banner &amp; Interstitial Ads</h3>
+              <h3>Remove Interstitial Ads</h3>
               <p id="lblNoAdsDesc">Test toggle for IAP "No Ads" entitlement (keeps optional rewarded ads).</p>
             </div>
             <button class="btn-3d btn-slate" style="padding:9px 12px; font-size:11.5px;" id="btnToggleNoAds">OFF</button>
@@ -1426,7 +1748,7 @@
             <span class="section-tag" id="adSdkModeTag">WEB PREVIEW</span>
           </div>
           <p style="font-size:11.5px; color:#cbd5e1; line-height:1.5;">
-            Auto-detects <strong>Capacitor AdMob</strong>, <strong>Cordova AdMob</strong>, or <strong>Android WebView Bridge</strong>. Currently running safe interactive AdMob preview mode for browser testing. Banner ads show <strong>only in menus</strong> and hide automatically during gameplay.
+            Auto-detects <strong>Capacitor AdMob</strong> on Android with safe web preview fallback in browsers. Clean banner-free lobby — uses <strong>Rewarded Video</strong> and post-stage <strong>Interstitial</strong> ads only.
           </p>
         </div>
       </section>
@@ -1715,56 +2037,9 @@
       return this.initPromise;
     }
     async showBanner(location = 'lobby') {
-      const noAds = typeof save !== 'undefined' && save.noAds;
-      const lobbyBar = document.getElementById('adBannerBar');
-      const resultBar = document.getElementById('resultBannerSlot');
-      if (noAds || location === 'game') {
-        this.desiredBannerVisible = false;
-        if (lobbyBar) lobbyBar.classList.add('hidden');
-        if (resultBar) resultBar.classList.add('hidden');
-        this.hideNativeBanner();
-        return;
-      }
-      this.desiredBannerVisible = true;
-      this.bridge = this.detectBridge();
-      const AdMob = this.getCapacitorAdMob();
-      if (AdMob) {
-        // Hide web preview placeholder boxes while native AdMob banner renders
-        if (resultBar) resultBar.classList.add('hidden');
-        if (lobbyBar) {
-          const previewSlot = lobbyBar.querySelector('.ad-banner-slot');
-          if (previewSlot) previewSlot.style.display = 'none';
-          if (location !== 'lobby') lobbyBar.classList.add('hidden');
-        }
-        try {
-          await this.initNative();
-          if (!this.desiredBannerVisible || (typeof save !== 'undefined' && save.noAds) || screenState === 'game') {
-            return;
-          }
-          if (!this.nativeBannerCreated) {
-            await AdMob.showBanner({
-              adId: this.getIds().bannerId,
-              adSize: 'ADAPTIVE_BANNER',
-              position: 'BOTTOM_CENTER',
-              margin: 0,
-              isTesting: ADMOB_CONFIG.testing
-            });
-            this.nativeBannerCreated = true;
-            this.nativeBannerVisible = true;
-          } else if (!this.nativeBannerVisible) {
-            await AdMob.resumeBanner();
-            this.nativeBannerVisible = true;
-          }
-        } catch (e) {
-          this.nativeBannerCreated = false;
-          this.nativeBannerVisible = false;
-        }
-      } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.showBanner) {
-        window.AndroidAdMob.showBanner();
-      } else {
-        if (lobbyBar) lobbyBar.classList.toggle('hidden', location !== 'lobby');
-        if (resultBar) resultBar.classList.toggle('hidden', location !== 'result');
-      }
+      // Banner ads intentionally disabled for clean banner-free fullscreen landscape UI.
+      // Ads run strictly as native Rewarded Video ads and post-stage Interstitial ads.
+      this.hideBanner();
     }
     hideBanner() {
       this.desiredBannerVisible = false;
@@ -2643,7 +2918,7 @@
 
   function computeBaseScale() {
     if (screenState === 'home') {
-      return isPortrait() ? Math.max(vw / 760, vh / 1350) : Math.min(vw / WORLD_W, vh / WORLD_H) * 1.12;
+      return isPortrait() ? Math.max(vw / 760, vh / 1350) : Math.min(vw / WORLD_W, vh / WORLD_H) * 1.04;
     }
     if (isPortrait() && !cam.peekFull) {
       return Math.max(vw / 940, vh / 1450);
@@ -2653,8 +2928,8 @@
 
   function updateCameraTargets(instant = false) {
     if (screenState === 'home') {
-      cam.targetX = isPortrait() ? 380 : 540;
-      cam.targetY = isPortrait() ? 450 : 395;
+      cam.targetX = isPortrait() ? 380 : 635;
+      cam.targetY = isPortrait() ? 450 : 385;
       cam.targetZoom = 1.0;
     } else if (isPortrait() && !cam.peekFull) {
       if (mode === 'flying' && missiles.length > 0) {
@@ -2750,6 +3025,7 @@
 
   function switchTab(tabName) {
     activeTab = tabName;
+    lobbyShell.classList.toggle('home-active', tabName === 'home');
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
     const target = document.getElementById(`tab-${tabName}`);
     if (target) target.classList.remove('hidden');
@@ -2765,7 +3041,7 @@
 
     rankAvatar.textContent = rk.ico;
     rankTitle.textContent = rk.title;
-    rankStars.textContent = `⭐ ${totalSt} / ${LEVELS.length * 3}`;
+    rankStars.textContent = `★ ${totalSt}/${LEVELS.length * 3}`;
     lobbyCoins.textContent = save.coins;
     heroSub.textContent = t.heroSub;
     btnBattle.innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg> BATTLE NOW`;
@@ -2991,7 +3267,7 @@
     bumpers = (L.bumpers || []).map(b => ({ ...b, pulse: 0 }));
     adMob.showBanner('lobby');
     updateCameraTargets(true);
-    refreshLobbyUI();
+    switchTab('home');
   }
 
   /* =========================================================================
@@ -5304,7 +5580,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.3';
+  const APP_VERSION = '1.0.4';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
