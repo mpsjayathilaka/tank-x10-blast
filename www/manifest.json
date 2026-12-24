@@ -1,12 +1,12 @@
 {
   "name": "Tank x10 Blast",
   "short_name": "Tank x10",
-  "description": "Artillery math-multiplier game with boss fortresses, combo fever mode, dynamic weather, and daily challenges.",
+  "description": "Artillery math-multiplier arcade game with 25 Timber & Stone Castle stages, glowing energy ring portals, combo fever mode, and dynamic weather.",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#070e22",
+  "theme_color": "#070e22",
   "icons": [
     {
       "src": "assets/app_icon_192.png",
