@@ -1,6 +1,6 @@
 {
-  "version": "1.0.11",
-  "releaseNotes": "Added collapsing fortress gravity, TNT shockwaves, tank recoil, bouncing debris, wind-reactive smoke, and Back button Exit/Home confirmation",
+  "version": "1.0.12",
+  "releaseNotes": "Angry Birds-style graphic overhaul: textured blocks with damage cracks, expressive enemies, detailed tank, sparking TNT, and layered explosions",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-24"
 }
