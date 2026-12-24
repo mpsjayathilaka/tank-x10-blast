@@ -486,6 +486,36 @@
   .stage-tile:active { transform: scale(0.96); }
   .stage-tile.active { border-color: var(--gold); background: rgba(251, 191, 36, 0.14); }
   .stage-tile.boss { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.1); }
+  .stage-tile.locked {
+    opacity: 0.74;
+    filter: grayscale(0.55);
+    background: rgba(10, 16, 30, 0.84);
+    border-color: rgba(148, 163, 184, 0.28);
+    cursor: not-allowed;
+  }
+  .stage-tile.locked.boss {
+    border-color: rgba(239, 68, 68, 0.34);
+    background: rgba(28, 14, 22, 0.84);
+  }
+  .stage-tile.locked:active { transform: none; }
+  .stage-tile.locked .st-top { color: #94a3b8; }
+  .stage-tile.locked .st-name { color: #cbd5e1; }
+  .st-lock-ico {
+    width: 13px;
+    height: 13px;
+    color: #cbd5e1;
+    flex-shrink: 0;
+    vertical-align: -2px;
+  }
+  .st-lock-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #cbd5e1;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
   .st-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; color: var(--sky); }
   .st-name { font-size: 12.5px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st-stars { font-size: 12px; color: var(--gold); letter-spacing: 1px; }
@@ -839,11 +869,13 @@
   /* Mission Complete / Tip Toast */
   .toast-pill {
     position: absolute;
+    z-index: 80;
+    pointer-events: none;
     top: max(88px, calc(var(--safe-top) + 82px));
     left: 50%;
     transform: translateX(-50%) translateY(-8px);
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1.5px solid rgba(56, 189, 248, 0.58);
     color: #e0f2fe;
     font-size: 12px;
     font-weight: 800;
@@ -853,10 +885,11 @@
     text-align: center;
     opacity: 0;
     transition: opacity 0.25s ease, transform 0.25s ease;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   }
   .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .toast-pill.quest { border-color: #4ade80; color: #bbf7d0; background: rgba(5, 46, 22, 0.92); }
+  .toast-pill.lock { border-color: #fbbf24; color: #fef3c7; background: rgba(28, 19, 8, 0.95); }
 
   .combo-banner {
     position: absolute;
@@ -1869,15 +1902,281 @@
     .setting-row { padding: 8px 11px; margin-bottom: 6px; font-size: 12px; }
   }
 
+  /* ===================== ANIMATED LOADING / SPLASH SCREEN ===================== */
+  #loadingScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: max(18px, calc(var(--safe-top) + 12px)) max(18px, var(--safe-right)) max(18px, calc(var(--safe-bottom) + 12px)) max(18px, var(--safe-left));
+    background: #0b1220 url('assets/loading_bg.jpg') center center / cover no-repeat;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity 0.42s ease, transform 0.42s ease;
+  }
+  #loadingScreen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 11, 24, 0.56) 0%,
+      rgba(6, 11, 24, 0.08) 32%,
+      rgba(6, 11, 24, 0.12) 60%,
+      rgba(6, 11, 24, 0.84) 100%
+    );
+    pointer-events: none;
+  }
+  #loadingScreen.fade-out {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .ls-header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-top: clamp(4px, 2.5vh, 22px);
+    animation: lsFloat 2.4s ease-in-out infinite;
+  }
+  @keyframes lsFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .ls-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    color: #fde047;
+    font-size: clamp(9.5px, 1.4vw, 12px);
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+  .ls-title {
+    margin: 0;
+    font-size: clamp(28px, 6.2vw, 54px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.02;
+    background: linear-gradient(180deg, #fffbeb 0%, #fde047 36%, #f59e0b 72%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #451a03;
+    filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
+  }
+  .ls-bottom {
+    position: relative;
+    z-index: 2;
+    width: min(86vw, 420px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(4px, 2vh, 18px);
+  }
+  .ls-status-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px;
+  }
+  .ls-tip {
+    font-size: clamp(11.5px, 1.8vw, 13.5px);
+    font-weight: 800;
+    color: #f8fafc;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    letter-spacing: 0.2px;
+  }
+  .ls-pct {
+    font-size: clamp(11.5px, 1.8vw, 13.5px);
+    font-weight: 900;
+    color: #fde047;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  }
+  .ls-bar-track {
+    width: 100%;
+    height: 14px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 2px solid rgba(251, 191, 36, 0.58);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+  }
+  .ls-bar-fill {
+    position: relative;
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f59e0b 0%, #fde047 52%, #fb923c 100%);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.85);
+    transition: width 0.08s linear;
+    overflow: hidden;
+  }
+  .ls-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      rgba(255, 255, 255, 0.28) 0px,
+      rgba(255, 255, 255, 0.28) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+    animation: lsStripe 0.75s linear infinite;
+  }
+  @keyframes lsStripe {
+    from { background-position: 0 0; }
+    to { background-position: 28px 0; }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #loadingScreen {
+      padding: max(10px, var(--safe-top)) max(18px, var(--safe-right)) max(12px, var(--safe-bottom)) max(18px, var(--safe-left));
+    }
+    .ls-header { margin-top: 2px; gap: 3px; }
+    .ls-title { font-size: clamp(24px, 4.6vw, 38px); }
+    .ls-bottom { width: min(74vw, 380px); gap: 6px; margin-bottom: 2px; }
+    .ls-bar-track { height: 12px; }
+  }
+
 </style>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app_icon_192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/app_icon_512.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/app_icon_192.png">
+  <link rel="preload" as="image" href="assets/loading_bg.jpg">
   <meta name="theme-color" content="#0b1220">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Tank x10 Blast">
 </head>
 <body>
+<!-- ===================== ANIMATED LOADING / SPLASH SCREEN ===================== -->
+<div id="loadingScreen" role="status" aria-live="polite" aria-label="Loading Tank x10 Blast">
+  <div class="ls-header">
+    <div class="ls-badge">⚡ ×10 MULTIPLY ARTILLERY</div>
+    <div class="ls-title">TANK ×10 BLAST</div>
+  </div>
+  <div class="ls-bottom">
+    <div class="ls-status-row">
+      <span class="ls-tip" id="loadingTip">Warming up cannons...</span>
+      <span class="ls-pct" id="loadingPct">0%</span>
+    </div>
+    <div class="ls-bar-track">
+      <div class="ls-bar-fill" id="loadingBarFill"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const screenEl = document.getElementById('loadingScreen');
+  const fillEl = document.getElementById('loadingBarFill');
+  const pctEl = document.getElementById('loadingPct');
+  const tipEl = document.getElementById('loadingTip');
+  if (!screenEl) return;
+
+  const tips = [
+    'Warming up cannons...',
+    'Calibrating ×10 gates...',
+    'Loading battlefields...'
+  ];
+  const preloadList = [
+    'assets/loading_bg.jpg',
+    'assets/bg/bg_01_desert.jpg',
+    'assets/bg/bg_02_canyon.jpg',
+    'assets/bg/bg_03_jungle.jpg',
+    'assets/app_icon_192.png'
+  ];
+
+  const totalAssets = preloadList.length + 1; // +1 for window load
+  let loadedAssets = 0;
+  let dismissed = false;
+  let shownPct = 0;
+  const startTs = performance.now();
+  const MIN_SHOW_MS = 1150;
+  const HARD_TIMEOUT_MS = 2000;
+
+  function markLoaded() {
+    loadedAssets = Math.min(totalAssets, loadedAssets + 1);
+  }
+  preloadList.forEach((src) => {
+    try {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = markLoaded;
+      img.onerror = markLoaded;
+      img.src = src;
+    } catch (_) {
+      markLoaded();
+    }
+  });
+  if (document.readyState === 'complete') markLoaded();
+  else window.addEventListener('load', markLoaded, { once: true });
+
+  function finishSplash() {
+    if (dismissed) return;
+    dismissed = true;
+    shownPct = 100;
+    if (fillEl) fillEl.style.width = '100%';
+    if (pctEl) pctEl.textContent = '100%';
+    if (tipEl) tipEl.textContent = tips[tips.length - 1];
+    screenEl.classList.add('fade-out');
+    setTimeout(() => {
+      if (screenEl && screenEl.parentNode) screenEl.parentNode.removeChild(screenEl);
+    }, 450);
+  }
+
+  function tick(now) {
+    if (dismissed) return;
+    const elapsed = now - startTs;
+    const assetRatio = loadedAssets / totalAssets;
+    const timeRatio = Math.min(1, elapsed / MIN_SHOW_MS);
+    const hardReady = elapsed >= HARD_TIMEOUT_MS;
+    const ready = hardReady || (loadedAssets >= totalAssets && elapsed >= MIN_SHOW_MS);
+
+    let targetPct = ready ? 100 : Math.min(96, Math.round((timeRatio * 0.62 + assetRatio * 0.38) * 100));
+    if (hardReady) targetPct = 100;
+    shownPct += (targetPct - shownPct) * (ready ? 0.35 : 0.16);
+    if (ready && shownPct > 98.5) shownPct = 100;
+
+    const displayInt = Math.min(100, Math.max(0, Math.round(shownPct)));
+    if (fillEl) fillEl.style.width = displayInt + '%';
+    if (pctEl) pctEl.textContent = displayInt + '%';
+    if (tipEl) {
+      const tipIdx = displayInt < 36 ? 0 : (displayInt < 74 ? 1 : 2);
+      if (tipEl.textContent !== tips[tipIdx]) tipEl.textContent = tips[tipIdx];
+    }
+
+    if (displayInt >= 100 && ready) {
+      setTimeout(finishSplash, 120);
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+  setTimeout(finishSplash, HARD_TIMEOUT_MS + 220);
+})();
+</script>
 <div id="game-wrap">
   <canvas id="gameCanvas"></canvas>
 
@@ -2088,7 +2387,6 @@
       <div class="combo-bar-bg"><div class="combo-bar-fill" id="comboBarFill"></div></div>
     </div>
     <div class="swarm-pill" id="swarmPill">×10 SWARM!</div>
-    <div class="toast-pill" id="toastPill"></div>
     <div class="combo-banner" id="comboBanner">×10 MULTIPLY!</div>
     <div class="cancel-drop" id="cancelDrop">✕ Release here to CANCEL</div>
 
@@ -2108,6 +2406,7 @@
       </div>
     </div>
   </div>
+  <div class="toast-pill" id="toastPill"></div>
 
   <!-- ===================== PAUSE OVERLAY ===================== -->
   <div class="overlay hidden" id="pauseOverlay">
@@ -2552,6 +2851,7 @@
 
   const DEFAULT_SAVE = {
     stars: Array(25).fill(0),
+    unlockedStage: 1,
     coins: 60,
     bestWave: 0,
     upgrades: { power: 0, ammo: 0, sight: 0, blast: 0 },
@@ -2578,9 +2878,17 @@
     if (raw) {
       const p = JSON.parse(raw);
       if (p && typeof p === 'object') {
+        const migratedStars = Array.isArray(p.stars) ? Array.from({ length: 25 }, (_, i) => Number(p.stars[i]) || 0) : Array(25).fill(0);
+        let highestBeatenStage = 0;
+        for (let si = 0; si < migratedStars.length; si++) {
+          if (migratedStars[si] > 0) highestBeatenStage = si + 1;
+        }
+        const savedUnlocked = Math.max(1, parseInt(p.unlockedStage, 10) || 1);
+        const migratedUnlocked = Math.min(25, Math.max(savedUnlocked, highestBeatenStage + 1));
         save = {
           ...DEFAULT_SAVE,
           ...p,
+          unlockedStage: migratedUnlocked,
           upgrades: { ...DEFAULT_SAVE.upgrades, ...(p.upgrades || {}) },
           haptics: typeof p.haptics === 'boolean' ? p.haptics : (p.settings && typeof p.settings.haptics === 'boolean' ? p.settings.haptics : true),
           settings: { ...DEFAULT_SAVE.settings, ...(p.settings || {}) },
@@ -2589,9 +2897,12 @@
           achievements: { ...DEFAULT_SAVE.achievements, ...(p.achievements || {}) },
           achievementsClaimed: { ...DEFAULT_SAVE.achievementsClaimed, ...(p.achievementsClaimed || {}) },
           bestShots: (p.bestShots && typeof p.bestShots === 'object') ? p.bestShots : {},
-          stars: Array.isArray(p.stars) ? Array.from({ length: 25 }, (_, i) => Number(p.stars[i]) || 0) : Array(25).fill(0),
+          stars: migratedStars,
           skinsOwned: Array.isArray(p.skinsOwned) && p.skinsOwned.length ? p.skinsOwned : ['olive']
         };
+        if (p.unlockedStage !== migratedUnlocked) {
+          try { localStorage.setItem('tank_x10_mobile_save_v3', JSON.stringify(save)); } catch (_) {}
+        }
       }
     }
   } catch (e) {}
@@ -3410,13 +3721,33 @@
   /* =========================================================================
      GAME STATE & ADAPTIVE MOBILE CAMERA
      ========================================================================= */
+  function getUnlockedStage() {
+    let highestBeatenStage = 0;
+    for (let i = 0; i < LEVELS.length; i++) {
+      if ((save.stars[i] || 0) > 0) highestBeatenStage = i + 1;
+    }
+    const saved = Math.max(1, parseInt(save.unlockedStage, 10) || 1);
+    const resolved = Math.min(LEVELS.length, Math.max(saved, highestBeatenStage + 1));
+    if (save.unlockedStage !== resolved) {
+      save.unlockedStage = resolved;
+      persistSave();
+    }
+    return resolved;
+  }
+  function getLatestUnlockedIdx() {
+    return Math.max(0, Math.min(LEVELS.length - 1, getUnlockedStage() - 1));
+  }
+  function isStageUnlocked(idx) {
+    return idx >= 0 && idx < getUnlockedStage();
+  }
+
   let vw = 1280, vh = 720, dpr = 1;
   let screenState = 'home'; // 'home' | 'game' | 'pause' | 'result'
   let activeTab = 'home';
   let playType = 'campaign'; // 'campaign' | 'endless' | 'daily'
-  let levelIdx = 0;
+  let levelIdx = getLatestUnlockedIdx();
   let endlessWave = 1;
-  let currentLevel = LEVELS[0];
+  let currentLevel = LEVELS[levelIdx];
   let mode = 'aim'; // 'aim' | 'flying' | 'win' | 'lose'
 
   let time = 0, score = 0, levelCoinsEarned = 0, victoryCoinsGrant = 0;
@@ -3549,11 +3880,12 @@
   /* =========================================================================
      LOBBY & UI RENDERING
      ========================================================================= */
-  function showToast(text, isQuest = false) {
+  function showToast(text, isQuest = false, isLock = false) {
     toastPill.textContent = text;
-    toastPill.classList.toggle('quest', isQuest);
+    toastPill.classList.toggle('quest', !!isQuest);
+    toastPill.classList.toggle('lock', !!isLock);
     toastPill.classList.add('show');
-    toastTimer = isQuest ? 3.5 : 4.2;
+    toastTimer = isLock ? 2.4 : (isQuest ? 3.5 : 4.2);
   }
 
   function trackAchievement(key, delta = 1) {
@@ -3631,12 +3963,15 @@
     dotMissions.classList.toggle('hidden', !hasClaimableMission());
     homeBestWave.textContent = save.bestWave > 0 ? `(W${save.bestWave})` : '';
 
-    // Stage Spotlight
-    const L = LEVELS[levelIdx];
+    // Stage Spotlight (always points to player's latest unlocked stage)
+    const unlockedMax = getUnlockedStage();
+    const latestIdx = unlockedMax - 1;
+    if (!isStageUnlocked(levelIdx)) levelIdx = latestIdx;
+    const L = LEVELS[latestIdx];
     const bio = BIOMES[L.biome || 'desert'];
-    spotKicker.textContent = `STAGE ${levelIdx + 1} / ${LEVELS.length} · ${bio.label}${L.boss ? ' · BOSS 👑' : ''}`;
+    spotKicker.textContent = `STAGE ${latestIdx + 1} / ${LEVELS.length} · ${bio.label}${L.boss ? ' · BOSS 👑' : ''}`;
     spotName.textContent = L.name;
-    const st = save.stars[levelIdx] || 0;
+    const st = save.stars[latestIdx] || 0;
     spotStars.innerHTML = `<svg class="ic ic-star ic-gold" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>`.repeat(st) + `<svg class="ic ic-star" viewBox="0 0 24 24" fill="none" stroke="rgba(148,163,184,0.65)" stroke-width="2"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>`.repeat(3 - st);
 
     // Sync live lobby canvas backdrop to selected stage biome!
@@ -3649,19 +3984,32 @@
       windFans = []; lasers = []; currentWeather = 'none'; currentWind = 0; weatherDrops = [];
     }
 
-    // Stages Grid
+    // Stages Grid (strict level progression lock)
+    const lockSvg = '<svg class="st-lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>';
     stagesStarCount.textContent = `⭐ ${totalSt}/${LEVELS.length * 3}`;
     stageGrid.innerHTML = '';
     LEVELS.forEach((lv, i) => {
+      const locked = !isStageUnlocked(i);
       const btn = document.createElement('button');
-      btn.className = 'stage-tile' + (i === levelIdx ? ' active' : '') + (lv.boss ? ' boss' : '');
+      btn.type = 'button';
+      btn.className = 'stage-tile' + (!locked && i === latestIdx ? ' active' : '') + (lv.boss ? ' boss' : '') + (locked ? ' locked' : '');
+      btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
       const s = save.stars[i] || 0;
       btn.innerHTML = `
-        <div class="st-top"><span>STAGE ${i + 1}</span><span>${lv.boss ? 'BOSS' : BIOMES[lv.biome].label}</span></div>
+        <div class="st-top"><span>STAGE ${i + 1}</span><span>${locked ? lockSvg : (lv.boss ? 'BOSS' : BIOMES[lv.biome].label)}</span></div>
         <div class="st-name">${lv.name}</div>
-        <div class="st-stars">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</div>
+        <div class="st-stars">${locked ? `<span class="st-lock-tag">${lockSvg} LOCKED</span>` : ('★'.repeat(s) + '☆'.repeat(3 - s))}</div>
       `;
-      btn.onclick = () => { sfx.unlock(); sfx.click(); startCampaign(i); };
+      btn.onclick = () => {
+        sfx.unlock();
+        if (locked) {
+          triggerHaptic('hazard');
+          showToast(`Complete Stage ${i} first!`, false, true);
+          return;
+        }
+        sfx.click();
+        startCampaign(i);
+      };
       stageGrid.appendChild(btn);
     });
 
@@ -3828,6 +4176,7 @@
     feverActive = false; feverTimer = 0; feverZoomTimer = 0;
     missiles = []; flakBolts = []; particles = []; debris = []; shockwaves = []; craters = []; floaters = [];
     windFans = []; lasers = []; currentWeather = 'none'; currentWind = 0; weatherDrops = [];
+    levelIdx = getLatestUnlockedIdx();
     const L = LEVELS[levelIdx];
     currentLevel = L;
     fort = buildFortress(L);
@@ -4029,8 +4378,15 @@
   }
 
   function startCampaign(idx) {
-    levelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    const safeIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    if (!isStageUnlocked(safeIdx)) {
+      triggerHaptic('hazard');
+      showToast(`Complete Stage ${safeIdx} first!`, false, true);
+      return false;
+    }
+    levelIdx = safeIdx;
     startMatch(LEVELS[levelIdx], 'campaign');
+    return true;
   }
   function startEndless(wave = 1) {
     endlessWave = wave;
@@ -4595,6 +4951,8 @@
         if (endlessWave > save.bestWave) save.bestWave = endlessWave;
       } else if (playType === 'campaign') {
         if (stars > (save.stars[levelIdx] || 0)) save.stars[levelIdx] = stars;
+        const nextUnlocked = Math.min(LEVELS.length, levelIdx + 2);
+        if (nextUnlocked > (save.unlockedStage || 1)) save.unlockedStage = nextUnlocked;
       }
       persistSave();
 
@@ -4699,6 +5057,8 @@
       o.hitFlash = Math.max(0, o.hitFlash - dt * 5);
     }
 
+    if (toastTimer > 0) { toastTimer -= rawDt; if (toastTimer <= 0) toastPill.classList.remove('show'); }
+
     if (screenState !== 'game' && screenState !== 'result') return;
 
     tank.recoil = Math.max(0, tank.recoil - dt * 5);
@@ -4730,7 +5090,6 @@
     }
 
     if (comboTimer > 0) { comboTimer -= rawDt; if (comboTimer <= 0) comboBanner.classList.remove('show'); }
-    if (toastTimer > 0) { toastTimer -= rawDt; if (toastTimer <= 0) toastPill.classList.remove('show'); }
 
     for (const b of bumpers) b.pulse = Math.max(0, b.pulse - dt * 4);
     for (const wf of windFans) wf.angle += wf.speed * dt;
@@ -5979,7 +6338,7 @@
     stageMetaEl.title = 'Tap to choose stage';
     stageMetaEl.onclick = () => { sfx.unlock(); sfx.click(); switchTab('stages'); };
   }
-  btnBattle.onclick = () => { sfx.unlock(); sfx.click(); startCampaign(levelIdx); };
+  btnBattle.onclick = () => { sfx.unlock(); sfx.click(); startCampaign(getLatestUnlockedIdx()); };
   document.getElementById('btnHomeEndless').onclick = () => { sfx.unlock(); sfx.click(); startEndless(1); };
   document.getElementById('btnStagesEndless').onclick = () => { sfx.unlock(); sfx.click(); startEndless(1); };
   document.getElementById('btnHomeGarage').onclick = () => { sfx.unlock(); sfx.click(); switchTab('garage'); };
@@ -6155,9 +6514,11 @@ btnFury.onclick = () => {
   window.addEventListener('resize', resize);
   window.addEventListener('load', () => {
     resize();
-    fort = buildFortress(LEVELS[0]);
-    gates = LEVELS[0].gates.map(g => ({ ...g, baseY: g.y, pulse: 0, aimHighlighted: false }));
-    obstacles = LEVELS[0].obstacles.map(o => ({ ...o, baseY: o.y, alive: true, hitFlash: 0, maxHp: o.hp || 9999, hp: o.hp || 9999 }));
+    levelIdx = getLatestUnlockedIdx();
+    const initL = LEVELS[levelIdx] || LEVELS[0];
+    fort = buildFortress(initL);
+    gates = (initL.gates || []).map(g => ({ ...g, baseY: g.y, pulse: 0, aimHighlighted: false }));
+    obstacles = (initL.obstacles || []).map(o => ({ ...o, baseY: o.y, alive: true, hitFlash: 0, maxHp: o.hp || 9999, hp: o.hp || 9999 }));
     enterLobby();
     requestAnimationFrame(loop);
   });
@@ -6196,7 +6557,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.8';
+  const APP_VERSION = '1.0.9';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {

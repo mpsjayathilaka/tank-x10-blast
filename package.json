@@ -1,6 +1,6 @@
 {
   "name": "tank-x10-blast",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Tank x10 Blast — Capacitor 6 Android + PWA game with auto-updates",
   "scripts": {
     "sync": "npx cap sync android",

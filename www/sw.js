@@ -1,5 +1,15 @@
-const CACHE_NAME = 'tank-x10-blast-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './version.json'];
+const CACHE_NAME = 'tank-x10-blast-v1.0.9';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './version.json',
+  './assets/loading_bg.jpg',
+  './assets/app_icon_192.png',
+  './assets/app_icon_512.png',
+  './assets/bg/bg_01_desert.jpg'
+];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -70,6 +70,97 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Generate Android launcher icons from app_icon_1024.png
+        run: |
+          if ! python3 -c "from PIL import Image, ImageDraw, ImageFilter" 2>/dev/null; then
+            python3 -m pip install --break-system-packages --quiet Pillow || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+          fi
+          python3 - <<'PY'
+          import os, re
+          from PIL import Image, ImageDraw, ImageFilter
+
+          src_path = "www/assets/app_icon_1024.png"
+          if not os.path.exists(src_path):
+              raise SystemExit(f"Missing icon source: {src_path}")
+
+          LANCZOS = getattr(Image, "Resampling", Image).LANCZOS
+          src = Image.open(src_path).convert("RGBA")
+          res_root = "android/app/src/main/res"
+
+          densities = [
+              ("mipmap-mdpi", 48, 108),
+              ("mipmap-hdpi", 72, 162),
+              ("mipmap-xhdpi", 96, 216),
+              ("mipmap-xxhdpi", 144, 324),
+              ("mipmap-xxxhdpi", 192, 432),
+          ]
+
+          def make_round(img_rgba, size):
+              base = img_rgba.resize((size, size), LANCZOS)
+              scale = 4
+              mask_hi = Image.new("L", (size * scale, size * scale), 0)
+              draw = ImageDraw.Draw(mask_hi)
+              draw.ellipse((0, 0, size * scale - 1, size * scale - 1), fill=255)
+              mask = mask_hi.resize((size, size), LANCZOS)
+              out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              out.paste(base, (0, 0), mask)
+              return out
+
+          def make_adaptive_fg(img_rgba, fg_size):
+              # Full-bleed blurred matching backdrop so adaptive masks never show blank margins
+              bg = img_rgba.resize((fg_size, fg_size), LANCZOS).filter(
+                  ImageFilter.GaussianBlur(radius=max(2, fg_size // 28))
+              )
+              # Scale main art into Android's adaptive safe zone (~74%) with gently feathered edges
+              inner = max(16, int(round(fg_size * 0.74)))
+              art = img_rgba.resize((inner, inner), LANCZOS)
+              edge = max(2, inner // 18)
+              mask = Image.new("L", (inner, inner), 0)
+              mdraw = ImageDraw.Draw(mask)
+              mdraw.rounded_rectangle((edge, edge, inner - 1 - edge, inner - 1 - edge), radius=max(4, inner // 8), fill=255)
+              mask = mask.filter(ImageFilter.GaussianBlur(radius=max(1.5, edge * 0.6)))
+              offset = (fg_size - inner) // 2
+              bg.paste(art, (offset, offset), mask)
+              return bg
+
+          for folder, px, default_fg in densities:
+              d = os.path.join(res_root, folder)
+              os.makedirs(d, exist_ok=True)
+              # Remove any conflicting .webp launcher files if present
+              for base_name in ("ic_launcher", "ic_launcher_round", "ic_launcher_foreground"):
+                  webp = os.path.join(d, base_name + ".webp")
+                  if os.path.exists(webp):
+                      os.remove(webp)
+
+              launcher_path = os.path.join(d, "ic_launcher.png")
+              src.resize((px, px), LANCZOS).save(launcher_path, format="PNG")
+              print(f"Wrote {launcher_path} ({px}x{px})")
+
+              round_path = os.path.join(d, "ic_launcher_round.png")
+              make_round(src, px).save(round_path, format="PNG")
+              print(f"Wrote {round_path} ({px}x{px})")
+
+              fg_path = os.path.join(d, "ic_launcher_foreground.png")
+              if os.path.exists(fg_path):
+                  try:
+                      fg_px = Image.open(fg_path).size[0]
+                  except Exception:
+                      fg_px = default_fg
+                  make_adaptive_fg(src, fg_px).save(fg_path, format="PNG")
+                  print(f"Wrote {fg_path} ({fg_px}x{fg_px})")
+
+          bg_xml = os.path.join(res_root, "values", "ic_launcher_background.xml")
+          if os.path.exists(bg_xml):
+              xml = open(bg_xml, "r", encoding="utf-8").read()
+              xml = re.sub(
+                  r'(<color\s+name="ic_launcher_background"[^>]*>)[^<]*(</color>)',
+                  r'\1#1E56A0\2',
+                  xml,
+              )
+              open(bg_xml, "w", encoding="utf-8").write(xml)
+              print(f"Updated {bg_xml} -> #1E56A0")
+          PY
+
       - name: Lock MainActivity to sensorLandscape in AndroidManifest.xml
         run: |
           node -e '
