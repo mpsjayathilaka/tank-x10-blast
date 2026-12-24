@@ -2530,6 +2530,36 @@
     </div>
   </div>
 
+  <!-- ===================== SMART BACK CONFIRMATION MODALS ===================== -->
+  <div class="overlay top-modal hidden" id="leaveBattleOverlay" role="dialog" aria-modal="true" aria-labelledby="leaveBattleTitle">
+    <div class="modal-card">
+      <div class="brand-pill">PAUSED</div>
+      <h2 id="leaveBattleTitle">Leave Battle?</h2>
+      <p class="modal-sub" id="leaveBattleSub">Your battle is paused. Choose where to go next.</p>
+      <div class="modal-actions">
+        <button class="btn-3d btn-gold" id="btnLeaveResume" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg> Resume</button>
+        <div class="modal-pair">
+          <button class="btn-3d btn-slate" id="btnLeaveHome" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg> Home Menu</button>
+          <button class="btn-3d btn-red" id="btnLeaveExit" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Exit Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay top-modal hidden" id="exitGameOverlay" role="dialog" aria-modal="true" aria-labelledby="exitGameTitle">
+    <div class="modal-card">
+      <div class="brand-pill">EXIT</div>
+      <h2 id="exitGameTitle">Exit Game?</h2>
+      <p class="modal-sub">Are you sure you want to exit Tank x10 Blast?</p>
+      <div class="modal-actions">
+        <div class="modal-pair">
+          <button class="btn-3d btn-slate" id="btnExitCancel" type="button">Cancel</button>
+          <button class="btn-3d btn-red" id="btnExitConfirm" type="button">Exit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== INTERACTIVE ADMOB SIMULATOR (WEB PREVIEW ONLY) ===================== -->
   <div class="overlay top-modal hidden" id="adSimOverlay">
     <div class="ad-sim-box">
@@ -3697,6 +3727,9 @@
   const resultOverlay = document.getElementById('resultOverlay');
   const dailyOverlay = document.getElementById('dailyOverlay');
   const settingsOverlay = document.getElementById('settingsOverlay');
+  const leaveBattleOverlay = document.getElementById('leaveBattleOverlay');
+  const exitGameOverlay = document.getElementById('exitGameOverlay');
+  const adSimOverlay = document.getElementById('adSimOverlay');
 
   const rankAvatar = document.getElementById('rankAvatar');
   const rankTitle = document.getElementById('rankTitle');
@@ -3804,7 +3837,7 @@
   let dragStartWorld = { x: 0, y: 0 };
 
   let cam = { x: WORLD_W / 2, y: WORLD_H / 2, zoom: 1, targetX: WORLD_W / 2, targetY: WORLD_H / 2, targetZoom: 1, finalScale: 1, peekFull: false };
-  const tank = { x: 150, y: GROUND_Y, angle: 0.72, power: 0.74, recoil: 0, heat: 0 };
+  const tank = { x: 150, y: GROUND_Y, angle: 0.72, power: 0.74, recoil: 0, heat: 0, suspY: 0, suspVy: 0, suspTilt: 0, suspTiltV: 0 };
 
   let fort = null, obstacles = [], bumpers = [], gates = [], windFans = [], lasers = [];
   let currentWind = 0, currentWeather = 'none', weatherDrops = [];
@@ -4226,6 +4259,8 @@
     gameHud.classList.add('hidden');
     pauseOverlay.classList.add('hidden');
     resultOverlay.classList.add('hidden');
+    if (leaveBattleOverlay) leaveBattleOverlay.classList.add('hidden');
+    if (exitGameOverlay) exitGameOverlay.classList.add('hidden');
     clearHudEvent();
     toastPill.classList.remove('show');
     windPill.classList.add('hidden');
@@ -4331,6 +4366,7 @@
       const bhp = Math.max(12, Math.round((L.fortHp * item.weight) / wSum));
       blocks.push({
         x: fx + item.c * colW, y: GROUND_Y - (item.r + 1) * rowH, w: colW, h: rowH,
+        col: item.c, row: item.r, vy: 0, rot: 0, vrot: 0, falling: false, fallDist: 0, squash: 0,
         hp: bhp, maxHp: bhp, mat: item.mat, hitFlash: 0, alive: true, isKeep: item.c === 1 && item.r === 0
       });
     }
@@ -4341,7 +4377,7 @@
     const tnts = [];
     for (let i = 0; i < (L.tnt || 0); i++) {
       const s = tntSlots[i % tntSlots.length];
-      tnts.push({ x: s.x, y: s.y, r: 20, alive: true, fuse: 0 });
+      tnts.push({ x: s.x, y: s.y, vx: 0, vy: 0, rot: 0, vrot: 0, r: 20, alive: true, fuse: 0 });
     }
     const enemySlots = [
       { rx: 36, ry: -272 }, { rx: 108, ry: -272 }, { rx: 180, ry: -272 },
@@ -4351,14 +4387,18 @@
     const enemies = [];
     for (let i = 0; i < (L.enemies || 5); i++) {
       const s = enemySlots[i % enemySlots.length];
-      enemies.push({ x: fx + s.rx, y: GROUND_Y + s.ry, vx: 0, vy: 0, rot: 0, bobPhase: Math.random() * Math.PI * 2, knocked: false });
+      enemies.push({ x: fx + s.rx, y: GROUND_Y + s.ry, vx: 0, vy: 0, rot: 0, fallDist: 0, bobPhase: Math.random() * Math.PI * 2, knocked: false });
     }
     const flakDefs = Array.isArray(L.flaks) ? L.flaks : (L.flak ? [L.flak] : []);
-    const flaks = flakDefs.map((fd, idx) => ({
-      x: fx + (fd.rx != null ? fd.rx : (idx === 0 ? 36 : 180)),
-      y: GROUND_Y - fh - 16, angle: Math.PI, cooldown: fd.cooldown,
-      timer: 0.4 + idx * 0.35, freezeTimer: 0, hp: fd.hp, maxHp: fd.hp, alive: true, flash: 0
-    }));
+    const flaks = flakDefs.map((fd, idx) => {
+      const rx = fd.rx != null ? fd.rx : (idx === 0 ? 36 : 180);
+      return {
+        x: fx + rx, y: GROUND_Y - fh - 16, vy: 0, fallDist: 0,
+        col: Math.max(0, Math.min(2, Math.floor(rx / colW))),
+        angle: Math.PI, cooldown: fd.cooldown,
+        timer: 0.4 + idx * 0.35, freezeTimer: 0, hp: fd.hp, maxHp: fd.hp, alive: true, flash: 0
+      };
+    });
     const flak = flaks[0] || null;
     const shield = (L.shieldHp || 0) > 0 ? { hp: L.shieldHp, maxHp: L.shieldHp, regen: L.shieldRegen || 0, regenDelay: 0, flash: 0, crystalX: fx + fw / 2, crystalY: GROUND_Y - fh - 38 } : null;
     const weakPoints = (L.weakPoints || []).map(wp => ({ x: fx + wp.rx, y: GROUND_Y + wp.ry, r: wp.r || 18, hp: wp.hp || 60, maxHp: wp.hp || 60, alive: true, flash: 0 }));
@@ -4391,7 +4431,7 @@
     usedReviveThisMatch = false; doubledCoinsThisMatch = false;
     shakeMag = 0; flashAlpha = 0; slowMoTimer = 0; hitstop = 0; settleTimer = 0;
     collapseTriggered = false; prevShotArc = null; hasFiredFirstShot = false;
-    tank.recoil = 0; tank.heat = 0; tank.angle = 0.72; tank.power = 0.74;
+    tank.recoil = 0; tank.heat = 0; tank.suspY = 0; tank.suspVy = 0; tank.suspTilt = 0; tank.suspTiltV = 0; tank.angle = 0.72; tank.power = 0.74;
 
     missiles = []; flakBolts = []; particles = []; debris = []; shockwaves = []; craters = []; floaters = [];
     fort = buildFortress(L);
@@ -4425,6 +4465,8 @@
     lobbyShell.classList.add('hidden');
     pauseOverlay.classList.add('hidden');
     resultOverlay.classList.add('hidden');
+    if (leaveBattleOverlay) leaveBattleOverlay.classList.add('hidden');
+    if (exitGameOverlay) exitGameOverlay.classList.add('hidden');
     gameHud.classList.remove('hidden');
     clearHudEvent();
     adMob.hideBanner(); // STRICT: Never show banner during active gameplay!
@@ -4495,37 +4537,55 @@
     const colors = palette || (scale >= 1.5
       ? ['#ffffff', '#fef08a', '#fbbf24', '#f97316', '#ef4444', '#64748b']
       : ['#fef08a', '#fb923c', '#ef4444', '#cbd5e1']);
-    const cap = Math.min(count, Math.max(0, 140 - particles.length));
+    const cap = Math.min(count, Math.max(0, 130 - particles.length));
     for (let i = 0; i < cap; i++) {
       const ang = Math.random() * Math.PI * 2;
       const spd = (55 + Math.random() * 195) * scale;
+      const col = colors[Math.floor(Math.random() * colors.length)];
+      const isPlume = col === '#64748b' || col === '#cbd5e1';
       particles.push({
         x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 35 * scale,
         size: (3.5 + Math.random() * 6.5) * Math.min(1.8, scale),
-        color: colors[Math.floor(Math.random() * colors.length)],
-        life: 0.35 + Math.random() * 0.45, maxLife: 0.8, gravity: 340
+        color: col,
+        life: 0.35 + Math.random() * 0.45, maxLife: 0.8,
+        gravity: isPlume ? -35 : 340,
+        windScale: isPlume ? 1.05 : 0.42
       });
     }
   }
   function spawnDebris(x, y, w, h, color, count = 7) {
-    const cap = Math.min(count, Math.max(0, 45 - debris.length));
+    const cap = Math.min(count, Math.max(0, 42 - debris.length));
     for (let i = 0; i < cap; i++) {
       debris.push({
         x: x + Math.random() * w, y: y + Math.random() * h,
         vx: (Math.random() - 0.35) * 280, vy: -140 - Math.random() * 240,
         size: 7 + Math.random() * 11, rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 12, color, life: 1.4 + Math.random() * 0.8
+        vrot: (Math.random() - 0.5) * 12, color, life: 1.45 + Math.random() * 0.75,
+        bounces: 0
       });
     }
   }
   function spawnSmoke(x, y, count = 6) {
-    const cap = Math.min(count, Math.max(0, 140 - particles.length));
+    const cap = Math.min(count, Math.max(0, 130 - particles.length));
     for (let i = 0; i < cap; i++) {
       particles.push({
         x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 14,
-        vx: -25 - Math.random() * 55, vy: -18 - Math.random() * 48,
-        size: 9 + Math.random() * 13, color: 'rgba(226, 232, 240, 0.72)',
-        life: 0.45 + Math.random() * 0.4, maxLife: 0.85, gravity: -40
+        vx: -25 - Math.random() * 55 + currentWind * 0.45, vy: -18 - Math.random() * 48,
+        size: 8.5 + Math.random() * 11, color: 'rgba(226, 232, 240, 0.72)',
+        life: 0.45 + Math.random() * 0.42, maxLife: 0.88, gravity: -42,
+        windScale: 1.15
+      });
+    }
+  }
+  function spawnDust(x, y, count = 3) {
+    const cap = Math.min(count, Math.max(0, 120 - particles.length));
+    for (let i = 0; i < cap; i++) {
+      particles.push({
+        x: x + (Math.random() - 0.5) * 18, y: y - Math.random() * 4,
+        vx: (Math.random() - 0.5) * 75 + currentWind * 0.5, vy: -22 - Math.random() * 42,
+        size: 4.5 + Math.random() * 5.5, color: 'rgba(214, 196, 165, 0.62)',
+        life: 0.32 + Math.random() * 0.28, maxLife: 0.6, gravity: -16,
+        windScale: 1.0
       });
     }
   }
@@ -4626,6 +4686,10 @@
     volleyHitGateIds = {}; gateChainCount = 0; feverActive = false; feverTimer = 0; feverZoomTimer = 0;
     clearHudEvent();
     tank.recoil = 1; tank.heat = 1;
+    const suspKick = isTriple ? 1.32 : 1.0;
+    tank.suspVy += 118 * suspKick;
+    tank.suspTiltV -= (1.55 + Math.cos(tank.angle) * 0.85) * suspKick;
+    spawnDust(tank.x - 36, tank.y - 2, 3);
     shakeMag = Math.max(shakeMag, isHeavy || isTriple ? 12 : 8);
 
     const m = getMuzzlePos();
@@ -4834,16 +4898,23 @@
     sfx.explode(2.2); triggerHaptic('boom');
     shakeMag = Math.max(shakeMag, 22); flashAlpha = Math.max(flashAlpha, 0.38);
     spawnShockwave(tnt.x, tnt.y, rad, '#ef4444');
-    spawnExplosion(tnt.x, tnt.y, 34, 2.0);
+    spawnShockwave(tnt.x, tnt.y, rad * 0.64, '#fef08a');
+    spawnExplosion(tnt.x, tnt.y, 30, 1.9);
+    spawnSmoke(tnt.x, tnt.y - 10, 6);
     addFloater(tnt.x, tnt.y - 18, 'TNT!', '#fde047', 18);
     showCombo('TNT CHAIN BOOM!');
     addFury(24); awardCoins(10); score += 350;
 
+    const blastR = rad + 90;
     for (const b of fort.blocks) {
       if (!b.alive) continue;
       const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
-      const d = Math.hypot(cx - tnt.x, cy - tnt.y);
-      if (d < rad + 36) damageBlock(b, tntDmg * Math.max(0.35, 1 - d / (rad + 60)), true);
+      const dx = cx - tnt.x, dy = cy - tnt.y;
+      const d = Math.hypot(dx, dy);
+      if (d < rad + 36) {
+        damageBlock(b, tntDmg * Math.max(0.35, 1 - d / (rad + 60)), true);
+        if (b.alive) b.vrot += (dx >= 0 ? 1 : -1) * 1.35;
+      }
     }
     for (const fl of (fort.flaks || [])) {
       if (fl.alive && Math.hypot(fl.x - tnt.x, fl.y - tnt.y) < rad + 40) {
@@ -4854,12 +4925,42 @@
       fort.shield.hp = Math.max(0, fort.shield.hp - tntDmg * 0.9); fort.shield.flash = 1; fort.shield.regenDelay = 1.6;
       if (fort.shield.hp <= 0) shatterShield();
     }
-    for (const other of fort.tnts) {
-      if (other.alive && other.fuse === 0 && Math.hypot(other.x - tnt.x, other.y - tnt.y) < rad + 45) other.fuse = 0.1;
+    // Radial blast knockback on nearby debris
+    for (const dChunk of debris) {
+      const dx = dChunk.x - tnt.x, dy = dChunk.y - tnt.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 1 && dist < blastR) {
+        const imp = (1 - dist / blastR) * 420;
+        dChunk.vx += (dx / dist) * imp;
+        dChunk.vy += (dy / dist) * imp - 150;
+        dChunk.vrot += (dx >= 0 ? 1 : -1) * 8;
+        dChunk.bounces = 0;
+      }
     }
+    // Radial blast impulse + staggered ~0.15s chain-reaction fuse on adjacent TNT barrels
+    for (const other of fort.tnts) {
+      if (!other.alive || other === tnt) continue;
+      const dx = other.x - tnt.x, dy = other.y - tnt.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < rad + 85) {
+        const nx = dist > 1 ? dx / dist : 1, ny = dist > 1 ? dy / dist : -0.6;
+        const imp = (1 - dist / (rad + 100)) * 310;
+        other.vx += nx * imp;
+        other.vy += ny * imp - 150;
+        other.vrot = (nx >= 0 ? 1 : -1) * 6.5;
+        if (other.fuse <= 0) other.fuse = 0.14 + Math.min(0.06, (dist / (rad + 85)) * 0.06);
+      }
+    }
+    // Radial blast knockback on enemy guards
     for (const e of fort.enemies) {
-      if (!e.knocked && Math.hypot(e.x - tnt.x, e.y - tnt.y) < rad + 55) {
-        e.knocked = true; e.vx = 140 + Math.random() * 220; e.vy = -300 - Math.random() * 200;
+      const dx = e.x - tnt.x, dy = e.y - tnt.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < rad + 95) {
+        const nx = dist > 1 ? dx / dist : 0.7, ny = dist > 1 ? dy / dist : -0.7;
+        const imp = (1 - dist / (rad + 115)) * 460;
+        e.knocked = true;
+        e.vx = nx * imp + (Math.random() - 0.5) * 90;
+        e.vy = ny * imp - 220 - Math.random() * 110;
       }
     }
     recalcFortHp();
@@ -5077,6 +5178,186 @@
     return false;
   }
 
+  function updateFortressPhysics(dt) {
+    if (!fort) return;
+    let fortDamagedByFall = false;
+
+    // 1. Collapsing Fortress Block Gravity (column-by-column bottom-up solver — zero floating blocks!)
+    for (let c = 0; c < 3; c++) {
+      const colBlocks = [];
+      for (let i = 0; i < fort.blocks.length; i++) {
+        const b = fort.blocks[i];
+        if (b.alive && b.col === c) colBlocks.push(b);
+      }
+      colBlocks.sort((a, b) => b.y - a.y); // bottom-most first
+      let supportY = GROUND_Y;
+      let belowBlock = null;
+      for (let i = 0; i < colBlocks.length; i++) {
+        const b = colBlocks[i];
+        const targetY = supportY - b.h;
+        if (b.y < targetY - 0.5) {
+          b.falling = true;
+          b.vy += GRAVITY * 1.15 * dt;
+          const dy = b.vy * dt;
+          b.y += dy;
+          b.fallDist += dy;
+          b.vrot += ((c - 1) * 0.45 + (b.row % 2 === 0 ? 0.3 : -0.3)) * dt;
+          b.rot = Math.max(-0.14, Math.min(0.14, b.rot + b.vrot * dt));
+          if (b.y >= targetY) {
+            const impactSpeed = b.vy;
+            b.y = targetY;
+            if (impactSpeed > 175) {
+              b.vy = -impactSpeed * 0.18;
+              b.squash = 0.13;
+              b.vrot *= -0.45;
+              spawnDust(b.x + b.w * 0.5, targetY + b.h, 3);
+              if (b.fallDist > 38 || impactSpeed > 250) {
+                const fallDmg = Math.round(Math.min(b.maxHp * 0.45, Math.max(8, (impactSpeed - 190) * 0.085 + b.fallDist * 0.14)));
+                damageBlock(b, fallDmg, true);
+                if (belowBlock && belowBlock.alive) damageBlock(belowBlock, Math.round(fallDmg * 0.32), true);
+                addFloater(b.x + b.w * 0.5, b.y + 18, `-${fallDmg}`, '#fde68a', 14);
+                sfx.hitMetal();
+                shakeMag = Math.max(shakeMag, 4.5);
+                fortDamagedByFall = true;
+              }
+              b.fallDist = 0;
+            } else {
+              b.vy = 0; b.falling = false; b.fallDist = 0;
+            }
+          }
+        } else {
+          b.y = targetY;
+          if (b.vy < 0) {
+            b.vy += GRAVITY * 1.15 * dt;
+            b.y += b.vy * dt;
+            if (b.y >= targetY) { b.y = targetY; b.vy = 0; b.falling = false; }
+          } else {
+            b.vy = 0; b.falling = false; b.fallDist = 0;
+          }
+          b.rot *= Math.max(0, 1 - dt * 10);
+          b.vrot *= Math.max(0, 1 - dt * 10);
+          b.squash = Math.max(0, b.squash - dt * 2.8);
+          if (Math.abs(b.rot) < 0.002) b.rot = 0;
+        }
+        if (b.alive) {
+          supportY = b.y;
+          belowBlock = b;
+        }
+      }
+    }
+
+    // 2. TNT Barrels Gravity & Blast Knockback Motion
+    for (const tnt of fort.tnts) {
+      if (!tnt.alive) continue;
+      let surfY = GROUND_Y;
+      for (const b of fort.blocks) {
+        if (b.alive && tnt.x >= b.x - 10 && tnt.x <= b.x + b.w + 10 && b.y >= tnt.y - 16) {
+          if (b.y < surfY) surfY = b.y;
+        }
+      }
+      const restY = surfY - tnt.r;
+      const airborne = tnt.y < restY - 0.5 || tnt.vy < -5 || Math.abs(tnt.vx) > 5;
+      if (airborne) {
+        tnt.vy += GRAVITY * 1.08 * dt;
+        tnt.x += tnt.vx * dt;
+        tnt.y += tnt.vy * dt;
+        tnt.rot += tnt.vrot * dt;
+        tnt.x = Math.max(fort.x - 95, Math.min(WORLD_W - 24, tnt.x));
+        if (tnt.y >= restY) {
+          tnt.y = restY;
+          if (Math.abs(tnt.vy) > 95) {
+            tnt.vy = -Math.abs(tnt.vy) * 0.34;
+            tnt.vx *= 0.65;
+            tnt.vrot *= 0.6;
+            spawnDust(tnt.x, surfY - 2, 2);
+          } else {
+            tnt.vy = 0;
+            tnt.vx *= Math.max(0, 1 - dt * 8);
+            tnt.vrot *= Math.max(0, 1 - dt * 8);
+            tnt.rot *= Math.max(0, 1 - dt * 6);
+          }
+        }
+      }
+    }
+
+    // 3. Standing Enemy Guards Gravity (fall cleanly when block below breaks!)
+    for (const e of fort.enemies) {
+      if (e.knocked) {
+        e.x += e.vx * dt; e.y += e.vy * dt; e.vy += GRAVITY * 0.9 * dt; e.rot += 9 * dt;
+        if (e.y > GROUND_Y - 8 && e.vy > 0) {
+          e.y = GROUND_Y - 8;
+          if (e.vy > 110) {
+            e.vy = -e.vy * 0.32; e.vx *= 0.65;
+            if (particles.length < 110) spawnDust(e.x, GROUND_Y - 3, 2);
+          } else { e.vy = 0; e.vx *= Math.max(0, 1 - dt * 7); }
+        }
+      } else {
+        let surfY = GROUND_Y;
+        for (const b of fort.blocks) {
+          if (b.alive && e.x >= b.x - 10 && e.x <= b.x + b.w + 10 && b.y >= e.y - 14) {
+            if (b.y < surfY) surfY = b.y;
+          }
+        }
+        const restY = surfY - 12;
+        if (e.y < restY - 1) {
+          e.vy += GRAVITY * 1.05 * dt;
+          const dy = e.vy * dt;
+          e.y += dy;
+          e.fallDist = (e.fallDist || 0) + dy;
+          if (e.y >= restY) {
+            e.y = restY;
+            if (e.vy > 210 || e.fallDist > 75) {
+              e.knocked = true;
+              e.vx = (Math.random() - 0.35) * 150;
+              e.vy = -125;
+              spawnDust(e.x, surfY - 2, 2);
+            } else {
+              e.vy = 0; e.fallDist = 0;
+            }
+          }
+        } else {
+          e.y = restY; e.vy = 0; e.fallDist = 0;
+        }
+      }
+    }
+
+    // 4. Roof Flak Turrets Gravity (drop smoothly onto surviving column block or ground!)
+    for (const fl of (fort.flaks || [])) {
+      if (!fl.alive) continue;
+      let surfY = GROUND_Y;
+      for (const b of fort.blocks) {
+        if (b.alive && fl.x >= b.x - 14 && fl.x <= b.x + b.w + 14 && b.y >= fl.y - 10) {
+          if (b.y < surfY) surfY = b.y;
+        }
+      }
+      const restY = surfY - 14;
+      if (fl.y < restY - 1) {
+        fl.vy = (fl.vy || 0) + GRAVITY * 1.05 * dt;
+        const dy = fl.vy * dt;
+        fl.y += dy;
+        fl.fallDist = (fl.fallDist || 0) + dy;
+        if (fl.y >= restY) {
+          fl.y = restY;
+          if (fl.fallDist > 60) {
+            fl.hp -= Math.round(fl.maxHp * 0.25);
+            fl.flash = 1;
+            spawnDust(fl.x, surfY - 2, 3);
+            if (fl.hp <= 0) destroyFlak(fl);
+          }
+          fl.vy = 0; fl.fallDist = 0;
+        }
+      } else {
+        fl.y = restY; fl.vy = 0; fl.fallDist = 0;
+      }
+    }
+
+    if (fortDamagedByFall) {
+      recalcFortHp();
+      if (fort.hp <= 0 && !collapseTriggered) triggerFortressCollapse();
+      updateGameHUD();
+    }
+  }
+
   /* =========================================================================
      SIMULATION LOOP
      ========================================================================= */
@@ -5114,8 +5395,16 @@
 
     if (screenState !== 'game' && screenState !== 'result') return;
 
-    tank.recoil = Math.max(0, tank.recoil - dt * 5);
+    tank.recoil = Math.max(0, tank.recoil - dt * 4.6);
     tank.heat = Math.max(0, tank.heat - dt * 0.9);
+    // Spring-damper tank hull/turret suspension bounce
+    tank.suspVy += (-210 * tank.suspY - 16 * tank.suspVy) * dt;
+    tank.suspY = Math.max(-6, Math.min(7, tank.suspY + tank.suspVy * dt));
+    tank.suspTiltV += (-175 * tank.suspTilt - 13.5 * tank.suspTiltV) * dt;
+    tank.suspTilt = Math.max(-0.14, Math.min(0.1, tank.suspTilt + tank.suspTiltV * dt));
+    if (Math.abs(tank.suspY) < 0.01 && Math.abs(tank.suspVy) < 0.05) { tank.suspY = 0; tank.suspVy = 0; }
+    if (Math.abs(tank.suspTilt) < 0.0005 && Math.abs(tank.suspTiltV) < 0.002) { tank.suspTilt = 0; tank.suspTiltV = 0; }
+    updateFortressPhysics(dt);
     if (fort) {
       fort.hitFlash = Math.max(0, fort.hitFlash - dt * 5);
       if (fort.shield) {
@@ -5215,16 +5504,30 @@
       if (hit || fb.life <= 0) flakBolts.splice(i, 1);
     }
 
-    for (const e of fort.enemies) {
-      if (e.knocked) { e.x += e.vx * dt; e.y += e.vy * dt; e.vy += GRAVITY * 0.9 * dt; e.rot += 9 * dt; }
-    }
-
     // Missiles Physics & Collisions
+    const smokeStride = Math.max(1, Math.ceil(missiles.length / 5));
     for (let i = missiles.length - 1; i >= 0; i--) {
       const m = missiles[i];
       m.age += dt;
+      // Drift existing trail ribbon points gently along active wind
+      if (currentWind !== 0 && m.trail.length > 0) {
+        const wDrift = currentWind * 0.65 * dt;
+        for (let ti = 0; ti < m.trail.length; ti++) m.trail[ti].x += wDrift;
+      }
       m.trail.push({ x: m.x, y: m.y });
       if (m.trail.length > 14) m.trail.shift();
+      // Throttled wind-reactive smoke/fire trail puffs (lag-free even at x40 swarms!)
+      if (particles.length < 105 && (i % smokeStride === 0) && Math.random() < (m.onFire ? 0.42 : 0.24)) {
+        particles.push({
+          x: m.x - m.vx * 0.014, y: m.y - m.vy * 0.014,
+          vx: currentWind * 0.6 + (Math.random() - 0.5) * 18,
+          vy: -14 - Math.random() * 18,
+          size: m.onFire ? (3.5 + Math.random() * 3.5) : (3 + Math.random() * 3.5),
+          color: m.onFire ? 'rgba(251, 146, 60, 0.58)' : 'rgba(226, 232, 240, 0.46)',
+          life: 0.28 + Math.random() * 0.2, maxLife: 0.48,
+          gravity: -18, windScale: 1.25
+        });
+      }
       m.vy += GRAVITY * (m.shell === 'rail' ? 0.52 : 1.0) * dt;
       if (currentWind !== 0) m.vx += currentWind * (m.shell === 'heavy' ? 0.55 : m.shell === 'rail' ? 0.3 : 1.0) * dt;
       if (m.shell === 'cluster' && !m.splitDone && m.vy > 30 && m.x > 520) {
@@ -5425,12 +5728,26 @@
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i]; p.life -= dt; if (p.life <= 0) { particles.splice(i, 1); continue; }
+      if (currentWind !== 0 && p.windScale) p.vx += currentWind * p.windScale * 2.2 * dt;
       p.vy += p.gravity * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.size *= 0.985;
     }
     for (let i = debris.length - 1; i >= 0; i--) {
       const d = debris[i]; d.life -= dt; if (d.life <= 0) { debris.splice(i, 1); continue; }
       d.vy += GRAVITY * 1.15 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.rot += d.vrot * dt;
-      if (d.y > GROUND_Y - 4) { d.y = GROUND_Y - 4; d.vy = -d.vy * 0.35; d.vx *= 0.65; }
+      if (d.y > GROUND_Y - 4) {
+        d.y = GROUND_Y - 4;
+        if ((d.bounces || 0) < 2 && Math.abs(d.vy) > 65) {
+          d.bounces = (d.bounces || 0) + 1;
+          d.vy = -Math.abs(d.vy) * 0.38;
+          d.vx *= 0.64;
+          d.vrot *= 0.6;
+          if (particles.length < 110) spawnDust(d.x, GROUND_Y - 3, 2);
+        } else {
+          d.vy = 0;
+          d.vx *= Math.max(0, 1 - dt * 8.5);
+          d.vrot *= Math.max(0, 1 - dt * 9.5);
+        }
+      }
     }
     for (let i = shockwaves.length - 1; i >= 0; i--) {
       const sw = shockwaves[i]; sw.life -= dt; if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
@@ -5609,13 +5926,33 @@
       ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(x, y - 34, 92, 0, Math.PI * 2); ctx.fill();
     }
 
-    ctx.translate(x, y); ctx.rotate(-tank.recoil * 0.045); ctx.translate(-x, -y);
+    // Armored treads + cleats (planted firmly on ground while hull bounces on suspension!)
+    const tg = ctx.createLinearGradient(x, y - 25, x, y);
+    tg.addColorStop(0, '#334155'); tg.addColorStop(0.5, '#1e293b'); tg.addColorStop(1, '#020617');
+    ctx.fillStyle = tg; ctx.strokeStyle = '#020617'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(x - 59, y - 25, 118, 25, 12.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    for (let tx = -44; tx <= 44; tx += 11) { ctx.fillRect(x + tx - 2, y - 25, 4, 3); ctx.fillRect(x + tx - 2, y - 3, 4, 3); }
+
+    // Bolted radial-shaded road wheels (subtle wheel jounce)
+    const wheelY = y - 12 + tank.suspY * 0.18;
+    for (let i = -2; i <= 2; i++) {
+      const wx = x + i * 21;
+      const wg = ctx.createRadialGradient(wx - 2, wheelY - 2, 1, wx, wheelY, 9);
+      wg.addColorStop(0, '#cbd5e1'); wg.addColorStop(0.55, '#475569'); wg.addColorStop(1, '#0f172a');
+      ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(wx, wheelY, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(wx, wheelY, 2.8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Spring-suspended hull, exhaust, turret & recoiling barrel
+    ctx.translate(x, y - 22 + tank.suspY); ctx.rotate(tank.suspTilt - tank.recoil * 0.032); ctx.translate(-x, -(y - 22));
 
     // Metallic shaded barrel + hydraulic collar + vented muzzle brake
     const m = getMuzzlePos();
     ctx.save();
     ctx.translate(m.tx, m.ty); ctx.rotate(-tank.angle);
-    const len = 66 - tank.recoil * 16;
+    const len = 66 - tank.recoil * 18;
     const bg = ctx.createLinearGradient(0, -9, 0, 9);
     bg.addColorStop(0, '#94a3b8'); bg.addColorStop(0.35, '#475569'); bg.addColorStop(1, '#0f172a');
     ctx.fillStyle = bg; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.8;
@@ -5631,24 +5968,6 @@
     // Rear exhaust pipe
     ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(x - 56, y - 42, 10, 16, 3); ctx.fill(); ctx.stroke();
-
-    // Armored treads + cleats
-    const tg = ctx.createLinearGradient(x, y - 25, x, y);
-    tg.addColorStop(0, '#334155'); tg.addColorStop(0.5, '#1e293b'); tg.addColorStop(1, '#020617');
-    ctx.fillStyle = tg; ctx.strokeStyle = '#020617'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(x - 59, y - 25, 118, 25, 12.5); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#475569';
-    for (let tx = -44; tx <= 44; tx += 11) { ctx.fillRect(x + tx - 2, y - 25, 4, 3); ctx.fillRect(x + tx - 2, y - 3, 4, 3); }
-
-    // Bolted radial-shaded road wheels
-    for (let i = -2; i <= 2; i++) {
-      const wx = x + i * 21;
-      const wg = ctx.createRadialGradient(wx - 2, y - 14, 1, wx, y - 12, 9);
-      wg.addColorStop(0, '#cbd5e1'); wg.addColorStop(0.55, '#475569'); wg.addColorStop(1, '#0f172a');
-      ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(wx, y - 12, 8.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(wx, y - 12, 2.8, 0, Math.PI * 2); ctx.fill();
-    }
 
     // Sloped hull with top specular highlight & rivets
     const hg = ctx.createLinearGradient(x, y - 42, x, y - 20);
@@ -6038,6 +6357,12 @@
       if (!b.alive) continue;
       const br = Math.max(0, b.hp / b.maxHp);
       ctx.save();
+      if (b.rot || b.squash) {
+        ctx.translate(b.x + b.w / 2, b.y + b.h);
+        if (b.rot) ctx.rotate(b.rot);
+        if (b.squash) ctx.scale(1 + b.squash * 0.45, 1 - b.squash * 0.45);
+        ctx.translate(-(b.x + b.w / 2), -(b.y + b.h));
+      }
       const bg = ctx.createLinearGradient(b.x, b.y, b.x + b.w, b.y);
       if (b.hitFlash > 0.25) { bg.addColorStop(0, '#fef9c3'); bg.addColorStop(1, '#fbbf24'); }
       else if (b.mat === 'iron') { bg.addColorStop(0, '#64748b'); bg.addColorStop(0.5, '#475569'); bg.addColorStop(1, '#1e293b'); }
@@ -6076,12 +6401,15 @@
 
     for (const tnt of f.tnts) {
       if (!tnt.alive) continue;
-      ctx.save(); ctx.translate(tnt.x, tnt.y); const p = 1 + Math.sin(time * 7) * 0.05; ctx.scale(p, p);
-      ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 0;
-      ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.save(); ctx.translate(tnt.x, tnt.y);
+      if (tnt.rot) ctx.rotate(tnt.rot);
+      const primed = tnt.fuse > 0;
+      const p = primed ? (1.08 + Math.sin(time * 42) * 0.1) : (1 + Math.sin(time * 7) * 0.05);
+      ctx.scale(p, p);
+      ctx.fillStyle = primed && Math.sin(time * 42) > 0 ? '#fef08a' : '#dc2626';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(-18, -20, 36, 40, 7); ctx.fill(); ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#fef08a'; ctx.fillRect(-16, -8, 32, 16);
+      ctx.fillStyle = primed ? '#fb923c' : '#fef08a'; ctx.fillRect(-16, -8, 32, 16);
       ctx.fillStyle = '#0f172a'; ctx.font = '900 12px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('TNT', 0, 1); ctx.restore();
     }
@@ -6602,6 +6930,163 @@ btnFury.onclick = () => {
     adMob.maybeShowInterstitial(playType === 'campaign' && levelIdx === 0, () => enterLobby());
   };
 
+  // =========================================================================
+  // SMART ANDROID HARDWARE BACK BUTTON CONFIRMATION (@capacitor/app + Web Fallback)
+  // =========================================================================
+  function getCapacitorAppPlugin() {
+    try {
+      const cap = window.Capacitor;
+      if (cap && cap.Plugins && cap.Plugins.App) return cap.Plugins.App;
+    } catch (_) {}
+    return null;
+  }
+
+  function exitAndroidApp() {
+    const appPlugin = getCapacitorAppPlugin();
+    if (appPlugin && typeof appPlugin.exitApp === 'function') {
+      try { appPlugin.exitApp(); return; } catch (_) {}
+    }
+    if (leaveBattleOverlay) leaveBattleOverlay.classList.add('hidden');
+    if (exitGameOverlay) exitGameOverlay.classList.add('hidden');
+    if (screenState === 'pause') enterLobby();
+    showToast('Close the browser tab to exit web preview', false);
+  }
+
+  function openLeaveBattleModal() {
+    if (screenState === 'game') {
+      screenState = 'pause';
+      isDragging = false;
+      willCancelDrag = false;
+      cancelDrop.classList.remove('show');
+    }
+    const sub = document.getElementById('leaveBattleSub');
+    if (sub && currentLevel) sub.textContent = `${currentLevel.name} is paused. Choose where to go next.`;
+    if (leaveBattleOverlay) leaveBattleOverlay.classList.remove('hidden');
+  }
+
+  function openExitGameModal() {
+    if (exitGameOverlay) exitGameOverlay.classList.remove('hidden');
+  }
+
+  let lastBackTs = 0;
+  function handleHardwareBack() {
+    const now = performance.now();
+    if (now - lastBackTs < 220) return;
+    lastBackTs = now;
+    sfx.unlock();
+    // 1. Close confirmation modals first if open
+    if (exitGameOverlay && !exitGameOverlay.classList.contains('hidden')) {
+      sfx.click();
+      exitGameOverlay.classList.add('hidden');
+      return;
+    }
+    if (leaveBattleOverlay && !leaveBattleOverlay.classList.contains('hidden')) {
+      sfx.click();
+      leaveBattleOverlay.classList.add('hidden');
+      if (screenState === 'pause') screenState = 'game';
+      return;
+    }
+    // 2. Close any open modal / dialog first
+    if (adSimOverlay && !adSimOverlay.classList.contains('hidden')) {
+      const cancelBtn = document.getElementById('btnAdSimCancel');
+      if (cancelBtn) cancelBtn.click();
+      else adSimOverlay.classList.add('hidden');
+      return;
+    }
+    if (!settingsOverlay.classList.contains('hidden')) {
+      sfx.click();
+      settingsOverlay.classList.add('hidden');
+      refreshLobbyUI();
+      return;
+    }
+    if (!dailyOverlay.classList.contains('hidden')) {
+      sfx.click();
+      dailyOverlay.classList.add('hidden');
+      return;
+    }
+    if (!pauseOverlay.classList.contains('hidden')) {
+      sfx.click();
+      pauseOverlay.classList.add('hidden');
+      screenState = 'game';
+      return;
+    }
+    if (!resultOverlay.classList.contains('hidden')) {
+      sfx.click();
+      enterLobby();
+      return;
+    }
+    // 3. If actively playing a match -> pause immediately & show Leave Battle? modal
+    if (screenState === 'game') {
+      sfx.click();
+      openLeaveBattleModal();
+      return;
+    }
+    // 4. If on a lobby sub-tab (Stages / Garage / Quests / Shop) -> return to Home tab
+    if (screenState === 'home' && activeTab !== 'home') {
+      sfx.click();
+      switchTab('home');
+      return;
+    }
+    // 5. Already on Home lobby -> show Exit Game? confirmation modal
+    sfx.click();
+    openExitGameModal();
+  }
+
+  document.getElementById('btnLeaveResume').onclick = () => {
+    sfx.unlock(); sfx.click();
+    leaveBattleOverlay.classList.add('hidden');
+    if (screenState === 'pause') screenState = 'game';
+  };
+  document.getElementById('btnLeaveHome').onclick = () => {
+    sfx.unlock(); sfx.click();
+    leaveBattleOverlay.classList.add('hidden');
+    enterLobby();
+  };
+  document.getElementById('btnLeaveExit').onclick = () => {
+    sfx.unlock(); sfx.click();
+    exitAndroidApp();
+  };
+  document.getElementById('btnExitCancel').onclick = () => {
+    sfx.unlock(); sfx.click();
+    exitGameOverlay.classList.add('hidden');
+  };
+  document.getElementById('btnExitConfirm').onclick = () => {
+    sfx.unlock(); sfx.click();
+    exitAndroidApp();
+  };
+
+  (function initBackNavigation() {
+    let capBound = false;
+    function bindCapacitorBack() {
+      if (capBound) return true;
+      const appPlugin = getCapacitorAppPlugin();
+      if (appPlugin && typeof appPlugin.addListener === 'function') {
+        try {
+          appPlugin.addListener('backButton', () => { handleHardwareBack(); });
+          capBound = true;
+          return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+    if (!bindCapacitorBack()) {
+      window.addEventListener('load', () => { bindCapacitorBack(); }, { once: true });
+    }
+    // Safe browser / PWA history.pushState + popstate fallback
+    try {
+      if (!capBound && window.history && typeof window.history.pushState === 'function') {
+        const pushGuard = () => {
+          try { window.history.pushState({ tankBackGuard: true }, '', window.location.href); } catch (_) {}
+        };
+        pushGuard();
+        window.addEventListener('popstate', () => {
+          pushGuard();
+          if (!capBound) handleHardwareBack();
+        });
+      }
+    } catch (_) {}
+  })();
+
   // Main Animation Loop
   let lastTs = 0;
   function loop(ts) {
@@ -6659,7 +7144,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.10';
+  const APP_VERSION = '1.0.11';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
