@@ -28,6 +28,8 @@
     --muted: #94a3b8;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
   }
 
   * {
@@ -848,25 +850,73 @@
   .wind-pill.sand { border-color: rgba(251,191,36,0.55); color: #fde68a; }
   .wind-pill.snow { border-color: rgba(226,232,240,0.6); color: #f1f5f9; }
 
-  .swarm-pill {
-    position: absolute;
-    top: max(54px, calc(var(--safe-top) + 48px));
-    left: 50%;
-    transform: translateX(-50%) scale(0.8);
-    background: linear-gradient(135deg, #fbbf24, #f97316);
-    color: #0f172a;
-    font-weight: 900;
-    font-size: 15px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    box-shadow: 0 8px 26px rgba(249, 115, 22, 0.55);
-    opacity: 0;
-    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 1.5, 0.4, 1);
-    white-space: nowrap;
+  /* Single Compact Top-Right Gameplay Event Pill (Docked beside Pause — zero gate overlap!) */
+  .hud-right-cluster {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+    margin-left: auto;
   }
-  .swarm-pill.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .hud-event-pill {
+    height: 28px;
+    max-width: min(38vw, 248px);
+    padding: 0 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(251, 191, 36, 0.72);
+    color: #fde047;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.92);
+    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .hud-event-pill.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .hud-event-pill.pop {
+    animation: hudEventPop 0.22s cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  @keyframes hudEventPop {
+    0% { transform: scale(0.9); }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  .hud-event-pill.fever {
+    background: linear-gradient(135deg, rgba(154, 52, 18, 0.95), rgba(185, 28, 28, 0.95));
+    border-color: #fde047;
+    color: #fffbeb;
+    box-shadow: 0 0 14px rgba(249, 115, 22, 0.6);
+  }
+  .hud-event-pill.quest {
+    background: rgba(5, 46, 22, 0.94);
+    border-color: #4ade80;
+    color: #bbf7d0;
+  }
+  .hud-event-pill.info {
+    background: rgba(12, 34, 62, 0.94);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .hud-event-pill.warn {
+    background: rgba(69, 10, 10, 0.94);
+    border-color: #f87171;
+    color: #fecaca;
+  }
 
-  /* Mission Complete / Tip Toast */
+  /* Lobby Toast Pill (Stages lock alerts & Lobby notifications) */
   .toast-pill {
     position: absolute;
     z-index: 80;
@@ -890,21 +940,6 @@
   .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .toast-pill.quest { border-color: #4ade80; color: #bbf7d0; background: rgba(5, 46, 22, 0.92); }
   .toast-pill.lock { border-color: #fbbf24; color: #fef3c7; background: rgba(28, 19, 8, 0.95); }
-
-  .combo-banner {
-    position: absolute;
-    top: 25%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.65);
-    font-size: clamp(26px, 6.5vw, 46px);
-    font-weight: 900;
-    color: #fde047;
-    text-shadow: 0 4px 0 #b45309, 0 10px 30px rgba(0, 0, 0, 0.65);
-    opacity: 0;
-    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.2, 1.6, 0.4, 1);
-    white-space: nowrap;
-  }
-  .combo-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
   .cancel-drop {
     position: absolute;
@@ -1300,33 +1335,37 @@
   .garage-lbl-short { display: none; }
 
   /* =========================================================================
-     CLASH / BRAWL-STYLE GLOSSY ARCADE LANDSCAPE LOBBY & SLIM GAMEPLAY HUD
-     Open scenic battlefield center · Zero scroll on 800x360 / 844x390 / 915x412
+     CLEAN MODERN LANDSCAPE LOBBY & SLIM GAMEPLAY HUD
+     Uncluttered scenic backdrop · Safe margins · Zero scroll on 800x360 / 844x390 / 915x412
      ========================================================================= */
   @media (orientation: landscape) and (max-height: 540px) {
     #lobbyShell {
-      background: linear-gradient(180deg, rgba(6, 11, 22, 0.52) 0%, rgba(11, 18, 34, 0.16) 36%, rgba(6, 11, 22, 0.64) 100%);
+      background: linear-gradient(180deg, rgba(6, 11, 22, 0.62) 0%, rgba(11, 18, 34, 0.34) 40%, rgba(6, 11, 22, 0.72) 100%);
     }
-    /* Open Center Canvas on Home: vibrant desert canyon shines completely unobstructed! */
+    /* Clean Scenic Backdrop on Home: soft top/bottom vignette + generous safe margins */
     #lobbyShell.home-active {
+      padding: max(12px, var(--safe-top)) max(20px, var(--safe-right)) max(12px, var(--safe-bottom)) max(20px, var(--safe-left));
       background: linear-gradient(
         180deg,
-        rgba(6, 11, 22, 0.18) 0%,
-        rgba(6, 11, 22, 0.0) 20%,
-        rgba(6, 11, 22, 0.0) 72%,
-        rgba(6, 11, 22, 0.42) 100%
+        rgba(6, 11, 22, 0.32) 0%,
+        rgba(6, 11, 22, 0.0) 24%,
+        rgba(6, 11, 22, 0.04) 64%,
+        rgba(6, 11, 22, 0.56) 100%
       );
     }
 
-    /* Slim Top Bar (~40px): right-aligned glossy beveled pills on Home */
+    /* Slim Top Bar (~36px): right-aligned glossy beveled pills on Home */
     .lobby-header {
-      height: 40px;
-      min-height: 40px;
-      padding: 5px max(12px, var(--safe-right)) 3px max(12px, var(--safe-left));
-      background: linear-gradient(180deg, rgba(7, 12, 24, 0.82), rgba(7, 12, 24, 0.2));
+      height: 38px;
+      min-height: 38px;
+      padding: 4px max(16px, var(--safe-right)) 4px max(16px, var(--safe-left));
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.82), rgba(7, 12, 24, 0.25));
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     #lobbyShell.home-active .lobby-header {
+      height: 34px;
+      min-height: 34px;
+      padding: 0;
       justify-content: flex-end;
       gap: 7px;
       background: transparent;
@@ -1337,17 +1376,17 @@
 
     /* Beveled Slate-Blue Rank Pill */
     .rank-chip {
-      height: 31px;
-      padding: 2px 11px 2px 4px;
+      height: 30px;
+      padding: 2px 10px 2px 4px;
       gap: 6px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: linear-gradient(180deg, #475569 0%, #273752 54%, #172136 100%);
       border: 2px solid #090f1d;
       box-shadow: 0 3px 0 #060a14, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(186, 230, 253, 0.42);
     }
     .rank-avatar {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       font-size: 11px;
       border: 1.5px solid #451a03;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -1375,10 +1414,10 @@
     .resource-row { gap: 7px; }
     /* Glossy Gold Coins Pill */
     .coin-pill {
-      height: 31px;
+      height: 30px;
       padding: 2px 4px 2px 10px;
-      border-radius: 12px;
-      font-size: 12px;
+      border-radius: 11px;
+      font-size: 11.5px;
       font-weight: 900;
       gap: 6px;
       color: #ffffff;
@@ -1388,20 +1427,20 @@
       box-shadow: 0 3px 0 #451a03, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.65);
     }
     .coin-plus {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       border-radius: 7px;
       border: 1.5px solid #14532d;
       background: linear-gradient(180deg, #86efac, #22c55e 60%, #15803d);
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       text-shadow: 0 1px 0 #14532d;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
     /* Square Rounded Gear Settings Button */
     .lobby-header .icon-btn {
-      width: 31px;
-      height: 31px;
+      width: 30px;
+      height: 30px;
       border-radius: 10px;
       font-size: 13px;
       color: #e2e8f0;
@@ -1412,12 +1451,12 @@
 
     /* Middle Body */
     .lobby-body {
-      padding: 6px max(14px, var(--safe-right)) 6px max(14px, var(--safe-left));
+      padding: 8px max(16px, var(--safe-right)) 8px max(16px, var(--safe-left));
       justify-content: flex-start;
     }
     #lobbyShell.home-active .lobby-body {
       overflow: hidden;
-      padding: 0 max(14px, var(--safe-right)) 5px max(14px, var(--safe-left));
+      padding: 0 0 10px 0;
       justify-content: flex-end;
       pointer-events: none;
     }
@@ -1425,7 +1464,7 @@
       max-width: min(880px, 100%);
     }
 
-    /* HOME TAB: Open Center + Top-Left Tilted Logo + Bottom-Left Quick Row + Bottom-Right Play Cluster */
+    /* HOME TAB: Balanced Modern Layout with Safe Margins + Dark-Glass Play Card */
     #tab-home {
       max-width: 100%;
       width: 100%;
@@ -1441,7 +1480,7 @@
       flex-direction: row;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       width: 100%;
       flex: 0 0 auto;
       pointer-events: none;
@@ -1452,20 +1491,20 @@
       align-items: flex-start;
       gap: 0;
       pointer-events: none;
+      min-width: 0;
     }
 
-    /* Top-Left Slightly Tilted 3D Glossy Gold Arcade Logo (no box behind it!) */
+    /* Top-Left Cleanly Padded 3D Glossy Gold Arcade Logo (zero edge clipping!) */
     .hero-brand {
       position: absolute;
-      top: 12px;
-      left: max(14px, var(--safe-left));
+      top: max(12px, var(--safe-top));
+      left: max(20px, var(--safe-left));
       z-index: 28;
       text-align: left;
       margin: 0;
       width: auto;
       pointer-events: none;
-      transform: rotate(-2.4deg);
-      transform-origin: left center;
+      transform: none;
     }
     .hero-brand .brand-pill,
     .hero-brand .hero-sub {
@@ -1474,17 +1513,17 @@
     .hero-title {
       position: relative;
       display: inline-block;
-      font-size: clamp(22px, 3.6vw, 32px);
+      font-size: clamp(20px, 3.1vw, 29px);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.7px;
-      padding: 2px 14px 4px 3px;
+      line-height: 1.08;
+      letter-spacing: 0.6px;
+      padding: 3px 16px 5px 4px;
       /* Base layer: crisp thick dark outline + hard 3D brown extrusion */
       background: none;
       -webkit-background-clip: border-box;
       color: #241003;
       -webkit-text-fill-color: #241003;
-      -webkit-text-stroke: 5px #1e0d03;
+      -webkit-text-stroke: 4.5px #1e0d03;
       text-shadow: 0 3px 0 #3d1803, 0 5px 0 #1c0a02, 0 8px 14px rgba(0, 0, 0, 0.55);
       filter: none;
     }
@@ -1492,7 +1531,7 @@
       /* Top layer: glossy white-to-gold-to-orange inner fill */
       content: attr(data-text);
       position: absolute;
-      inset: 2px 14px 4px 3px;
+      inset: 3px 16px 5px 4px;
       z-index: 2;
       -webkit-text-stroke: 0 transparent;
       text-shadow: none;
@@ -1503,10 +1542,10 @@
     .hero-title::after {
       content: '✦';
       position: absolute;
-      top: -6px;
-      right: 0;
+      top: -2px;
+      right: 1px;
       z-index: 3;
-      font-size: 16px;
+      font-size: 14px;
       -webkit-text-stroke: 0 transparent;
       color: #fef08a;
       -webkit-text-fill-color: #fef08a;
@@ -1518,7 +1557,7 @@
       50% { transform: scale(1.22) rotate(20deg); opacity: 1; }
     }
 
-    /* Bottom-Left Quick Row: 3 Chunky Glossy Beveled Arcade Buttons */
+    /* Bottom-Left Quick Row: 3 Compact Glossy Rounded Action Buttons */
     .home-quick-row {
       display: flex;
       flex-direction: row;
@@ -1530,10 +1569,10 @@
     }
     .quick-card {
       position: relative;
-      width: clamp(86px, 11.4vw, 108px);
-      height: 54px;
-      padding: 5px 5px 4px;
-      border-radius: 14px;
+      width: clamp(82px, 11vw, 104px);
+      height: 50px;
+      padding: 4px 5px 4px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1552,7 +1591,7 @@
       left: 6px;
       right: 6px;
       height: 36%;
-      border-radius: 9px 9px 14px 14px;
+      border-radius: 8px 8px 12px 12px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
@@ -1563,52 +1602,52 @@
     #btnDailyGift {
       background: linear-gradient(180deg, #fb923c 0%, #f97316 50%, #dc2626 100%);
       border: 2px solid #450a0a;
-      box-shadow: 0 4px 0 #7f1d1d, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 3.5px 0 #7f1d1d, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.55);
     }
     /* Teal / Warm Sand DAILY MAP */
     #btnDailyChallenge {
       background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 54%, #115e59 100%);
       border: 2px solid #042f2e;
-      box-shadow: 0 4px 0 #083344, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(254, 243, 199, 0.6);
+      box-shadow: 0 3.5px 0 #083344, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(254, 243, 199, 0.6);
     }
     /* Bright Lime-Green FREE +100 */
     #btnLobbyFreeAd {
       background: linear-gradient(180deg, #a3e635 0%, #65a30d 52%, #15803d 100%);
       border: 2px solid #14532d;
-      box-shadow: 0 4px 0 #14532d, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+      box-shadow: 0 3.5px 0 #14532d, 0 7px 16px rgba(0, 0, 0, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.6);
     }
     .quick-card .notif-dot {
       top: -5px;
       right: -4px;
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border: 2px solid #ffffff;
       box-shadow: 0 0 10px #ef4444;
       z-index: 3;
     }
     .quick-ico {
-      height: 19px;
+      height: 17px;
       margin-bottom: 1px;
     }
     .quick-ico .ic-lg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       color: #ffffff !important;
       filter: drop-shadow(0 1.5px 0 rgba(0, 0, 0, 0.55));
     }
     #btnDailyChallenge .quick-ico .ic-lg { color: #fef3c7 !important; }
     .quick-lbl {
-      font-size: 9.8px;
+      font-size: 9.4px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       line-height: 1.05;
       color: #ffffff;
       text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.72);
       white-space: nowrap;
     }
     .quick-sub {
-      font-size: 8.5px;
+      font-size: 8.2px;
       font-weight: 800;
       color: rgba(255, 255, 255, 0.92);
       text-shadow: 0 1px 0 rgba(0, 0, 0, 0.65);
@@ -1616,129 +1655,136 @@
       white-space: nowrap;
     }
 
-    /* Bottom-Right Play Cluster: Huge Glossy Yellow-Gold BATTLE NOW + Stacked ENDLESS & GARAGE */
+    /* Bottom-Right Sleek Dark-Glass Play Card (Stage Header + BATTLE NOW + Side-by-Side ENDLESS & GARAGE) */
     .stage-spotlight {
       position: relative;
       margin-top: 0;
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      display: grid;
-      grid-template-columns: auto auto;
-      grid-template-rows: auto auto;
-      column-gap: 7px;
-      row-gap: 4px;
-      align-items: end;
+      width: clamp(244px, 33vw, 288px);
+      padding: 10px 12px 11px;
+      border-radius: 18px;
+      background: rgba(9, 15, 29, 0.78);
+      border: 1.5px solid rgba(251, 191, 36, 0.44);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
       pointer-events: auto;
     }
-    /* Sleek compact active stage tag floating cleanly right above BATTLE NOW */
+    /* Stage Name & 3 Stars Cleanly INSIDE Play Card Above BATTLE NOW */
     .stage-nav-row {
-      grid-column: 1 / 2;
-      grid-row: 1 / 2;
       margin: 0;
-      justify-content: center !important;
+      width: 100%;
+      justify-content: stretch !important;
     }
     .stage-meta {
-      display: inline-flex;
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(9, 15, 29, 0.76);
-      border: 1.5px solid rgba(251, 191, 36, 0.52);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 3px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: none;
     }
     .stage-kicker { display: none; }
     .stage-name {
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       color: #fef3c7;
       margin: 0;
+      padding-left: 4px;
       white-space: nowrap;
-      max-width: 118px;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+      text-align: left;
     }
     .stage-stars {
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.5px;
       line-height: 1;
+      padding-right: 4px;
       display: inline-flex;
       align-items: center;
+      gap: 1px;
+      flex-shrink: 0;
     }
 
-    /* Huge Chunky Glossy Yellow-Gold BATTLE NOW Button */
+    /* Glossy Yellow-Gold BATTLE NOW Button */
     .play-cta {
-      grid-column: 1 / 2;
-      grid-row: 2 / 3;
-      width: clamp(166px, 22vw, 206px);
-      height: 64px;
+      width: 100%;
+      height: 46px;
       margin: 0;
       padding: 0 14px;
-      border-radius: 17px;
-      font-size: clamp(15px, 2.1vw, 18px);
+      border-radius: 13px;
+      font-size: clamp(14.5px, 2vw, 17px);
       font-weight: 900;
       letter-spacing: 0.5px;
       color: #291202;
       text-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.55);
       background: linear-gradient(180deg, #fef08a 0%, #facc15 44%, #f59e0b 84%, #d97706 100%);
-      border: 2.5px solid #451a03;
-      box-shadow: 0 5px 0 #92400e, 0 9px 22px rgba(0, 0, 0, 0.52), inset 0 3px 0 rgba(255, 255, 255, 0.78);
+      border: 2px solid #451a03;
+      box-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 2.5px 0 rgba(255, 255, 255, 0.78);
     }
     .play-cta:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #92400e, 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #92400e, 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.65);
     }
 
-    /* Stacked ENDLESS (Purple) + GARAGE (Sky-Blue) Directly Beside BATTLE NOW */
+    /* Side-by-Side Compact ENDLESS (Purple) + GARAGE (Sky-Blue) Neatly Below BATTLE NOW */
     .stage-spotlight .mode-pair {
-      grid-column: 2 / 3;
-      grid-row: 2 / 3;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: clamp(96px, 12.6vw, 118px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      width: 100%;
     }
     .stage-spotlight .mode-pair .btn-3d {
-      height: 29px;
+      height: 31px;
       padding: 0 8px;
       font-size: 10.5px;
       font-weight: 900;
-      border-radius: 11px;
+      border-radius: 10px;
       white-space: nowrap;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.6);
     }
     #btnHomeEndless {
       background: linear-gradient(180deg, #c084fc 0%, #9333ea 54%, #6b21a8 100%);
       color: #ffffff;
-      border: 2px solid #3b0764;
-      box-shadow: 0 3px 0 #3b0764, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.48);
+      border: 1.5px solid #3b0764;
+      box-shadow: 0 3px 0 #3b0764, 0 5px 12px rgba(0, 0, 0, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
     }
     #btnHomeGarage {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 54%, #0369a1 100%);
       color: #ffffff;
-      border: 2px solid #082f49;
-      box-shadow: 0 3px 0 #082f49, 0 5px 12px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.52);
+      border: 1.5px solid #082f49;
+      box-shadow: 0 3px 0 #082f49, 0 5px 12px rgba(0, 0, 0, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.52);
     }
     #btnHomeGarage .garage-lbl-full { display: none; }
     #btnHomeGarage .garage-lbl-short { display: inline; }
 
-    /* Slim Centered Floating Bottom Dock (~44px tall) */
+    /* Slim Centered Floating Bottom Dock (~42px tall) with Clean Gap Below Action Buttons */
     .lobby-nav {
-      width: min(560px, calc(100% - 24px));
-      height: 44px;
-      min-height: 44px;
-      margin: 0 auto max(5px, var(--safe-bottom));
+      width: min(560px, 100%);
+      height: 42px;
+      min-height: 42px;
+      margin: 0 auto;
       padding: 4px 6px;
       gap: 5px;
-      border-radius: 17px;
+      border-radius: 16px;
       background: linear-gradient(180deg, rgba(30, 52, 92, 0.94) 0%, rgba(13, 23, 44, 0.97) 100%);
       border: 2px solid rgba(56, 189, 248, 0.4);
       box-shadow: 0 4px 0 #050914, 0 8px 24px rgba(0, 0, 0, 0.58), inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+    }
+    #lobbyShell:not(.home-active) .lobby-nav {
+      width: min(560px, calc(100% - 28px));
+      margin: 0 auto max(6px, var(--safe-bottom));
     }
     .nav-tab {
       flex-direction: row;
@@ -1849,18 +1895,14 @@
       padding: 3px 8px;
       font-size: 10px;
     }
-    .swarm-pill {
-      top: 40px;
-      font-size: 12.5px;
-      padding: 4px 12px;
-    }
-    .combo-meter {
-      top: 68px;
-      min-width: 150px;
-      padding: 4px 10px 6px;
+    .hud-event-pill {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 11px;
+      max-width: min(36vw, 235px);
     }
     .toast-pill {
-      top: 40px;
+      top: 44px;
       font-size: 11px;
       padding: 4px 12px;
     }
@@ -2373,21 +2415,18 @@
         <div class="pill pill-gold" id="hudCoins"><svg class="ic ic-gold" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#92400e" stroke-width="1.3"/><path d="M12 8.5v7M10 10.5h3.2a1.5 1.5 0 0 1 0 3H10" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg> 0</div>
         <div class="pill" id="hudScore">★ 0</div>
       </div>
-      <div class="hud-group">
-        <button class="icon-btn" id="btnPeek" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        <button class="icon-btn" id="btnMuteHud" title="Sound"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg></button>
-        <button class="icon-btn accent" id="btnPause" title="Pause"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+      <div class="hud-right-cluster">
+        <div class="hud-event-pill" id="hudEventPill" aria-live="polite"></div>
+        <div class="hud-group">
+          <button class="icon-btn" id="btnPeek" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="icon-btn" id="btnMuteHud" title="Sound"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg></button>
+          <button class="icon-btn accent" id="btnPause" title="Pause"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+        </div>
       </div>
     </div>
 
     <div class="wind-pill hidden" id="windPill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg> <span id="windLbl">CALM</span></div>
     <div class="ammo-strip" id="ammoStrip"></div>
-    <div class="combo-meter" id="comboMeter">
-      <div class="combo-meter-lbl" id="comboMeterLbl">COMBO ×1</div>
-      <div class="combo-bar-bg"><div class="combo-bar-fill" id="comboBarFill"></div></div>
-    </div>
-    <div class="swarm-pill" id="swarmPill">×10 SWARM!</div>
-    <div class="combo-banner" id="comboBanner">×10 MULTIPLY!</div>
     <div class="cancel-drop" id="cancelDrop">✕ Release here to CANCEL</div>
 
     <div class="hud-bottom">
@@ -3294,8 +3333,8 @@
     if (L.biome && BIOME_BG_MAP[L.biome]) return BIOME_BG_MAP[L.biome];
     return BG_PACK[levelIdx % BG_PACK.length];
   }
-  // Eagerly preload core lobby & campaign biome art
-  ['assets/bg/bg_01_desert.jpg', 'assets/bg/bg_02_canyon.jpg', 'assets/bg/bg_03_jungle.jpg'].forEach(getBgImage);
+  // Eagerly preload scenic Home art & core campaign biome backgrounds
+  ['assets/loading_bg.jpg', 'assets/bg/bg_01_desert.jpg', 'assets/bg/bg_02_canyon.jpg', 'assets/bg/bg_03_jungle.jpg'].forEach(getBgImage);
 
   const BIOMES = {
     desert:   { label: 'DESERT',   sky: ['#0284c7', '#7dd3fc', '#fb923c'], m1: 'rgba(154,52,18,0.28)',  m2: 'rgba(194,65,12,0.34)',  top: '#65a30d', grass: '#a3e635', soil1: '#92400e', soil2: '#451a03' },
@@ -3690,14 +3729,10 @@
   const hudCoins = document.getElementById('hudCoins');
   const hudScore = document.getElementById('hudScore');
   const ammoStrip = document.getElementById('ammoStrip');
-  const swarmPill = document.getElementById('swarmPill');
-  const comboMeter = document.getElementById('comboMeter');
+  const hudEventPill = document.getElementById('hudEventPill');
   const windPill = document.getElementById('windPill');
   const windLbl = document.getElementById('windLbl');
-  const comboMeterLbl = document.getElementById('comboMeterLbl');
-  const comboBarFill = document.getElementById('comboBarFill');
   const toastPill = document.getElementById('toastPill');
-  const comboBanner = document.getElementById('comboBanner');
   const cancelDrop = document.getElementById('cancelDrop');
   const aimReadout = document.getElementById('aimReadout');
   const lblDragHint = document.getElementById('lblDragHint');
@@ -3758,7 +3793,7 @@
   let volleyHitGateIds = {}, gateChainCount = 0, feverActive = false, feverTimer = 0, feverZoomTimer = 0;
   let usedReviveThisMatch = false, doubledCoinsThisMatch = false;
   let shakeMag = 0, flashAlpha = 0, slowMoTimer = 0, hitstop = 0;
-  let settleTimer = 0, comboTimer = 0, toastTimer = 0;
+  let settleTimer = 0, hudEventTimer = 0, hudEventPriority = 0, lastReportedSwarm = 0, toastTimer = 0;
   let collapseTriggered = false, prevShotArc = null, shotStartScore = 0, currentShotArc = null, currentShotSwarm = 1;
   let hasFiredFirstShot = false;
 
@@ -3880,7 +3915,30 @@
   /* =========================================================================
      LOBBY & UI RENDERING
      ========================================================================= */
+  function clearHudEvent() {
+    hudEventTimer = 0;
+    hudEventPriority = 0;
+    lastReportedSwarm = 0;
+    if (hudEventPill) hudEventPill.classList.remove('show', 'fever', 'quest', 'info', 'warn', 'pop');
+  }
+  function showHudEvent(text, theme = 'gold', duration = 1.65, priority = 2) {
+    if (!hudEventPill || !text) return;
+    if (hudEventTimer > 0.45 && priority < hudEventPriority) return;
+    hudEventPill.textContent = text;
+    hudEventPill.classList.remove('fever', 'quest', 'info', 'warn', 'pop');
+    if (theme && theme !== 'gold') hudEventPill.classList.add(theme);
+    void hudEventPill.offsetWidth;
+    hudEventPill.classList.add('show', 'pop');
+    hudEventTimer = duration;
+    hudEventPriority = priority;
+  }
   function showToast(text, isQuest = false, isLock = false) {
+    // During active gameplay, route ALL transient alerts into the single non-blocking top HUD Event Pill!
+    if (screenState === 'game') {
+      toastPill.classList.remove('show');
+      showHudEvent(text, isQuest ? 'quest' : 'info', isQuest ? 2.4 : 2.6, isQuest ? 3 : 2);
+      return;
+    }
     toastPill.textContent = text;
     toastPill.classList.toggle('quest', !!isQuest);
     toastPill.classList.toggle('lock', !!isLock);
@@ -4168,10 +4226,8 @@
     gameHud.classList.add('hidden');
     pauseOverlay.classList.add('hidden');
     resultOverlay.classList.add('hidden');
-    comboMeter.classList.remove('show', 'fever');
-    swarmPill.classList.remove('show');
+    clearHudEvent();
     toastPill.classList.remove('show');
-    comboBanner.classList.remove('show');
     windPill.classList.add('hidden');
     feverActive = false; feverTimer = 0; feverZoomTimer = 0;
     missiles = []; flakBolts = []; particles = []; debris = []; shockwaves = []; craters = []; floaters = [];
@@ -4331,7 +4387,7 @@
     score = 0; levelCoinsEarned = 0; victoryCoinsGrant = 0;
     bestSwarm = 1; volleyChainCount = 0; totalHits = 0; activeShotHitCount = 0;
     volleyHitGateIds = {}; gateChainCount = 0; feverActive = false; feverTimer = 0; feverZoomTimer = 0;
-    comboMeter.classList.remove('show', 'fever');
+    clearHudEvent();
     usedReviveThisMatch = false; doubledCoinsThisMatch = false;
     shakeMag = 0; flashAlpha = 0; slowMoTimer = 0; hitstop = 0; settleTimer = 0;
     collapseTriggered = false; prevShotArc = null; hasFiredFirstShot = false;
@@ -4370,7 +4426,7 @@
     pauseOverlay.classList.add('hidden');
     resultOverlay.classList.add('hidden');
     gameHud.classList.remove('hidden');
-    swarmPill.classList.remove('show');
+    clearHudEvent();
     adMob.hideBanner(); // STRICT: Never show banner during active gameplay!
     updateCameraTargets(true);
     showToast(getLang() === 'si' ? L.tipSi : L.tipEn, false);
@@ -4419,13 +4475,17 @@
      COMBAT, GATE MULTIPLICATION & DESTRUCTION
      ========================================================================= */
   function showCombo(text) {
-    comboBanner.textContent = text;
-    comboBanner.classList.add('show');
-    comboTimer = 1.15;
+    const up = String(text || '').toUpperCase();
+    const theme = up.includes('FEVER') || up.includes('INFERNO') ? 'fever'
+      : (up.includes('SHIELD') || up.includes('WEAK') || up.includes('CORE')) ? 'info'
+      : 'gold';
+    const prio = (up.includes('FEVER') || up.includes('CORE') || up.includes('COMBO ×2')) ? 3 : 2;
+    showHudEvent(text, theme, prio >= 3 ? 2.1 : 1.55, prio);
   }
-  function addFloater(x, y, text, color = '#fde047', size = 21) {
-    if (floaters.length > 36) floaters.shift();
-    floaters.push({ x, y, text, color, size, life: 0.95, maxLife: 0.95, vy: -72 });
+  function addFloater(x, y, text, color = '#fde047', size = 16) {
+    if (floaters.length >= 20) floaters.shift();
+    const clampedSize = Math.max(14, Math.min(18, Math.round(size)));
+    floaters.push({ x, y, text, color, size: clampedSize, life: 0.65, maxLife: 0.65, vy: -52 });
   }
   function spawnShockwave(x, y, maxR, color = '#fbbf24') {
     if (shockwaves.length >= 10) shockwaves.shift();
@@ -4488,9 +4548,9 @@
     if (cur > bestSwarm) bestSwarm = cur;
     if (cur > currentShotSwarm) currentShotSwarm = cur;
     if (cur >= 50) trackAchievement('swarm50', 1);
-    if (cur >= 3) {
-      swarmPill.textContent = `×${cur} SWARM!`;
-      swarmPill.classList.add('show');
+    if (cur >= 3 && cur !== lastReportedSwarm) {
+      lastReportedSwarm = cur;
+      showHudEvent(feverActive ? `FEVER · ×${cur} SWARM!` : `×${cur} SWARM!`, feverActive ? 'fever' : 'gold', 1.5, 1);
     }
     return cur;
   }
@@ -4564,7 +4624,7 @@
     activeShotHitCount = 0;
     volleyChainCount = 0;
     volleyHitGateIds = {}; gateChainCount = 0; feverActive = false; feverTimer = 0; feverZoomTimer = 0;
-    comboMeter.classList.remove('show', 'fever');
+    clearHudEvent();
     tank.recoil = 1; tank.heat = 1;
     shakeMag = Math.max(shakeMag, isHeavy || isTriple ? 12 : 8);
 
@@ -4596,18 +4656,12 @@
     volleyHitGateIds[gate.id] = true;
     gateChainCount = Object.keys(volleyHitGateIds).length;
 
-    const pct = Math.min(100, Math.round((gateChainCount / 3) * 100));
-    comboBarFill.style.width = `${pct}%`;
-    comboMeter.classList.add('show');
-
     if (gateChainCount === 1) {
-      comboMeter.classList.remove('fever');
-      comboMeterLbl.textContent = `COMBO ×1 · ${gate.label}`;
+      showHudEvent(`COMBO ×1 · ${gate.label}`, 'gold', 1.25, 2);
     } else if (gateChainCount === 2) {
-      comboMeter.classList.remove('fever');
       awardCoins(15);
-      comboMeterLbl.textContent = 'COMBO ×2! +15 Coins';
-      addFloater(gate.x, gate.y - gate.h / 2 - 36, 'COMBO ×2! +15 Coins', '#fde047', 22);
+      showHudEvent('COMBO ×2! +15', 'gold', 1.75, 3);
+      addFloater(gate.x, gate.y - gate.h / 2 - 18, '+15', '#fde047', 16);
       feverZoomTimer = Math.max(feverZoomTimer, 0.75);
       slowMoTimer = Math.max(slowMoTimer, 0.14);
       shakeMag = Math.max(shakeMag, 8);
@@ -4618,12 +4672,10 @@
       feverZoomTimer = 1.65;
       slowMoTimer = Math.max(slowMoTimer, 0.24);
       awardCoins(35);
-      flashAlpha = Math.max(flashAlpha, 0.3);
+      flashAlpha = Math.max(flashAlpha, 0.24);
       shakeMag = Math.max(shakeMag, 12);
-      comboMeter.classList.add('fever');
-      comboMeterLbl.textContent = 'FEVER MODE! +35 · ×1.3 DMG';
-      showCombo('FEVER MODE! +35 Coins');
-      addFloater(refMissile.x, refMissile.y - 38, 'FEVER ×1.3 DMG! +35 Coins', '#fb923c', 26);
+      showHudEvent('FEVER MODE! +35 · ×1.3 DMG', 'fever', 2.4, 3);
+      addFloater(refMissile.x, refMissile.y - 20, 'FEVER!', '#fb923c', 18);
       spawnShockwave(refMissile.x, refMissile.y, 145, '#f97316');
       triggerHaptic('fever');
       for (let i = 0; i < missiles.length; i++) {
@@ -4651,7 +4703,7 @@
       missile.countVal = Math.max(0.5, missile.countVal * 0.5);
       missile.r = Math.max(5, missile.r * 0.85);
       missile.color = '#ef4444';
-      addFloater(gate.x, gate.y - gate.h / 2 - 12, '÷2!', '#ef4444', 22);
+      addFloater(gate.x, gate.y - gate.h / 2 - 12, '÷2', '#ef4444', 15);
       return false;
     }
 
@@ -4661,7 +4713,7 @@
         sfx.hazard();
         triggerHaptic('hazard');
         spawnExplosion(missile.x, missile.y, 8, 0.8, ['#ef4444', '#fca5a5']);
-        if (gate.subRemaining === gate.val - 1) addFloater(gate.x, gate.y - gate.h / 2 - 12, `-${gate.val}!`, '#ef4444', 22);
+        if (gate.subRemaining === gate.val - 1) addFloater(gate.x, gate.y - gate.h / 2 - 12, `-${gate.val}`, '#ef4444', 15);
         missiles.splice(missileIndex, 1);
         return true;
       }
@@ -4677,7 +4729,7 @@
         sfx.fireGate(); triggerHaptic('gate'); addFury(6); registerGateCombo(gate, missile);
         if (gate.pulse > 0.9) {
           spawnShockwave(gate.x, gate.y, 90, '#f97316');
-          addFloater(gate.x, gate.y - gate.h / 2 - 12, 'BLAZING ×2!', '#fb923c', 25);
+          addFloater(gate.x, gate.y - gate.h / 2 - 12, '×2 FIRE', '#fb923c', 16);
           showCombo('INFERNO BARRAGE!');
         }
       }
@@ -4712,7 +4764,7 @@
       sfx.multiply(gate.val, volleyChainCount); triggerHaptic('gate'); addFury(12);
       spawnShockwave(gate.x, gate.y, 85, gate.color);
       spawnExplosion(missile.x, missile.y, 14, 1.0);
-      addFloater(gate.x, gate.y - gate.h / 2 - 14, `${gate.label} MISSILES!`, gate.color, 24);
+      addFloater(gate.x, gate.y - gate.h / 2 - 12, gate.label, gate.color, 16);
       score += 45 * gate.val;
       registerGateCombo(gate, missile);
       updateSwarmStats();
@@ -4764,8 +4816,8 @@
 
       addFury(factor >= 10 ? 18 : 6);
       spawnExplosion(missile.x, missile.y, factor >= 10 ? 20 : 10, factor >= 10 ? 1.4 : 0.9);
-      if (gate.pulse > 0.85 || factor >= 10) addFloater(gate.x, gate.y - gate.h / 2 - 14, `${gate.label} BOOM!`, gate.color, factor >= 10 ? 30 : 22);
-      if (activeTotal >= 10) showCombo(`${gate.label}  (×${activeTotal} SWARM!)`);
+      if (gate.pulse > 0.85 || factor >= 10) addFloater(gate.x, gate.y - gate.h / 2 - 12, gate.label, gate.color, factor >= 10 ? 18 : 16);
+      if (activeTotal >= 10) showHudEvent(`×${activeTotal} SWARM!`, feverActive ? 'fever' : 'gold', 1.5, 2);
       score += 40 * factor;
       updateGameHUD();
       return false;
@@ -4783,7 +4835,7 @@
     shakeMag = Math.max(shakeMag, 22); flashAlpha = Math.max(flashAlpha, 0.38);
     spawnShockwave(tnt.x, tnt.y, rad, '#ef4444');
     spawnExplosion(tnt.x, tnt.y, 34, 2.0);
-    addFloater(tnt.x, tnt.y - 24, 'TNT MEGA BLAST!', '#fde047', 27);
+    addFloater(tnt.x, tnt.y - 18, 'TNT!', '#fde047', 18);
     showCombo('TNT CHAIN BOOM!');
     addFury(24); awardCoins(10); score += 350;
 
@@ -4819,7 +4871,7 @@
     sfx.shieldBreak(); triggerHaptic('boom'); shakeMag = Math.max(shakeMag, 16);
     spawnShockwave(fort.x + fort.w / 2, GROUND_Y - fort.h / 2, 220, '#38bdf8');
     spawnExplosion(fort.shield.crystalX, fort.shield.crystalY, 26, 1.5, ['#e0f2fe', '#38bdf8', '#0284c7', '#ffffff']);
-    addFloater(fort.shield.crystalX, fort.shield.crystalY - 18, 'SHIELD SHATTERED!', '#38bdf8', 26);
+    addFloater(fort.shield.crystalX, fort.shield.crystalY - 14, 'SHIELD!', '#38bdf8', 17);
     showCombo('SHIELD BROKEN!');
     awardCoins(15); score += 400;
   }
@@ -4830,7 +4882,8 @@
     sfx.explode(1.8); shakeMag = Math.max(shakeMag, 14);
     spawnExplosion(fl.x, fl.y, 24, 1.5);
     spawnDebris(fl.x - 16, fl.y - 16, 32, 32, '#ef4444', 8);
-    addFloater(fl.x, fl.y - 22, '🔫 TURRET DESTROYED!', '#fbbf24', 22);
+    addFloater(fl.x, fl.y - 16, 'TURRET!', '#fbbf24', 16);
+    showCombo('FLAK TURRET DESTROYED!');
     awardCoins(15); score += 300;
   }
 
@@ -4883,8 +4936,8 @@
     shakeMag = Math.max(shakeMag, isBig ? 11 : 4);
     spawnExplosion(hitX, hitY, isBig ? 18 : 8, isBig ? 1.3 : 0.85);
     if (isBig) spawnShockwave(hitX, hitY, splashR, onFire ? '#f97316' : '#fde047');
-    if (activeShotHitCount <= 12 || activeShotHitCount % 3 === 0) {
-      addFloater(hitX + (Math.random() - 0.5) * 28, hitY - 12, `-${Math.round(effDmg)}`, onFire ? '#fb923c' : '#fde047', isHeavy ? 23 : 18);
+    if (activeShotHitCount <= 10 || activeShotHitCount % 4 === 0) {
+      addFloater(hitX + (Math.random() - 0.5) * 24, hitY - 10, `-${Math.round(effDmg)}`, onFire ? '#fb923c' : '#fde047', isHeavy ? 17 : 15);
     }
     if (fort.hp <= 0 && !collapseTriggered) triggerFortressCollapse();
     updateGameHUD();
@@ -4924,7 +4977,7 @@
   function finishLevel(won) {
     mode = won ? 'win' : 'lose';
     screenState = 'result';
-    swarmPill.classList.remove('show');
+    clearHudEvent();
     const lang = getLang(), t = I18N[lang];
 
     btnAdRevive.classList.add('hidden');
@@ -5085,11 +5138,17 @@
       feverTimer = Math.max(0, feverTimer - rawDt);
       if (feverTimer <= 0 && mode !== 'flying') {
         feverActive = false;
-        comboMeter.classList.remove('show', 'fever');
       }
     }
 
-    if (comboTimer > 0) { comboTimer -= rawDt; if (comboTimer <= 0) comboBanner.classList.remove('show'); }
+    if (hudEventTimer > 0) {
+      hudEventTimer -= rawDt;
+      if (hudEventTimer <= 0) {
+        hudEventTimer = 0;
+        hudEventPriority = 0;
+        if (hudEventPill) hudEventPill.classList.remove('show', 'fever', 'quest', 'info', 'warn', 'pop');
+      }
+    }
 
     for (const b of bumpers) b.pulse = Math.max(0, b.pulse - dt * 4);
     for (const wf of windFans) wf.angle += wf.speed * dt;
@@ -5235,13 +5294,13 @@
                 o.alive = false;
                 spawnDebris(o.x, o.y, o.w, o.h, '#a8a29e', 10);
                 spawnExplosion(o.x + o.w / 2, o.y + o.h / 2, 16, 1.3);
-                sfx.explode(1.4); addFloater(o.x + o.w / 2, o.y, 'WALL SHATTERED!', '#fde047', 19);
+                sfx.explode(1.4); addFloater(o.x + o.w / 2, o.y, 'WALL!', '#fde047', 16);
               } else { sfx.hitMetal(); spawnExplosion(m.x, m.y, 7, 0.75); }
             } else { sfx.hitMetal(); spawnExplosion(m.x, m.y, 7, 0.75); }
             if (m.pierceLeft > 0) {
               m.pierceLeft--;
               if (m.piercedSet) m.piercedSet.add(o);
-              addFloater(m.x, m.y - 12, 'PIERCE!', '#38bdf8', 15);
+              addFloater(m.x, m.y - 12, 'PIERCE!', '#38bdf8', 14);
             } else { missiles.splice(i, 1); removed = true; }
           }
           break;
@@ -5253,7 +5312,7 @@
         fort.shield.hp = Math.max(0, fort.shield.hp - m.damage * 3.2); fort.shield.flash = 1; fort.shield.regenDelay = 1.6;
         triggerHaptic('impact');
         spawnExplosion(m.x, m.y, 14, 1.1, ['#38bdf8', '#ffffff']);
-        addFloater(m.x, m.y - 16, 'CRIT!', '#38bdf8', 22);
+        addFloater(m.x, m.y - 14, 'CRIT!', '#38bdf8', 16);
         if (m.shell === 'freeze') applyFreezeEffect(m.x, m.y);
         if (fort.shield.hp <= 0) shatterShield();
         missiles.splice(i, 1); continue;
@@ -5267,7 +5326,8 @@
             wp.hp -= m.damage; wp.flash = 1;
             spawnShockwave(wp.x, wp.y, 95, '#fb7185');
             spawnExplosion(wp.x, wp.y, 14, 1.15, ['#fb7185', '#fef08a', '#ffffff']);
-            addFloater(wp.x, wp.y - 20, 'WEAK-POINT ×3.5!', '#fde047', 20);
+            addFloater(wp.x, wp.y - 16, '×3.5!', '#fde047', 17);
+            showHudEvent('WEAK POINT! ×3.5', 'info', 1.45, 2);
             shakeMag = Math.max(shakeMag, 9);
             if (fort.shield && fort.shield.hp > 0) fort.shield.regenDelay = 2.0;
             if (m.shell === 'freeze') applyFreezeEffect(wp.x, wp.y);
@@ -5277,8 +5337,8 @@
               triggerHaptic('boom');
               awardCoins(25);
               spawnShockwave(wp.x, wp.y, 130, '#fbbf24');
-              addFloater(wp.x, wp.y - 34, 'CORE DESTROYED +25 Coins', '#fbbf24', 22);
-              showCombo('BOSS CORE SHATTERED!');
+              addFloater(wp.x, wp.y - 20, '+25', '#fbbf24', 18);
+              showHudEvent('CORE DESTROYED! +25', 'quest', 2.0, 3);
               trackAchievement('core_hunter', 1);
             }
             missiles.splice(i, 1); removed = true; break;
@@ -5355,8 +5415,12 @@
 
     if (screenState === 'game' && mode === 'flying') {
       const cur = getActiveSwarmTotal();
-      if (cur >= 2) { swarmPill.textContent = `×${cur} SWARM!`; swarmPill.classList.add('show'); }
-      else swarmPill.classList.remove('show');
+      if (cur >= 3 && cur !== lastReportedSwarm) {
+        lastReportedSwarm = cur;
+        showHudEvent(feverActive ? `FEVER · ×${cur} SWARM!` : `×${cur} SWARM!`, feverActive ? 'fever' : 'gold', 1.4, 1);
+      } else if (cur < 2) {
+        lastReportedSwarm = 0;
+      }
     }
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -6187,14 +6251,15 @@
       ctx.restore();
     }
 
-    // Pass 6: Floaters
+    // Pass 6: Crisp subtle local floating numbers (14-18px bold, thin outline, 0.65s fade)
     if (floaters.length > 0) {
       ctx.save();
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(15,23,42,0.92)';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(15,23,42,0.88)';
+      ctx.lineJoin = 'round';
       for (let k = 0; k < floaters.length; k++) {
         const f = floaters[k];
-        ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
-        ctx.font = `900 ${f.size}px system-ui, sans-serif`;
+        ctx.globalAlpha = Math.max(0, Math.min(1, (f.life / f.maxLife) * 1.3));
+        ctx.font = `800 ${f.size}px system-ui, sans-serif`;
         ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
       }
       ctx.restore();
@@ -6202,6 +6267,43 @@
   }
 
   function render() {
+    // Clean, uncluttered scenic Home lobby backdrop (zero stage walls/gates/BOUNCE bars/lasers/fortress clutter!)
+    if (screenState === 'home') {
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const scenicImg = getBgImage('assets/loading_bg.jpg') || getBgImage(getLevelBgSrc(currentLevel));
+      if (scenicImg) {
+        const iw = scenicImg.naturalWidth, ih = scenicImg.naturalHeight;
+        const scale = Math.max(vw / iw, vh / ih);
+        const dw = iw * scale, dh = ih * scale;
+        const dx = (vw - dw) / 2;
+        const dy = (vh - dh) * 0.48;
+        ctx.drawImage(scenicImg, dx, dy, dw, dh);
+      } else {
+        const B = BIOMES[currentLevel.biome || 'desert'];
+        const grad = ctx.createLinearGradient(0, 0, 0, vh);
+        grad.addColorStop(0, B.sky[0]); grad.addColorStop(0.55, B.sky[1]); grad.addColorStop(1, B.sky[2]);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, vw, vh);
+      }
+      // Subtle warm sunlit ambient embers over scenic art
+      for (let i = 0; i < Math.min(20, ambientMotes.length); i++) {
+        const am = ambientMotes[i];
+        const a = 0.22 + 0.24 * Math.sin(time * 2.1 + am.phase);
+        const mx = ((am.x / WORLD_W) * vw + vw) % vw;
+        const my = ((am.y / GROUND_Y) * vh * 0.86);
+        ctx.fillStyle = `rgba(254, 240, 138, ${a.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(mx, my, Math.max(1.2, am.r * 0.7), 0, Math.PI * 2); ctx.fill();
+      }
+      // Soft subtle bottom & radial vignette so UI stays crisp while scenic art shines
+      const botVig = ctx.createLinearGradient(0, vh * 0.45, 0, vh);
+      botVig.addColorStop(0, 'rgba(6, 11, 22, 0)');
+      botVig.addColorStop(1, 'rgba(6, 11, 22, 0.56)');
+      ctx.fillStyle = botVig;
+      ctx.fillRect(0, 0, vw, vh);
+      ctx.restore();
+      return;
+    }
+
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cam.finalScale = computeBaseScale() * cam.zoom;
@@ -6245,14 +6347,14 @@
       ctx.fillRect(l, t, r - l, b - t);
     }
     ctx.restore();
-    // Fever Mode golden-crimson cinematic frame pulse
+    // Fever Mode subtle golden-orange border pulse (never obscures gates or rockets!)
     if (feverActive && screenState === 'game') {
-      const pulse = 0.28 + Math.sin(time * 9) * 0.12;
+      const pulse = 0.24 + Math.sin(time * 8.5) * 0.1;
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.strokeStyle = `rgba(251,146,60,${pulse.toFixed(2)})`;
-      ctx.lineWidth = 14;
-      ctx.strokeRect(0, 0, vw, vh);
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, vw - 8, vh - 8);
       ctx.restore();
     }
     // Subtle cinematic screen vignette
@@ -6557,7 +6659,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.9';
+  const APP_VERSION = '1.0.10';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
