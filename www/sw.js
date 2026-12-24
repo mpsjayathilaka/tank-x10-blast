@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tank-x10-blast-v1.0.15';
+const CACHE_NAME = 'tank-x10-blast-v1.0.16';
 const ASSETS = [
   './',
   './index.html',

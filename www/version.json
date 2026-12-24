@@ -1,6 +1,6 @@
 {
-  "version": "1.0.15",
-  "releaseNotes": "Pre-publish production polish: cleaned Shop UI, removed debug/test labels, hardened rewarded-ad offline handling, and added Play Store privacy policy & app-ads.txt",
+  "version": "1.0.16",
+  "releaseNotes": "Restored exact slim battle HUD, dark glowing rectangular multiplier gates, clean wood/metal obstacles, and compact fortress rendering while keeping upright guard physics, dynamic flag/HP anchoring, zero-overlap BEST SHOT, and clean Shop",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-24"
 }
