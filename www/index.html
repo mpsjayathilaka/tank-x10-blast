@@ -535,6 +535,43 @@
   .st-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; color: var(--sky); }
   .st-name { font-size: 12.5px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st-stars { font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+  .stage-tile { content-visibility: auto; contain-intrinsic-size: 62px; }
+  .sector-banner {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 9px;
+    margin-top: 4px;
+    border-radius: 9px;
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.20), rgba(15, 23, 42, 0.55));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    color: #e2e8f0;
+    text-transform: uppercase;
+  }
+  .sector-banner:first-child { margin-top: 0; }
+  .sector-banner.finale {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(124, 45, 18, 0.55));
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fef08a;
+  }
+  .sector-stars { color: var(--gold); font-size: 10px; white-space: nowrap; }
+  .stages-head-actions { display: inline-flex; align-items: center; gap: 6px; }
+  .btn-jump-stage {
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    background: rgba(251, 191, 36, 0.16);
+    color: #fef08a;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-jump-stage:active { transform: scale(0.96); }
 
   /* Skins Row */
   .skin-grid {
@@ -559,6 +596,11 @@
     border-color: var(--gold);
     background: rgba(251, 191, 36, 0.14);
   }
+  .skin-card.locked {
+    opacity: 0.82;
+    border-color: rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.45);
+  }
   .skin-swatch {
     width: 48px;
     height: 28px;
@@ -570,15 +612,26 @@
     font-size: 14px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.35);
   }
-  .skin-name { font-size: 12px; font-weight: 900; }
+  .skin-name { font-size: 12px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .skin-btn {
     width: 100%;
     border: none;
     border-radius: 9px;
-    padding: 5px 8px;
-    font-size: 11px;
+    padding: 5px 6px;
+    font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .skin-btn.locked-btn {
+    opacity: 0.86;
+  }
+  .skin-btn.cant-afford {
+    opacity: 0.68;
   }
 
   /* Upgrade Rows */
@@ -599,10 +652,20 @@
   .upg-pip { width: 14px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.16); }
   .upg-pip.filled { background: var(--gold); }
   .upg-buy {
-    min-width: 78px;
+    min-width: 84px;
     padding: 8px 10px;
-    font-size: 12px;
+    font-size: 11.5px;
     border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .upg-buy:disabled {
+    opacity: 0.56;
+    cursor: not-allowed;
+    filter: saturate(0.65);
   }
 
   /* Missions List */
@@ -1777,10 +1840,11 @@
     .skin-card { padding: 7px; border-radius: 12px; gap: 4px; }
     .skin-swatch { width: 42px; height: 22px; font-size: 12px; }
     .skin-name { font-size: 11px; }
+    .skin-btn { padding: 5px 5px; font-size: 10px; }
     .upg-item { padding: 7px 9px; border-radius: 12px; }
     .upg-info h3 { font-size: 12px; }
     .upg-info p { font-size: 10px; }
-    .upg-buy { min-width: 68px; padding: 6px 8px; font-size: 11px; }
+    .upg-buy { min-width: 76px; padding: 6px 8px; font-size: 10.5px; }
     .mission-item { padding: 7px 10px; margin-bottom: 6px; }
     .mission-title { font-size: 11.5px; }
     .badge-card { padding: 7px 8px; gap: 4px; }
@@ -2131,7 +2195,7 @@
         <div class="rank-avatar" id="rankAvatar">★</div>
         <div class="rank-text">
           <div class="rank-title" id="rankTitle">RECRUIT</div>
-          <div class="rank-stars" id="rankStars">0 / 75</div>
+          <div class="rank-stars" id="rankStars">0 / 300</div>
         </div>
       </div>
       <div class="resource-row">
@@ -2173,7 +2237,7 @@
           <div class="stage-spotlight">
             <div class="stage-nav-row" style="justify-content:center;">
               <div class="stage-meta">
-                <div class="stage-kicker" id="spotKicker">STAGE 1 / 25 · DESERT</div>
+                <div class="stage-kicker" id="spotKicker">STAGE 1 / 100 · DESERT</div>
                 <div class="stage-name" id="spotName">Desert Outpost</div>
                 <div class="stage-stars" id="spotStars"></div>
               </div>
@@ -2191,7 +2255,10 @@
         <div class="section-card">
           <div class="section-head">
             <h2><span id="lblCampaignHead">Campaign Map</span></h2>
-            <span class="section-tag" id="stagesStarCount">0/75</span>
+            <div class="stages-head-actions">
+              <button class="btn-jump-stage" id="btnJumpStage" type="button">Current: Stage 1</button>
+              <span class="section-tag" id="stagesStarCount">0/300</span>
+            </div>
           </div>
           <div class="stage-grid" id="stageGrid"></div>
         </div>
@@ -2293,7 +2360,7 @@
   <div id="gameHud" class="hidden">
     <div class="hud-top">
       <div class="hud-group">
-        <div class="pill pill-sky" id="hudLevel">LVL 1/25</div>
+        <div class="pill pill-sky" id="hudLevel">LVL 1/100</div>
         <div class="pill pill-gold" id="hudCoins"><svg class="ic ic-gold" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#92400e" stroke-width="1.3"/><path d="M12 8.5v7M10 10.5h3.2a1.5 1.5 0 0 1 0 3H10" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg> <span id="hudCoinsVal">0</span></div>
         <div class="pill" id="hudScore"><svg class="ic ic-star ic-gold" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg> <span id="hudScoreVal">0</span></div>
       </div>
@@ -2396,10 +2463,13 @@
       <h2>GAME SETTINGS</h2>
       <div style="margin:12px 0 16px;">
         <div class="settings-pair">
-          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg> Sound</span><button class="toggle-pill on" id="setSound" type="button">ON</button></div>
-          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></svg> Vibration / Haptics</span><button class="toggle-pill on" id="setHaptics" type="button">ON</button></div>
+          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg> SFX</span><button class="toggle-pill on" id="setSound" type="button">ON</button></div>
+          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Music</span><button class="toggle-pill on" id="setMusic" type="button">ON</button></div>
         </div>
-        <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Aim Tutorial Hint</span><button class="toggle-pill on" id="setTut" type="button">ON</button></div>
+        <div class="settings-pair">
+          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></svg> Vibration</span><button class="toggle-pill on" id="setHaptics" type="button">ON</button></div>
+          <div class="setting-row"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Aim Hint</span><button class="toggle-pill on" id="setTut" type="button">ON</button></div>
+        </div>
       </div>
       <div class="modal-actions">
         <button class="btn-3d btn-gold" id="btnCloseSettings" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> SAVE &amp; CLOSE</button>
@@ -2646,6 +2716,7 @@
           if (cleaned) return;
           cleaned = true;
           this.rewardedBusy = false;
+          if (typeof sfx !== 'undefined') sfx.setAdDuck(false);
           if (watchdog) { clearTimeout(watchdog); watchdog = null; }
           while (handles.length) {
             const h = handles.pop();
@@ -2682,6 +2753,7 @@
             adId: this.getIds().rewardedId,
             isTesting: ADMOB_CONFIG.testing
           });
+          if (typeof sfx !== 'undefined') sfx.setAdDuck(true);
           // Strictly grant reward only when onRewardedVideoAdReward fires
           AdMob.showRewardVideoAd().catch(() => {
             cleanup();
@@ -2694,7 +2766,8 @@
           return;
         }
       } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.showRewarded) {
-        window.__onNativeAdReward = () => { if (typeof onReward === 'function') onReward(); };
+        if (typeof sfx !== 'undefined') sfx.setAdDuck(true);
+        window.__onNativeAdReward = () => { if (typeof sfx !== 'undefined') sfx.setAdDuck(false); if (typeof onReward === 'function') onReward(); };
         window.AndroidAdMob.showRewarded(label);
         return;
       }
@@ -2739,6 +2812,7 @@
           finished = true;
           this.interstitialBusy = false;
           this.interstitialPreloaded = false;
+          if (typeof sfx !== 'undefined') sfx.setAdDuck(false);
           if (watchdog) { clearTimeout(watchdog); watchdog = null; }
           while (handles.length) {
             const h = handles.pop();
@@ -2761,6 +2835,7 @@
               isTesting: ADMOB_CONFIG.testing
             });
           }
+          if (typeof sfx !== 'undefined') sfx.setAdDuck(true);
           await AdMob.showInterstitial();
           if (typeof AdMob.addListener !== 'function') finish();
           return;
@@ -2769,7 +2844,8 @@
           return;
         }
       } else if (this.bridge === 'webview' && window.AndroidAdMob && window.AndroidAdMob.showInterstitial) {
-        window.__onNativeInterstitialDone = () => { if (onDone) onDone(); };
+        if (typeof sfx !== 'undefined') sfx.setAdDuck(true);
+        window.__onNativeInterstitialDone = () => { if (typeof sfx !== 'undefined') sfx.setAdDuck(false); if (onDone) onDone(); };
         window.AndroidAdMob.showInterstitial();
         return;
       }
@@ -2797,6 +2873,7 @@
       claimBtn.textContent = isRewarded ? '✓ Claim Reward' : '✓ Continue';
       cancelBtn.classList.toggle('hidden', !isRewarded);
       ov.classList.remove('hidden');
+      if (typeof sfx !== 'undefined') sfx.setAdDuck(true);
 
       let elapsed = 0;
       const stepMs = 100;
@@ -2821,6 +2898,7 @@
       const close = (grant) => {
         if (this.simTimer) { clearInterval(this.simTimer); this.simTimer = null; }
         ov.classList.add('hidden');
+        if (typeof sfx !== 'undefined') sfx.setAdDuck(false);
         if (grant && onComplete) onComplete();
       };
       cancelBtn.onclick = () => close(false);
@@ -2864,8 +2942,10 @@
     return `${y}-${m}-${day}`;
   }
 
+  const TOTAL_CAMPAIGN_STAGES = 100;
+
   const DEFAULT_SAVE = {
-    stars: Array(25).fill(0),
+    stars: Array(TOTAL_CAMPAIGN_STAGES).fill(0),
     unlockedStage: 1,
     coins: 60,
     bestWave: 0,
@@ -2879,7 +2959,7 @@
     noAds: false,
     missionsSinceLastAd: 0,
     haptics: true,
-    settings: { sound: true, haptics: true, lang: 'en', tutorial: true },
+    settings: { sound: true, music: true, haptics: true, lang: 'en', tutorial: true },
     missionDate: '',
     missions: { x10: 0, tnt: 0, wins: 0, dmg: 0 },
     missionsClaimed: { x10: false, tnt: false, wins: false, dmg: false },
@@ -2894,13 +2974,13 @@
     if (raw) {
       const p = JSON.parse(raw);
       if (p && typeof p === 'object') {
-        const migratedStars = Array.isArray(p.stars) ? Array.from({ length: 25 }, (_, i) => Number(p.stars[i]) || 0) : Array(25).fill(0);
+        const migratedStars = Array.isArray(p.stars) ? Array.from({ length: TOTAL_CAMPAIGN_STAGES }, (_, i) => Number(p.stars[i]) || 0) : Array(TOTAL_CAMPAIGN_STAGES).fill(0);
         let highestBeatenStage = 0;
         for (let si = 0; si < migratedStars.length; si++) {
           if (migratedStars[si] > 0) highestBeatenStage = si + 1;
         }
         const savedUnlocked = Math.max(1, parseInt(p.unlockedStage, 10) || 1);
-        const migratedUnlocked = Math.min(25, Math.max(savedUnlocked, highestBeatenStage + 1));
+        const migratedUnlocked = Math.min(TOTAL_CAMPAIGN_STAGES, Math.max(savedUnlocked, highestBeatenStage + 1));
         save = {
           ...DEFAULT_SAVE,
           ...p,
@@ -2939,19 +3019,19 @@
   const adMob = new AdMobManager();
 
   const TANK_SKINS = [
-    { id: 'olive',   name: 'Ranger Olive',  cost: 0,   hull: '#166534', turret: '#15803d', accent: '#fde047', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>' },
-    { id: 'cyber',   name: 'Cyber Volt',    cost: 220, hull: '#1d4ed8', turret: '#2563eb', accent: '#38bdf8', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>' },
-    { id: 'gold',    name: 'Royal Gold',    cost: 480, hull: '#b45309', turret: '#d97706', accent: '#fef08a', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/></svg>' },
-    { id: 'crimson', name: 'Crimson Titan', cost: 850, hull: '#7f1d1d', turret: '#b91c1c', accent: '#fb923c', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.2c.3 2.9-1.5 4.9-2.8 6.4-1.2 1.4-2 2.5-2 4.1 0 2.1 1.6 3.7 3.7 3.7 2.2 0 3.8-1.8 3.8-4.2 0-1.3-.4-2.6-1.2-3.8 2.8 1.5 4.7 4.4 4.7 7.6 0 3.8-3.1 6.8-7 6.8s-7-3-7-6.8c0-3.4 2-6.1 4.2-8.4 1.5-1.6 3-3.2 3.6-5.4z"/></svg>' }
+    { id: 'olive',   name: 'Ranger Olive',  cost: 0,    reqStars: 0,  hull: '#166534', turret: '#15803d', accent: '#fde047', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>' },
+    { id: 'cyber',   name: 'Cyber Volt',    cost: 600,  reqStars: 0,  hull: '#1d4ed8', turret: '#2563eb', accent: '#38bdf8', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>' },
+    { id: 'crimson', name: 'Crimson Titan', cost: 1400, reqStars: 25, hull: '#7f1d1d', turret: '#b91c1c', accent: '#fb923c', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.2c.3 2.9-1.5 4.9-2.8 6.4-1.2 1.4-2 2.5-2 4.1 0 2.1 1.6 3.7 3.7 3.7 2.2 0 3.8-1.8 3.8-4.2 0-1.3-.4-2.6-1.2-3.8 2.8 1.5 4.7 4.4 4.7 7.6 0 3.8-3.1 6.8-7 6.8s-7-3-7-6.8c0-3.4 2-6.1 4.2-8.4 1.5-1.6 3-3.2 3.6-5.4z"/></svg>' },
+    { id: 'gold',    name: 'Royal Gold',    cost: 2400, reqStars: 50, hull: '#b45309', turret: '#d97706', accent: '#fef08a', icon: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/></svg>' }
   ];
 
-  const DAILY_REWARDS = [50, 75, 100, 125, 160, 220, 350];
+  const DAILY_REWARDS = [60, 90, 125, 165, 220, 300, 450];
 
   const ACHIEVEMENT_DEFS = [
     { key: 'swarm50',        name: '50× Swarm Master', desc: 'Hit a 50+ missile swarm in one shot', goal: 1, reward: 120 },
     { key: 'tnt_king',       name: 'TNT Chain King',   desc: 'Detonate 5 TNT barrels total',        goal: 5, reward: 100 },
     { key: 'fever_pro',      name: 'Fever Striker',    desc: 'Trigger 3-gate Fever Mode',           goal: 1, reward: 110 },
-    { key: 'boss_slayer',    name: 'Boss Slayer',      desc: 'Defeat a Boss Fortress (LVL 5/10/15/20/25)', goal: 1, reward: 150 },
+    { key: 'boss_slayer',    name: 'Boss Slayer',      desc: 'Defeat a Boss Fortress (Every 5th Stage)', goal: 1, reward: 150 },
     { key: 'core_hunter',    name: 'Core Hunter',      desc: 'Destroy a Boss Weak-Point Core',      goal: 1, reward: 90 },
     { key: 'sharp_shooter',  name: 'Sharpshooter',     desc: 'Win any stage with 3+ rockets left',  goal: 1, reward: 80 }
   ];
@@ -2964,11 +3044,16 @@
   ];
 
   const UPGRADE_DEFS = [
-    { key: 'power', max: 5, baseCost: 80,  stepCost: 90,  nameSi: 'Cannon Power', nameEn: 'Cannon Power',       descSi: '+15% missile damage',          descEn: '+15% missile damage' },
-    { key: 'ammo',  max: 3, baseCost: 140, stepCost: 160, nameSi: 'Extra Ammo Rack',     nameEn: 'Extra Ammo Rack',    descSi: '+1 starting rocket per stage',  descEn: '+1 starting rocket per stage' },
-    { key: 'sight', max: 4, baseCost: 70,  stepCost: 75,  nameSi: 'Laser Aim Sight',  nameEn: 'Laser Aim Sight',    descSi: 'Longer trajectory preview',       descEn: 'Longer trajectory preview' },
-    { key: 'blast', max: 4, baseCost: 100, stepCost: 110, nameSi: 'Blast & Fury Tech', nameEn: 'Blast & Fury Tech',  descSi: 'Wider splash & faster Fury',    descEn: 'Wider splash & faster Fury' }
+    { key: 'power', max: 5, costs: [200, 450, 850, 1400, 2200], nameSi: 'Cannon Power',      nameEn: 'Cannon Power',      descSi: '+15% missile damage',         descEn: '+15% missile damage' },
+    { key: 'ammo',  max: 3, costs: [400, 1000, 2000],           nameSi: 'Extra Ammo Rack',   nameEn: 'Extra Ammo Rack',   descSi: '+1 starting rocket per stage', descEn: '+1 starting rocket per stage' },
+    { key: 'sight', max: 4, costs: [200, 450, 850, 1500],       nameSi: 'Laser Aim Sight',   nameEn: 'Laser Aim Sight',   descSi: 'Longer trajectory preview',    descEn: 'Longer trajectory preview' },
+    { key: 'blast', max: 4, costs: [300, 650, 1200, 2000],      nameSi: 'Blast & Fury Tech', nameEn: 'Blast & Fury Tech', descSi: 'Wider splash & faster Fury',   descEn: 'Wider splash & faster Fury' }
   ];
+
+  function getUpgradeCost(def, lvl) {
+    if (Array.isArray(def.costs) && lvl < def.costs.length) return def.costs[lvl];
+    return (def.baseCost || 200) + lvl * (def.stepCost || 250);
+  }
 
   const I18N = {
     si: {
@@ -3123,30 +3208,60 @@
   }
 
   /* =========================================================================
-     PROCEDURAL SOUND ENGINE (Throttled + Pre-Cached Noise Buffer · Zero Swarm Stalls)
+     UPGRADED REALISTIC LAYERED SFX & SOFT PROCEDURAL BGM ENGINE
+     (Master Limiter + Pre-Cached Noise Buffer + Channel Throttles · 60 FPS)
      ========================================================================= */
   class SoundFX {
     constructor() {
       this.ctx = null;
+      this._masterComp = null;
+      this._sfxBus = null;
+      this._musicBus = null;
       this._noiseBuf = null;
       this._lastPlay = {};
       this._activeVoices = 0;
+      this.musicMode = 'lobby'; // 'lobby' | 'battle'
+      this._adDucked = false;
+      this._bgPaused = false;
+      this._musicTimer = null;
+      this._musicStep = 0;
+      this._musicTargetGain = 0.15; // Soft ~15% relative volume so SFX stay crisp
     }
     unlock() {
       if (!this.ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) {
           this.ctx = new AC();
+          // Lightweight master compressor/limiter to prevent swarm clipping or distortion
+          this._masterComp = this.ctx.createDynamicsCompressor();
+          this._masterComp.threshold.value = -14;
+          this._masterComp.knee.value = 12;
+          this._masterComp.ratio.value = 6;
+          this._masterComp.attack.value = 0.004;
+          this._masterComp.release.value = 0.14;
+          this._masterComp.connect(this.ctx.destination);
+
+          this._sfxBus = this.ctx.createGain();
+          this._sfxBus.gain.value = 0.88;
+          this._sfxBus.connect(this._masterComp);
+
+          this._musicBus = this.ctx.createGain();
+          this._musicBus.gain.value = 0.0001;
+          this._musicBus.connect(this._masterComp);
+
           this._buildNoiseBuffer();
         }
       }
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      if (this.ctx && this.ctx.state === 'suspended' && !this._bgPaused) {
+        this.ctx.resume().catch(() => {});
+      }
+      this.syncMusicState();
     }
     _buildNoiseBuffer() {
       if (!this.ctx || this._noiseBuf) return;
       try {
         const sr = this.ctx.sampleRate || 44100;
-        const sz = Math.floor(sr * 0.45);
+        const sz = Math.floor(sr * 0.55);
         const buf = this.ctx.createBuffer(1, sz, sr);
         const d = buf.getChannelData(0);
         for (let i = 0; i < sz; i++) d[i] = (Math.random() * 2 - 1);
@@ -3154,8 +3269,8 @@
       } catch (_) {}
     }
     _canPlay(key, cooldownMs) {
-      if (this.isMuted() || !this.ctx) return false;
-      if (this._activeVoices >= 10) return false;
+      if (this.isMuted() || !this.ctx || !this._sfxBus) return false;
+      if (this._activeVoices >= 14) return false;
       const now = performance.now();
       if (cooldownMs > 0 && now - (this._lastPlay[key] || 0) < cooldownMs) return false;
       this._lastPlay[key] = now;
@@ -3166,156 +3281,386 @@
       node.onended = () => { this._activeVoices = Math.max(0, this._activeVoices - 1); };
     }
     isMuted() { return !save.settings.sound; }
-    fire(heavy = false) {
-      if (!this._canPlay('fire', 50)) return;
-      const t = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
-      osc.type = heavy ? 'triangle' : 'sawtooth';
-      osc.frequency.setValueAtTime(heavy ? 120 : 175, t);
-      osc.frequency.exponentialRampToValueAtTime(heavy ? 28 : 40, t + (heavy ? 0.32 : 0.22));
-      g.gain.setValueAtTime(heavy ? 0.32 : 0.24, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
-      osc.connect(g); g.connect(this.ctx.destination);
-      this._trackVoice(osc);
-      osc.start(t); osc.stop(t + 0.35);
-      this.noiseBurst(heavy ? 0.24 : 0.15, heavy ? 0.22 : 0.16, heavy ? 460 : 720);
+    isMusicEnabled() { return save.settings.music !== false; }
+    isMusicPlaying() { return !!(this._musicTimer && this.isMusicEnabled() && !this._adDucked && !this._bgPaused); }
+
+    setMusicMode(nextMode) {
+      const m = nextMode === 'battle' ? 'battle' : 'lobby';
+      if (this.musicMode === m) { this.syncMusicState(); return; }
+      this.musicMode = m;
+      this._musicStep = 0;
+      if (this._musicTimer) {
+        clearInterval(this._musicTimer);
+        this._musicTimer = null;
+      }
+      this.syncMusicState();
     }
+    setAdDuck(ducked) {
+      this._adDucked = !!ducked;
+      this.syncMusicState();
+    }
+    setBackgroundPaused(paused) {
+      this._bgPaused = !!paused;
+      if (this.ctx) {
+        if (this._bgPaused && this.ctx.state === 'running') {
+          this.ctx.suspend().catch(() => {});
+        } else if (!this._bgPaused && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      this.syncMusicState();
+    }
+    syncMusicState() {
+      const shouldPlay = !!(this.ctx && this._musicBus && this.isMusicEnabled() && !this._adDucked && !this._bgPaused);
+      if (this.ctx && this._musicBus) {
+        const now = this.ctx.currentTime;
+        const target = shouldPlay ? this._musicTargetGain : 0.0001;
+        try {
+          this._musicBus.gain.cancelScheduledValues(now);
+          this._musicBus.gain.setTargetAtTime(target, now, shouldPlay ? 0.18 : 0.06);
+        } catch (_) {}
+      }
+      if (shouldPlay) {
+        if (!this._musicTimer) {
+          const stepMs = this.musicMode === 'battle' ? 235 : 320;
+          this._tickMusic();
+          this._musicTimer = setInterval(() => this._tickMusic(), stepMs);
+        }
+      } else if (this._musicTimer) {
+        clearInterval(this._musicTimer);
+        this._musicTimer = null;
+      }
+    }
+    _playMusicTone(freq, startOffset, dur, vol, type = 'triangle', cutoff = 900) {
+      if (!this.ctx || !this._musicBus || this.ctx.state !== 'running') return;
+      const t = this.ctx.currentTime + startOffset;
+      const o = this.ctx.createOscillator();
+      const fl = this.ctx.createBiquadFilter();
+      const g = this.ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      fl.type = 'lowpass';
+      fl.frequency.setValueAtTime(cutoff, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(0.08, dur * 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(fl); fl.connect(g); g.connect(this._musicBus);
+      o.start(t); o.stop(t + dur + 0.03);
+    }
+    _tickMusic() {
+      if (!this.ctx || !this._musicBus || !this.isMusicEnabled() || this._adDucked || this._bgPaused) return;
+      if (this.ctx.state !== 'running') return;
+      const step = this._musicStep++ % 16;
+      if (this.musicMode === 'lobby') {
+        // Gentle warm ambient twilight arcade chords (Fmaj7 -> G6 -> Em7 -> Am7)
+        const chords = [
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 329.63],
+          [164.81, 196.00, 246.94, 293.66],
+          [220.00, 261.63, 329.63, 392.00]
+        ];
+        const bar = Math.floor(step / 4);
+        const beat = step % 4;
+        const ch = chords[bar];
+        if (beat === 0) {
+          // Warm soft pad swell
+          this._playMusicTone(ch[0], 0.01, 1.35, 0.28, 'sine', 620);
+          this._playMusicTone(ch[1], 0.02, 1.25, 0.16, 'triangle', 720);
+          this._playMusicTone(ch[2], 0.03, 1.20, 0.13, 'triangle', 760);
+        }
+        // Subtle ambient pluck arpeggio
+        const arpIdx = [0, 2, 3, 1][beat];
+        this._playMusicTone(ch[arpIdx] * 2, 0.02, 0.42, 0.11, 'sine', 1200);
+      } else {
+        // In-Battle: subtle low-volume rhythmic pulse (Dm -> Bb -> C -> Am)
+        const roots = [146.83, 116.54, 130.81, 110.00];
+        const mids  = [220.00, 174.61, 196.00, 164.81];
+        const tops  = [293.66, 233.08, 261.63, 220.00];
+        const bar = Math.floor(step / 4);
+        const beat = step % 4;
+        // Soft muted bass pulse on beats 0 & 2 (+ syncopated ghost on 3)
+        if (beat === 0 || beat === 2) {
+          this._playMusicTone(roots[bar] * 0.5, 0.01, 0.24, 0.34, 'triangle', 320);
+        } else if (beat === 3) {
+          this._playMusicTone(roots[bar] * 0.5, 0.01, 0.16, 0.20, 'triangle', 280);
+        }
+        // Gentle chord bed on bar start
+        if (beat === 0) {
+          this._playMusicTone(mids[bar], 0.01, 0.92, 0.14, 'triangle', 680);
+          this._playMusicTone(tops[bar], 0.02, 0.88, 0.10, 'sine', 820);
+        }
+        // Light off-beat melodic pulse
+        if (beat === 1 || beat === 3) {
+          const note = beat === 1 ? tops[bar] * 1.5 : mids[bar] * 2;
+          this._playMusicTone(note, 0.01, 0.22, 0.08, 'sine', 1100);
+        }
+      }
+    }
+
+    // Helper: filtered pre-cached noise burst routed into sfxBus
+    noiseBurst(dur, vol, cutoff, filterType = 'lowpass', delaySec = 0, qVal = 0.8) {
+      if (!this.ctx || !this._sfxBus) return;
+      if (!this._noiseBuf) this._buildNoiseBuffer();
+      if (!this._noiseBuf) return;
+      const ctx = this.ctx, t = ctx.currentTime + delaySec;
+      const safeDur = Math.min(dur, this._noiseBuf.duration);
+      const n = ctx.createBufferSource(); n.buffer = this._noiseBuf;
+      const fl = ctx.createBiquadFilter(); fl.type = filterType; fl.frequency.setValueAtTime(cutoff, t); fl.Q.value = qVal;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + safeDur);
+      n.connect(fl); fl.connect(g); g.connect(this._sfxBus);
+      this._trackVoice(n);
+      n.start(t, 0, safeDur);
+    }
+
+    // 1. Cannon Fire: sub-bass punch + filtered blast + crisp metallic breech snap
+    fire(heavy = false) {
+      if (!this._canPlay('fire', 55)) return;
+      const t = this.ctx.currentTime;
+      // Layer A: Low-end sub-bass punch
+      const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(heavy ? 125 : 148, t);
+      sub.frequency.exponentialRampToValueAtTime(heavy ? 28 : 36, t + (heavy ? 0.30 : 0.22));
+      sg.gain.setValueAtTime(heavy ? 0.42 : 0.34, t);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + (heavy ? 0.32 : 0.24));
+      sub.connect(sg); sg.connect(this._sfxBus);
+      this._trackVoice(sub);
+      sub.start(t); sub.stop(t + (heavy ? 0.34 : 0.26));
+
+      // Layer B: Filtered propellant blast noise
+      this.noiseBurst(heavy ? 0.26 : 0.17, heavy ? 0.28 : 0.21, heavy ? 520 : 760, 'lowpass', 0, 0.7);
+
+      // Layer C: Crisp metallic breech snap transient
+      const snap = this.ctx.createOscillator(), cng = this.ctx.createGain();
+      snap.type = 'triangle';
+      snap.frequency.setValueAtTime(1620, t);
+      snap.frequency.exponentialRampToValueAtTime(520, t + 0.036);
+      cng.gain.setValueAtTime(0.14, t);
+      cng.gain.exponentialRampToValueAtTime(0.001, t + 0.042);
+      snap.connect(cng); cng.connect(this._sfxBus);
+      this._trackVoice(snap);
+      snap.start(t); snap.stop(t + 0.048);
+      this.noiseBurst(0.035, 0.13, 2100, 'highpass', 0, 0.9);
+    }
+
+    // 2. Multiplier Gates: ascending harmonic shimmer (brighter for higher multipliers)
     multiply(factor, chain = 1) {
       if (!this._canPlay('multiply', 55)) return;
       const t = this.ctx.currentTime;
-      const p = Math.min(1.6, 1 + (chain - 1) * 0.14);
-      const notes = factor >= 10 ? [523, 659, 784, 1046] : [440, 587, 740];
+      const pitchMul = Math.min(1.55, 1 + (chain - 1) * 0.12);
+      const notes = factor >= 10
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+        : factor >= 5
+          ? [493.88, 659.25, 783.99, 987.77]
+          : factor >= 3
+            ? [440, 554.37, 659.25]
+            : [392, 523.25];
       notes.forEach((f, i) => {
-        if (this._activeVoices >= 12) return;
+        if (this._activeVoices >= 15) return;
+        const st = t + i * 0.036;
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'triangle';
-        o.frequency.setValueAtTime(f * p, t + i * 0.04);
-        g.gain.setValueAtTime(0.15, t + i * 0.04);
-        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.04 + 0.22);
-        o.connect(g); g.connect(this.ctx.destination);
+        o.type = factor >= 10 ? 'sine' : 'triangle';
+        o.frequency.setValueAtTime(f * pitchMul, st);
+        g.gain.setValueAtTime(factor >= 10 ? 0.15 : 0.13, st);
+        g.gain.exponentialRampToValueAtTime(0.001, st + 0.24);
+        o.connect(g); g.connect(this._sfxBus);
         this._trackVoice(o);
-        o.start(t + i * 0.04); o.stop(t + i * 0.04 + 0.24);
+        o.start(st); o.stop(st + 0.26);
       });
+      if (factor >= 10) {
+        // Subtle high shimmer overtone for x10
+        const hi = this.ctx.createOscillator(), hg = this.ctx.createGain();
+        hi.type = 'sine';
+        hi.frequency.setValueAtTime(2093 * pitchMul, t + 0.09);
+        hg.gain.setValueAtTime(0.075, t + 0.09);
+        hg.gain.exponentialRampToValueAtTime(0.0008, t + 0.36);
+        hi.connect(hg); hg.connect(this._sfxBus);
+        this._trackVoice(hi);
+        hi.start(t + 0.09); hi.stop(t + 0.38);
+      }
     }
+
     fireGate() {
-      if (!this._canPlay('fireGate', 60)) return;
-      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(280, t); o.frequency.exponentialRampToValueAtTime(840, t + 0.18);
-      g.gain.setValueAtTime(0.13, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-      o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.21);
+      if (!this._canPlay('fireGate', 65)) return;
+      const t = this.ctx.currentTime;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(940, t + 0.19);
+      g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.23);
+      this.noiseBurst(0.18, 0.16, 1300, 'bandpass', 0, 1.2);
     }
+
+    // Negative / ÷2 Hazard Gate: low muted drop/buzz
     hazard() {
       if (!this._canPlay('hazard', 65)) return;
-      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      const t = this.ctx.currentTime;
+      const o = this.ctx.createOscillator(), fl = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
       o.type = 'sawtooth';
-      o.frequency.setValueAtTime(210, t); o.frequency.linearRampToValueAtTime(95, t + 0.16);
-      g.gain.setValueAtTime(0.13, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-      o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.19);
+      o.frequency.setValueAtTime(178, t); o.frequency.exponentialRampToValueAtTime(72, t + 0.18);
+      fl.type = 'lowpass'; fl.frequency.setValueAtTime(460, t);
+      g.gain.setValueAtTime(0.17, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+      o.connect(fl); fl.connect(g); g.connect(this._sfxBus);
+      this._trackVoice(o); o.start(t); o.stop(t + 0.22);
     }
+
     bounce() {
       if (!this._canPlay('bounce', 55)) return;
       const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(980, t + 0.09);
+      o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(1020, t + 0.09);
       g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-      o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.12);
+      o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.12);
     }
+
     flakZap() {
       if (!this._canPlay('flakZap', 75)) return;
       const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
       o.type = 'square';
-      o.frequency.setValueAtTime(920, t); o.frequency.exponentialRampToValueAtTime(180, t + 0.08);
-      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-      o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.1);
+      o.frequency.setValueAtTime(920, t); o.frequency.exponentialRampToValueAtTime(190, t + 0.075);
+      g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+      o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.09);
     }
+
     shieldBreak() {
       if (!this._canPlay('shieldBreak', 90)) return;
       const t = this.ctx.currentTime;
-      [1200, 960, 1520, 680].forEach((f, i) => {
+      [1240, 980, 1580, 660].forEach((f, i) => {
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(f, t + i * 0.03);
-        g.gain.setValueAtTime(0.13, t + i * 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.03 + 0.18);
-        o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t + i * 0.03); o.stop(t + i * 0.03 + 0.2);
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t + i * 0.028);
+        g.gain.setValueAtTime(0.13, t + i * 0.028); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.028 + 0.19);
+        o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t + i * 0.028); o.stop(t + i * 0.028 + 0.21);
       });
-      this.noiseBurst(0.2, 0.16, 2600);
+      this.noiseBurst(0.22, 0.17, 2500, 'highpass', 0, 0.9);
     }
-    hitMetal() {
-      if (!this._canPlay('hitMetal', 55)) return;
-      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = 'square';
-      o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(92, t + 0.08);
-      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-      o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.1);
-    }
-    explode(scale = 1) {
-      const big = scale >= 1.5;
-      if (!this._canPlay(big ? 'explodeBig' : 'explode', big ? 65 : 55)) return;
-      this.noiseBurst(big ? 0.38 : 0.14, big ? 0.24 : 0.1, big ? 360 : 880);
-      if (big) {
-        const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(105, t); o.frequency.exponentialRampToValueAtTime(24, t + 0.34);
-        g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-        o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.37);
+
+    // 3. Material-Specific Impacts: wood splinter, stone crunch/thud, steel clang/ricochet
+    hitMaterial(mat = 'stone') {
+      const m = mat === 'wood' ? 'wood' : (mat === 'iron' || mat === 'steel') ? 'steel' : 'stone';
+      if (!this._canPlay('hit_' + m, 60)) return;
+      const t = this.ctx.currentTime;
+      if (m === 'wood') {
+        // Wood crack/splinter: crisp bandpass crack + hollow knock
+        this.noiseBurst(0.08, 0.18, 1450, 'bandpass', 0, 1.8);
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.065);
+        g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.08);
+      } else if (m === 'steel') {
+        // Metallic steel clang/ricochet: inharmonic metallic partials + sharp clink
+        [860, 1375].forEach((freq, idx) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = idx === 0 ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(freq, t);
+          o.frequency.exponentialRampToValueAtTime(freq * 0.88, t + 0.13);
+          g.gain.setValueAtTime(idx === 0 ? 0.11 : 0.08, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.15);
+        });
+        this.noiseBurst(0.04, 0.12, 2400, 'highpass', 0, 1.1);
+      } else {
+        // Deep stone crunch/thud
+        this.noiseBurst(0.11, 0.17, 620, 'lowpass', 0, 0.9);
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(152, t); o.frequency.exponentialRampToValueAtTime(56, t + 0.095);
+        g.gain.setValueAtTime(0.20, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.12);
       }
     }
+    hitMetal() { this.hitMaterial('steel'); }
+
+    // 4. TNT & Explosions: layered sub-bass boom + warm rumble + debris crackle tail
+    explode(scale = 1) {
+      const big = scale >= 1.35;
+      if (!this._canPlay(big ? 'explodeBig' : 'explode', big ? 70 : 60)) return;
+      const t = this.ctx.currentTime;
+      if (big) {
+        // Deep sub-bass boom
+        const sub = this.ctx.createOscillator(), sg = this.ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(scale >= 2.0 ? 94 : 112, t);
+        sub.frequency.exponentialRampToValueAtTime(24, t + 0.38);
+        sg.gain.setValueAtTime(Math.min(0.42, 0.28 + scale * 0.05), t);
+        sg.gain.exponentialRampToValueAtTime(0.001, t + 0.40);
+        sub.connect(sg); sg.connect(this._sfxBus);
+        this._trackVoice(sub); sub.start(t); sub.stop(t + 0.42);
+        // Low-mid explosion rumble
+        this.noiseBurst(0.40, 0.27, 380, 'lowpass', 0, 0.7);
+        // Brief filtered debris crackle tail
+        this.noiseBurst(0.20, 0.14, 1650, 'bandpass', 0.075, 1.4);
+      } else {
+        this.noiseBurst(0.13, 0.11, 820, 'lowpass', 0, 0.8);
+      }
+    }
+
+    // 5. UI & Feedback: tactile tap, coin chime, star chime, Victory fanfare, Defeat sting
     coin() {
       if (!this._canPlay('coin', 50)) return;
       const t = this.ctx.currentTime;
-      [880, 1318].forEach((f, i) => {
+      [1046.5, 1567.98].forEach((f, i) => {
+        const st = t + i * 0.05;
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(f, t + i * 0.055);
-        g.gain.setValueAtTime(0.14, t + i * 0.055); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.18);
-        o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t + i * 0.055); o.stop(t + i * 0.055 + 0.2);
+        o.type = 'sine'; o.frequency.setValueAtTime(f, st);
+        g.gain.setValueAtTime(0.14, st); g.gain.exponentialRampToValueAtTime(0.001, st + 0.19);
+        o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(st); o.stop(st + 0.21);
       });
+    }
+    star(idx = 0) {
+      if (this.isMuted() || !this.ctx || !this._sfxBus) return;
+      const notes = [783.99, 987.77, 1318.51];
+      const f = notes[Math.min(notes.length - 1, Math.max(0, idx))];
+      const t = this.ctx.currentTime + idx * 0.12;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.13, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+      o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.28);
     }
     click() {
       if (!this._canPlay('click', 35)) return;
       const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(840, t + 0.04);
-      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-      o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t); o.stop(t + 0.06);
-    }
-    noiseBurst(dur, vol, cutoff) {
-      if (!this.ctx) return;
-      if (!this._noiseBuf) this._buildNoiseBuffer();
-      if (!this._noiseBuf) return;
-      const ctx = this.ctx, t = ctx.currentTime;
-      const safeDur = Math.min(dur, this._noiseBuf.duration);
-      const n = ctx.createBufferSource(); n.buffer = this._noiseBuf;
-      const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = cutoff;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(vol, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + safeDur);
-      n.connect(fl); fl.connect(g); g.connect(ctx.destination);
-      this._trackVoice(n);
-      n.start(t, 0, safeDur);
+      o.type = 'sine'; o.frequency.setValueAtTime(720, t); o.frequency.exponentialRampToValueAtTime(980, t + 0.032);
+      g.gain.setValueAtTime(0.085, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.042);
+      o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(t); o.stop(t + 0.048);
     }
     win() {
-      if (this.isMuted() || !this.ctx) return;
+      if (this.isMuted() || !this.ctx || !this._sfxBus) return;
       const t = this.ctx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+        const st = t + i * 0.085;
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(f, t + i * 0.095);
-        g.gain.setValueAtTime(0.16, t + i * 0.095); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.095 + 0.4);
-        o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t + i * 0.095); o.stop(t + i * 0.095 + 0.42);
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, st);
+        g.gain.setValueAtTime(0.15, st); g.gain.exponentialRampToValueAtTime(0.001, st + 0.44);
+        o.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(st); o.stop(st + 0.46);
       });
     }
     lose() {
-      if (this.isMuted() || !this.ctx) return;
+      if (this.isMuted() || !this.ctx || !this._sfxBus) return;
       const t = this.ctx.currentTime;
-      [330, 293, 246, 196].forEach((f, i) => {
-        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t + i * 0.13);
-        g.gain.setValueAtTime(0.09, t + i * 0.13); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.13 + 0.3);
-        o.connect(g); g.connect(this.ctx.destination); this._trackVoice(o); o.start(t + i * 0.13); o.stop(t + i * 0.13 + 0.32);
+      [329.63, 311.13, 293.66, 246.94].forEach((f, i) => {
+        const st = t + i * 0.12;
+        const o = this.ctx.createOscillator(), fl = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f, st);
+        fl.type = 'lowpass'; fl.frequency.setValueAtTime(720, st);
+        g.gain.setValueAtTime(0.10, st); g.gain.exponentialRampToValueAtTime(0.001, st + 0.30);
+        o.connect(fl); fl.connect(g); g.connect(this._sfxBus); this._trackVoice(o); o.start(st); o.stop(st + 0.32);
       });
     }
   }
   const sfx = new SoundFX();
+  window.__tankAudio = sfx;
+
+  // Unlock Web Audio cleanly on first touch/pointer + pause/resume music on app backgrounding
+  window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });
+  document.addEventListener('visibilitychange', () => sfx.setBackgroundPaused(document.hidden));
+  window.addEventListener('pagehide', () => sfx.setBackgroundPaused(true));
+  window.addEventListener('pageshow', () => sfx.setBackgroundPaused(false));
 
   /* =========================================================================
-     BIOMES, 10 HD BG_PACK BACKGROUNDS, 25 CAMPAIGN LEVELS & ENDLESS/DAILY
+     BIOMES, 10 HD BG_PACK BACKGROUNDS, 100 CAMPAIGN LEVELS
      ========================================================================= */
   const BG_PACK = [
     'assets/bg/bg_01_desert.jpg',
@@ -3334,8 +3679,12 @@
     canyon:   'assets/bg/bg_02_canyon.jpg',
     jungle:   'assets/bg/bg_03_jungle.jpg',
     glacier:  'assets/bg/bg_04_glacier.jpg',
+    sakura:   'assets/bg/bg_05_sakura.jpg',
     twilight: 'assets/bg/bg_05_sakura.jpg',
     cyber:    'assets/bg/bg_06_cyber.jpg',
+    autumn:   'assets/bg/bg_07_autumn.jpg',
+    swamp:    'assets/bg/bg_08_swamp.jpg',
+    ocean:    'assets/bg/bg_09_ocean.jpg',
     volcano:  'assets/bg/bg_10_volcano.jpg',
     nebula:   'assets/bg/bg_06_cyber.jpg'
   };
@@ -3358,14 +3707,18 @@
     return BG_PACK[levelIdx % BG_PACK.length];
   }
   // Eagerly preload scenic Electric Twilight Home art, 3D logo & core campaign biome backgrounds
-  ['assets/home_bg.jpg', 'assets/loading_bg.jpg', 'assets/tank_x10_blast_logo.png', 'assets/bg/bg_01_desert.jpg', 'assets/bg/bg_02_canyon.jpg', 'assets/bg/bg_03_jungle.jpg'].forEach(getBgImage);
+  ['assets/home_bg.jpg', 'assets/loading_bg.jpg', 'assets/tank_x10_blast_logo.png', 'assets/bg/bg_01_desert.jpg', 'assets/bg/bg_02_canyon.jpg', 'assets/bg/bg_03_jungle.jpg', 'assets/bg/bg_04_glacier.jpg', 'assets/bg/bg_05_sakura.jpg', 'assets/bg/bg_06_cyber.jpg', 'assets/bg/bg_07_autumn.jpg', 'assets/bg/bg_08_swamp.jpg', 'assets/bg/bg_09_ocean.jpg', 'assets/bg/bg_10_volcano.jpg'].forEach(getBgImage);
 
   const BIOMES = {
     desert:   { label: 'DESERT',   sky: ['#0284c7', '#7dd3fc', '#fb923c'], m1: 'rgba(154,52,18,0.28)',  m2: 'rgba(194,65,12,0.34)',  top: '#65a30d', grass: '#a3e635', soil1: '#92400e', soil2: '#451a03' },
     canyon:   { label: 'CANYON',   sky: ['#f97316', '#fdba74', '#fef3c7'], m1: 'rgba(124,45,18,0.28)',  m2: 'rgba(154,52,18,0.34)', top: '#b45309', grass: '#f59e0b', soil1: '#7c2d12', soil2: '#431407' },
     jungle:   { label: 'JUNGLE',   sky: ['#06b6d4', '#6ee7b7', '#d9f99d'], m1: 'rgba(6,78,59,0.34)',    m2: 'rgba(21,128,61,0.38)', top: '#16a34a', grass: '#84cc16', soil1: '#713f12', soil2: '#422006' },
     glacier:  { label: 'GLACIER',  sky: ['#0284c7', '#67e8f9', '#e0f2fe'], m1: 'rgba(30,64,175,0.22)',  m2: 'rgba(56,189,248,0.24)', top: '#e2e8f0', grass: '#ffffff', soil1: '#334155', soil2: '#0f172a' },
+    sakura:   { label: 'SAKURA',   sky: ['#4c1d95', '#f472b6', '#fde68a'], m1: 'rgba(131,24,67,0.34)',  m2: 'rgba(157,23,77,0.38)', top: '#be185d', grass: '#f9a8d4', soil1: '#4c1d95', soil2: '#1e1b4b' },
     twilight: { label: 'TWILIGHT', sky: ['#4f46e5', '#c084fc', '#fbcfe8'], m1: 'rgba(49,46,129,0.35)',  m2: 'rgba(88,28,135,0.32)', top: '#15803d', grass: '#4ade80', soil1: '#3f3f46', soil2: '#18181b' },
+    autumn:   { label: 'AUTUMN',   sky: ['#7c2d12', '#f97316', '#fde68a'], m1: 'rgba(124,45,18,0.34)',  m2: 'rgba(154,52,18,0.38)', top: '#b45309', grass: '#fb923c', soil1: '#78350f', soil2: '#451a03' },
+    swamp:    { label: 'SWAMP',    sky: ['#134e4a', '#0f766e', '#a7f3d0'], m1: 'rgba(17,94,89,0.42)',   m2: 'rgba(6,78,59,0.48)',   top: '#15803d', grass: '#4ade80', soil1: '#1e293b', soil2: '#0f172a' },
+    ocean:    { label: 'OCEAN',    sky: ['#0c4a6e', '#0284c7', '#67e8f9'], m1: 'rgba(12,74,110,0.40)',  m2: 'rgba(15,23,42,0.46)',  top: '#0369a1', grass: '#38bdf8', soil1: '#1e293b', soil2: '#0f172a' },
     volcano:  { label: 'VOLCANO',  sky: ['#1e1b4b', '#9f1239', '#fb923c'], m1: 'rgba(69,10,10,0.42)',   m2: 'rgba(127,29,29,0.38)', top: '#57534e', grass: '#ef4444', soil1: '#292524', soil2: '#0c0a09' },
     cyber:    { label: 'CYBER',    sky: ['#090d24', '#1d1b59', '#0ea5e9'], m1: 'rgba(15,23,42,0.55)',   m2: 'rgba(30,58,138,0.42)', top: '#0284c7', grass: '#38bdf8', soil1: '#1e293b', soil2: '#020617' },
     nebula:   { label: 'NEBULA',   sky: ['#0f0728', '#581c87', '#ec4899'], m1: 'rgba(59,7,100,0.48)',   m2: 'rgba(131,24,67,0.36)', top: '#7e22ce', grass: '#e879f9', soil1: '#2e1065', soil2: '#090314' }
@@ -3660,7 +4013,7 @@
       weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 105 }, { rx: 108, ry: -145, r: 20, hp: 110 }, { rx: 158, ry: -95, r: 20, hp: 105 }],
       windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -590, speed: 14 }],
       lasers: [{ x: 765, y: 205, h: 215, onDur: 1.3, offDur: 1.75, phase: 0.4 }],
-      tipSi: 'FINAL BOSS: JUNGLE OVERLORD! Ride the updraft, dodge the Laser, shatter all 3 Cores & blast the 4 TNTs!', tipEn: 'FINAL BOSS: JUNGLE OVERLORD! Ride the updraft, dodge the Laser, shatter all 3 Cores & blast the 4 TNTs!',
+      tipSi: 'JUNGLE BOSS: JUNGLE OVERLORD! Ride the updraft, dodge the Laser, shatter all 3 Cores & blast the 4 TNTs!', tipEn: 'JUNGLE BOSS: JUNGLE OVERLORD! Ride the updraft, dodge the Laser, shatter all 3 Cores & blast the 4 TNTs!',
       obstacles: [{ x: 445, y: 400, w: 36, h: 210, type: 'steel' }, { x: 620, y: 335, w: 36, h: 165, type: 'steel', moveY: 85, speed: 1.85, phase: 0.0 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }],
       bumpers: [{ x: 600, y: 102, w: 150, h: 18, angle: 0.19 }],
       gates: [
@@ -3669,8 +4022,851 @@
         { id: 'g3', x: 705, y: 215, w: 32, h: 118, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 50, speed: 1.45, phase: 2.3 },
         { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
       ]
+    },
+    /* ---------- ACT V: GLACIER SECTOR (STAGES 26–30) ---------- */
+    { name: 'Frostbite Outpost', biome: 'glacier', bg: 'assets/bg/bg_04_glacier.jpg', weather: 'snow', wind: -44, ammo: 9, fortHp: 2450, woodFort: true, tnt: 3, enemies: 8,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 36, ry: -284 }, { rx: 108, ry: -108 }],
+      tipSi: 'Crisp Glacier crosswind! Chain +6 → ×10 → FIRE and crack the exposed front TNT weak point!',
+      tipEn: 'Crisp Glacier crosswind! Chain +6 → ×10 → FIRE and crack the exposed front TNT weak point!',
+      obstacles: [{ x: 485, y: 425, w: 36, h: 185, type: 'stone', hp: 145 }, { x: 755, y: 390, w: 34, h: 145, type: 'stone', hp: 150, moveY: 55, speed: 1.4, phase: 0.5 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 380, y: 260, w: 30, h: 105, mode: 'add', val: 6, label: '+6', color: '#22c55e' },
+        { id: 'g2', x: 595, y: 225, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.3, phase: 0.7 },
+        { id: 'g3', x: 815, y: 255, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Blizzard Bridge', biome: 'glacier', bg: 'assets/bg/bg_04_glacier.jpg', weather: 'snow', wind: 48, ammo: 9, fortHp: 2620, shieldHp: 280, shieldRegen: 22, tnt: 3, enemies: 8,
+      tipSi: 'Split decision! Take the safe low ×2 → ×5 route, or risk the high ×3 → ×10 arc past ÷2!',
+      tipEn: 'Split decision! Take the safe low ×2 → ×5 route, or risk the high ×3 → ×10 arc past ÷2!',
+      obstacles: [{ x: 470, y: 455, w: 34, h: 155, type: 'stone', hp: 150 }, { x: 585, y: 325, w: 38, h: 155, type: 'steel' }, { x: 805, y: 375, w: 34, h: 145, type: 'stone', hp: 160, moveY: 62, speed: 1.5, phase: 1.1 }],
+      bumpers: [{ x: 590, y: 104, w: 140, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 420, y: 350, w: 30, h: 98, mode: 'mul', val: 2, label: '×2', color: '#22c55e' },
+        { id: 'g2', x: 725, y: 305, w: 32, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g3', x: 410, y: 200, w: 30, h: 98, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+        { id: 'g4', x: 575, y: 215, w: 30, h: 92, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 54, speed: 1.75, phase: 0.2 },
+        { id: 'g5', x: 730, y: 185, w: 34, h: 115, mode: 'mul', val: 10, label: '×10', color: '#fbbf24' }
+      ]
+    },
+    { name: 'Frozen Reactor', biome: 'glacier', bg: 'assets/bg/bg_04_glacier.jpg', weather: 'snow', wind: -52, ammo: 9, fortHp: 2780, shieldHp: 420, shieldRegen: 30, tnt: 4, enemies: 8,
+      weakPoints: [{ rx: 108, ry: -98, r: 20, hp: 110 }],
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 36, ry: -284 }, { rx: 108, ry: -108 }, { rx: 180, ry: -284 }],
+      windFans: [{ x: 445, y: 300, w: 60, h: 155, fx: 0, fy: -540, speed: 13 }],
+      tipSi: 'Shielded lower core! Lob high through +8 → ×10 → FIRE to trigger a chain TNT blast!',
+      tipEn: 'Shielded lower core! Lob high through +8 → ×10 → FIRE to trigger a chain TNT blast!',
+      obstacles: [{ x: 475, y: 395, w: 36, h: 215, type: 'steel' }, { x: 760, y: 415, w: 38, h: 195, type: 'stone', hp: 165 }],
+      bumpers: [{ x: 585, y: 102, w: 145, h: 18, angle: 0.21 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 590, y: 180, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 38, speed: 1.35, phase: 0.6 },
+        { id: 'g3', x: 825, y: 225, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Avalanche Gauntlet', biome: 'glacier', bg: 'assets/bg/bg_04_glacier.jpg', weather: 'snow', wind: -64, ammo: 10, fortHp: 2960, shieldHp: 380, shieldRegen: 32, tnt: 3, flak: { cooldown: 0.48, hp: 110 }, enemies: 8,
+      tipSi: 'Heavy -64 avalanche wind & dual stacked towers! Precision aim through ×5 → ×10 → FIRE!',
+      tipEn: 'Heavy -64 avalanche wind & dual stacked towers! Precision aim through ×5 → ×10 → FIRE!',
+      obstacles: [
+        { x: 525, y: 465, w: 42, h: 145, type: 'steel' },
+        { x: 525, y: 335, w: 42, h: 126, type: 'stone', hp: 155 },
+        { x: 765, y: 465, w: 42, h: 145, type: 'steel' },
+        { x: 765, y: 335, w: 42, h: 126, type: 'stone', hp: 165 }
+      ],
+      bumpers: [{ x: 645, y: 105, w: 145, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 380, y: 245, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 640, y: 195, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 42, speed: 1.45, phase: 0.8 },
+        { id: 'g3', x: 860, y: 235, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Cryo Sovereign (BOSS)', biome: 'glacier', bg: 'assets/bg/bg_04_glacier.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'snow', wind: -58, ammo: 10, fortHp: 3280, shieldHp: 520, shieldRegen: 38, tnt: 4,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.50, hp: 115 }, { rx: 180, cooldown: 0.54, hp: 115 }],
+      weakPoints: [{ rx: 56, ry: -175, r: 20, hp: 115 }, { rx: 162, ry: -175, r: 20, hp: 115 }],
+      lasers: [{ x: 755, y: 205, h: 205, onDur: 1.3, offDur: 1.75, phase: 0.5 }],
+      enemies: 8,
+      tipSi: 'GLACIER BOSS: CRYO SOVEREIGN! Crack the twin side TNT weak points & cores to collapse the armored keep!',
+      tipEn: 'GLACIER BOSS: CRYO SOVEREIGN! Crack the twin side TNT weak points & cores to collapse the armored keep!',
+      obstacles: [{ x: 460, y: 405, w: 36, h: 205, type: 'steel' }, { x: 635, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.75, phase: 0.3 }],
+      bumpers: [{ x: 585, y: 104, w: 145, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 370, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 545, y: 195, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 46, speed: 1.5, phase: 0.7 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.4, phase: 2.1 },
+        { id: 'g4', x: 875, y: 255, w: 32, h: 108, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT VI: VOLCANO SECTOR (STAGES 31–35) ---------- */
+    { name: 'Ember Outpost', biome: 'volcano', bg: 'assets/bg/bg_10_volcano.jpg', weather: 'sandstorm', wind: 50, ammo: 9, fortHp: 2850, shieldHp: 340, shieldRegen: 26, tnt: 3, enemies: 8,
+      tipSi: 'Warm +50 volcanic tailwind! Arc cleanly over the low front shield into ×3 → ×10 → FIRE!',
+      tipEn: 'Warm +50 volcanic tailwind! Arc cleanly over the low front shield into ×3 → ×10 → FIRE!',
+      obstacles: [{ x: 510, y: 460, w: 42, h: 150, type: 'steel' }, { x: 830, y: 475, w: 38, h: 135, type: 'stone', hp: 160 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 390, y: 255, w: 30, h: 105, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+        { id: 'g2', x: 615, y: 220, w: 34, h: 120, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 40, speed: 1.4, phase: 0.5 },
+        { id: 'g3', x: 815, y: 245, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Magma Crossfire', biome: 'volcano', bg: 'assets/bg/bg_10_volcano.jpg', weather: 'sandstorm', wind: -54, ammo: 10, fortHp: 3040, shieldHp: 380, shieldRegen: 30, tnt: 3, flak: { cooldown: 0.48, hp: 115 }, enemies: 8,
+      tipSi: 'High-risk Magma pair! Thread the gold ×10 directly above the moving ÷2 trap gate!',
+      tipEn: 'High-risk Magma pair! Thread the gold ×10 directly above the moving ÷2 trap gate!',
+      obstacles: [{ x: 465, y: 395, w: 36, h: 215, type: 'steel' }, { x: 780, y: 375, w: 36, h: 155, type: 'stone', hp: 165, moveY: 70, speed: 1.65, phase: 0.9 }],
+      bumpers: [{ x: 575, y: 106, w: 140, h: 18, angle: 0.21 }],
+      gates: [
+        { id: 'g1', x: 375, y: 240, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 610, y: 195, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 48, speed: 1.65, phase: 0.0 },
+        { id: 'g3', x: 610, y: 325, w: 32, h: 96, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 48, speed: 1.65, phase: 0.0 },
+        { id: 'g4', x: 845, y: 245, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Obsidian Vault', biome: 'volcano', bg: 'assets/bg/bg_10_volcano.jpg', fortStyle: 'frontArmor', weather: 'sandstorm', wind: 56, ammo: 10, fortHp: 3240, shieldHp: 440, shieldRegen: 32, tnt: 4, enemies: 8,
+      weakPoints: [{ rx: 168, ry: -215, r: 20, hp: 115 }],
+      tntPositions: [{ rx: 108, ry: -284 }, { rx: 180, ry: -284 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      windFans: [{ x: 440, y: 295, w: 62, h: 165, fx: 0, fy: -600, speed: 14 }],
+      tipSi: 'Armored Obsidian front wall! Lob high through +8 → ×10 → ×3 to blast the back-row TNT stash!',
+      tipEn: 'Armored Obsidian front wall! Lob high through +8 → ×10 → ×3 to blast the back-row TNT stash!',
+      obstacles: [{ x: 520, y: 365, w: 40, h: 245, type: 'steel' }, { x: 750, y: 410, w: 36, h: 200, type: 'steel' }],
+      bumpers: [{ x: 645, y: 98, w: 155, h: 18, angle: 0.24 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 620, y: 165, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.35, phase: 0.5 },
+        { id: 'g3', x: 860, y: 225, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Inferno Ridge', biome: 'volcano', bg: 'assets/bg/bg_10_volcano.jpg', weather: 'sandstorm', wind: -35, windShift: { amp: 34, speed: 0.65 }, ammo: 10, fortHp: 3480, shieldHp: 480, shieldRegen: 36, tnt: 4,
+      flaks: [{ rx: 36, cooldown: 0.48, hp: 115 }, { rx: 180, cooldown: 0.54, hp: 115 }],
+      weakPoints: [{ rx: 68, ry: -215, r: 20, hp: 115 }, { rx: 152, ry: -108, r: 20, hp: 115 }],
+      lasers: [{ x: 745, y: 205, h: 205, onDur: 1.3, offDur: 1.75, phase: 0.6 }],
+      enemies: 8,
+      tipSi: 'Shifting Inferno wind & tight gate lane! Watch the live Wind gauge and thread ×5 → ×10 → FIRE!',
+      tipEn: 'Shifting Inferno wind & tight gate lane! Watch the live Wind gauge and thread ×5 → ×10 → FIRE!',
+      obstacles: [{ x: 465, y: 390, w: 36, h: 220, type: 'steel' }, { x: 640, y: 350, w: 36, h: 165, type: 'steel', moveY: 80, speed: 1.8, phase: 0.2 }, { x: 825, y: 385, w: 34, h: 155, type: 'stone', hp: 170, moveY: 60, speed: 1.6, phase: 1.7 }],
+      bumpers: [{ x: 560, y: 104, w: 145, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 375, y: 235, w: 30, h: 96, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 530, y: 300, w: 30, h: 90, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 75, speed: 1.85, phase: 0.1 },
+        { id: 'g3', x: 595, y: 195, w: 34, h: 104, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 42, speed: 1.5, phase: 2.2 },
+        { id: 'g4', x: 860, y: 245, w: 32, h: 100, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Volcano Overlord (BOSS)', biome: 'volcano', bg: 'assets/bg/bg_10_volcano.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'sandstorm', wind: -60, ammo: 11, fortHp: 3850, shieldHp: 580, shieldRegen: 42, tnt: 5,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.46, hp: 125 }, { rx: 180, cooldown: 0.50, hp: 125 }],
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 120 }, { rx: 108, ry: -145, r: 20, hp: 125 }, { rx: 158, ry: -95, r: 20, hp: 120 }],
+      windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -600, speed: 14 }],
+      lasers: [
+        { x: 650, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.2 },
+        { x: 805, y: 215, h: 200, onDur: 1.25, offDur: 1.8, phase: 1.7 }
+      ],
+      enemies: 8,
+      tipSi: 'VOLCANO BOSS: VOLCANO OVERLORD! Ride the updraft, time twin Lasers, shatter 3 Cores & trigger the 5-TNT chain!',
+      tipEn: 'VOLCANO BOSS: VOLCANO OVERLORD! Ride the updraft, time twin Lasers, shatter 3 Cores & trigger the 5-TNT chain!',
+      obstacles: [{ x: 445, y: 400, w: 36, h: 210, type: 'steel' }, { x: 615, y: 340, w: 36, h: 160, type: 'steel', moveY: 85, speed: 1.85, phase: 0.0 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }],
+      bumpers: [{ x: 605, y: 96, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 538, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.3 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT VII: SAKURA SECTOR (STAGES 36–40) ---------- */
+    { name: 'Blossom Gatehouse', biome: 'sakura', bg: 'assets/bg/bg_05_sakura.jpg', weather: 'snow', wind: -28, windShift: { amp: 14, speed: 0.55 }, ammo: 10, fortHp: 3920, woodFort: true, tnt: 3, enemies: 8,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 108, ry: -108 }, { rx: 180, ry: -284 }],
+      tipSi: 'Graceful high-arc opening! Float through +8 → ×10 → FIRE and ignite the exposed lower TNT!',
+      tipEn: 'Graceful high-arc opening! Float through +8 → ×10 → FIRE and ignite the exposed lower TNT!',
+      obstacles: [{ x: 515, y: 425, w: 36, h: 185, type: 'stone', hp: 175 }, { x: 760, y: 400, w: 34, h: 145, type: 'stone', hp: 180, moveY: 50, speed: 1.35, phase: 0.4 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 378, y: 245, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 590, y: 215, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.3, phase: 0.6 },
+        { id: 'g3', x: 815, y: 250, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Petal Ricochet', biome: 'sakura', bg: 'assets/bg/bg_05_sakura.jpg', weather: 'rain', wind: 38, ammo: 10, fortHp: 4120, shieldHp: 420, shieldRegen: 30, tnt: 3, enemies: 8,
+      tipSi: 'Bank off the cyan pad behind the barrier to stack ×2 → ×3 → ×10 into the Sakura keep!',
+      tipEn: 'Bank off the cyan pad behind the barrier to stack ×2 → ×3 → ×10 into the Sakura keep!',
+      obstacles: [{ x: 530, y: 340, w: 38, h: 270, type: 'steel' }, { x: 805, y: 390, w: 34, h: 150, type: 'stone', hp: 185, moveY: 58, speed: 1.5, phase: 0.9 }],
+      bumpers: [{ x: 595, y: 100, w: 148, h: 18, angle: 0.21 }],
+      gates: [
+        { id: 'g1', x: 390, y: 240, w: 30, h: 105, mode: 'mul', val: 2, label: '×2', color: '#22c55e' },
+        { id: 'g2', x: 640, y: 225, w: 32, h: 108, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+        { id: 'g3', x: 760, y: 235, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 38, speed: 1.4, phase: 1.2 }
+      ]
+    },
+    { name: 'Torii Fortress', biome: 'sakura', bg: 'assets/bg/bg_05_sakura.jpg', weather: 'snow', wind: -46, ammo: 10, fortHp: 4340, woodFort: true, shieldHp: 460, shieldRegen: 32, tnt: 4,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 108, ry: -284 }, { rx: 180, ry: -284 }, { rx: 108, ry: -108 }],
+      flak: { cooldown: 0.48, hp: 120 },
+      weakPoints: [{ rx: 68, ry: -215, r: 20, hp: 120 }, { rx: 148, ry: -115, r: 20, hp: 120 }],
+      enemies: 8,
+      tipSi: 'Multi-tier pagoda keep! Chain ×5 → ×10 → FIRE and snipe both glowing ×3.5 Weak-Points!',
+      tipEn: 'Multi-tier pagoda keep! Chain ×5 → ×10 → FIRE and snipe both glowing ×3.5 Weak-Points!',
+      obstacles: [{ x: 475, y: 395, w: 36, h: 215, type: 'steel' }, { x: 710, y: 365, w: 34, h: 155, type: 'stone', hp: 190, moveY: 65, speed: 1.55, phase: 0.5 }],
+      bumpers: [{ x: 585, y: 102, w: 142, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 375, y: 240, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 585, y: 210, w: 34, h: 116, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 40, speed: 1.45, phase: 0.8 },
+        { id: 'g3', x: 830, y: 245, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Crimson Breeze', biome: 'sakura', bg: 'assets/bg/bg_05_sakura.jpg', weather: 'sandstorm', wind: -32, windShift: { amp: 38, speed: 0.7 }, ammo: 11, fortHp: 4580, shieldHp: 500, shieldRegen: 36, tnt: 4,
+      flaks: [{ rx: 36, cooldown: 0.48, hp: 125 }, { rx: 180, cooldown: 0.52, hp: 125 }],
+      enemies: 8,
+      tipSi: 'Shifting Crimson crosswind! Thread the tight gold ×10 slot right above the moving ÷2 trap!',
+      tipEn: 'Shifting Crimson crosswind! Thread the tight gold ×10 slot right above the moving ÷2 trap!',
+      obstacles: [{ x: 465, y: 395, w: 36, h: 215, type: 'steel' }, { x: 785, y: 375, w: 36, h: 155, type: 'stone', hp: 195, moveY: 68, speed: 1.65, phase: 1.1 }],
+      bumpers: [{ x: 580, y: 98, w: 145, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 375, y: 240, w: 30, h: 100, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 600, y: 212, w: 34, h: 102, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 40, speed: 1.6, phase: 0.0 },
+        { id: 'g3', x: 600, y: 328, w: 32, h: 92, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 40, speed: 1.6, phase: 0.0 },
+        { id: 'g4', x: 845, y: 245, w: 32, h: 110, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Shogun Titan (BOSS)', biome: 'sakura', bg: 'assets/bg/bg_05_sakura.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'rain', wind: -54, ammo: 11, fortHp: 4950, shieldHp: 620, shieldRegen: 44, tnt: 4,
+      tntPositions: [{ rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.46, hp: 130 }, { rx: 180, cooldown: 0.50, hp: 130 }],
+      weakPoints: [{ rx: 64, ry: -205, r: 20, hp: 130 }, { rx: 152, ry: -115, r: 20, hp: 130 }],
+      windFans: [{ x: 465, y: 295, w: 62, h: 160, fx: 0, fy: -580, speed: 14 }],
+      lasers: [{ x: 760, y: 205, h: 200, onDur: 1.3, offDur: 1.75, phase: 0.4 }],
+      enemies: 8,
+      tipSi: 'SAKURA BOSS: SHOGUN TITAN! Ride the updraft, time the Laser & ignite the twin rear TNT weak points!',
+      tipEn: 'SAKURA BOSS: SHOGUN TITAN! Ride the updraft, time the Laser & ignite the twin rear TNT weak points!',
+      obstacles: [{ x: 455, y: 400, w: 36, h: 210, type: 'steel' }, { x: 635, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.8, phase: 0.2 }],
+      bumpers: [{ x: 600, y: 96, w: 148, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 540, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.5, phase: 0.7 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.4, phase: 2.1 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT VIII: OCEAN / STORM SECTOR (STAGES 41–45) ---------- */
+    { name: 'Tidal Outpost', biome: 'ocean', bg: 'assets/bg/bg_09_ocean.jpg', weather: 'rain', wind: 62, windShift: { amp: 24, speed: 0.55 }, ammo: 10, fortHp: 4450, shieldHp: 480, shieldRegen: 34, tnt: 3, enemies: 8,
+      tipSi: 'Surging coastal wind! Arc cleanly over the low front steel barricade through ×5 → ×10 → FIRE!',
+      tipEn: 'Surging coastal wind! Arc cleanly over the low front steel barricade through ×5 → ×10 → FIRE!',
+      obstacles: [{ x: 500, y: 455, w: 46, h: 155, type: 'steel' }, { x: 815, y: 465, w: 40, h: 145, type: 'stone', hp: 185 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 385, y: 250, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 610, y: 215, w: 34, h: 116, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 38, speed: 1.45, phase: 0.5 },
+        { id: 'g3', x: 825, y: 245, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Neon Trench', biome: 'cyber', bg: 'assets/bg/bg_06_cyber.jpg', weather: 'rain', wind: -50, ammo: 11, fortHp: 4680, shieldHp: 520, shieldRegen: 36, tnt: 4, flak: { cooldown: 0.46, hp: 130 }, enemies: 8,
+      lasers: [{ x: 675, y: 210, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.3 }],
+      tipSi: 'Precision Neon Trench! Use Laser Aim Sight to thread +8 → ×10 → FIRE → ×2 between trench walls!',
+      tipEn: 'Precision Neon Trench! Use Laser Aim Sight to thread +8 → ×10 → FIRE → ×2 between trench walls!',
+      obstacles: [{ x: 460, y: 390, w: 36, h: 220, type: 'steel' }, { x: 630, y: 360, w: 36, h: 155, type: 'steel', moveY: 70, speed: 1.75, phase: 0.4 }, { x: 815, y: 390, w: 36, h: 150, type: 'stone', hp: 200, moveY: 55, speed: 1.55, phase: 1.8 }],
+      bumpers: [{ x: 585, y: 98, w: 145, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 240, w: 30, h: 96, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 545, y: 212, w: 34, h: 100, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.5, phase: 0.6 },
+        { id: 'g3', x: 745, y: 225, w: 32, h: 100, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+        { id: 'g4', x: 878, y: 255, w: 30, h: 96, mode: 'mul', val: 2, label: '×2', color: '#a855f7' }
+      ]
+    },
+    { name: 'Harbor Vault', biome: 'ocean', bg: 'assets/bg/bg_09_ocean.jpg', fortStyle: 'frontArmor', weather: 'rain', wind: 54, ammo: 11, fortHp: 4920, shieldHp: 560, shieldRegen: 38, tnt: 4,
+      weakPoints: [{ rx: 108, ry: -155, r: 20, hp: 135 }],
+      tntPositions: [{ rx: 72, ry: -284 }, { rx: 108, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }],
+      windFans: [{ x: 445, y: 295, w: 62, h: 165, fx: 0, fy: -600, speed: 14 }],
+      enemies: 8,
+      tipSi: 'Heavy steel Harbor bunker! Lob high through +8 → ×10 → ×3 into the volatile central TNT cluster!',
+      tipEn: 'Heavy steel Harbor bunker! Lob high through +8 → ×10 → ×3 into the volatile central TNT cluster!',
+      obstacles: [{ x: 520, y: 365, w: 40, h: 245, type: 'steel' }, { x: 755, y: 410, w: 36, h: 200, type: 'steel' }],
+      bumpers: [{ x: 645, y: 96, w: 152, h: 18, angle: 0.23 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 185, w: 34, h: 114, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.4, phase: 0.5 },
+        { id: 'g3', x: 860, y: 225, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Tempest Ridge', biome: 'ocean', bg: 'assets/bg/bg_09_ocean.jpg', weather: 'rain', wind: -68, windShift: { amp: 26, speed: 0.68 }, ammo: 11, fortHp: 5200, shieldHp: 600, shieldRegen: 42, tnt: 4,
+      flaks: [{ rx: 36, cooldown: 0.46, hp: 135 }, { rx: 180, cooldown: 0.50, hp: 135 }],
+      weakPoints: [{ rx: 68, ry: -215, r: 20, hp: 135 }, { rx: 152, ry: -108, r: 20, hp: 135 }],
+      lasers: [{ x: 745, y: 205, h: 200, onDur: 1.25, offDur: 1.75, phase: 0.5 }],
+      enemies: 8,
+      tipSi: 'Category-5 Storm Wind & split target pillars! Chain ×5 → ×10 → FIRE → ×3 through the tempest!',
+      tipEn: 'Category-5 Storm Wind & split target pillars! Chain ×5 → ×10 → FIRE → ×3 through the tempest!',
+      obstacles: [
+        { x: 515, y: 465, w: 40, h: 145, type: 'steel' },
+        { x: 515, y: 345, w: 40, h: 116, type: 'stone', hp: 195 },
+        { x: 775, y: 465, w: 40, h: 145, type: 'steel' },
+        { x: 775, y: 345, w: 40, h: 116, type: 'stone', hp: 205 }
+      ],
+      bumpers: [{ x: 635, y: 98, w: 148, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 238, w: 30, h: 102, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 595, y: 212, w: 34, h: 110, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.5, phase: 0.7 },
+        { id: 'g3', x: 705, y: 225, w: 32, h: 110, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 38, speed: 1.4, phase: 2.1 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 108, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Leviathan Omega (BOSS)', biome: 'ocean', bg: 'assets/bg/bg_09_ocean.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'rain', wind: -62, ammo: 12, fortHp: 5800, shieldHp: 700, shieldRegen: 48, tnt: 6,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.44, hp: 145 }, { rx: 180, cooldown: 0.48, hp: 145 }],
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 140 }, { rx: 108, ry: -148, r: 20, hp: 145 }, { rx: 158, ry: -95, r: 20, hp: 140 }],
+      windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -610, speed: 14 }],
+      lasers: [
+        { x: 650, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.2 },
+        { x: 805, y: 215, h: 200, onDur: 1.25, offDur: 1.8, phase: 1.7 }
+      ],
+      enemies: 8,
+      tipSi: 'OCEAN BOSS: LEVIATHAN OMEGA! Unleash +8 → ×10 → FIRE → ×3, shatter 3 Cores & trigger the 6-TNT chain!',
+      tipEn: 'OCEAN BOSS: LEVIATHAN OMEGA! Unleash +8 → ×10 → FIRE → ×3, shatter 3 Cores & trigger the 6-TNT chain!',
+      obstacles: [{ x: 445, y: 400, w: 36, h: 210, type: 'steel' }, { x: 615, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.85, phase: 0.0 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }],
+      bumpers: [{ x: 605, y: 96, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 538, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.3 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT IX: AUTUMN SECTOR (STAGES 46–50) ---------- */
+    { name: 'Amber Bastion', biome: 'autumn', bg: 'assets/bg/bg_07_autumn.jpg', weather: 'sandstorm', wind: -44, ammo: 11, fortHp: 5950, woodFort: true, tnt: 4, enemies: 8,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 108, ry: -284 }, { rx: 108, ry: -108 }, { rx: 240, ry: -20 }],
+      tipSi: 'Warm Autumn crosswind! Arc over the stacked front walls through +8 → ×10 → FIRE to pop the twin side TNTs!',
+      tipEn: 'Warm Autumn crosswind! Arc over the stacked front walls through +8 → ×10 → FIRE to pop the twin side TNTs!',
+      obstacles: [
+        { x: 510, y: 465, w: 38, h: 145, type: 'stone', hp: 210 },
+        { x: 510, y: 345, w: 38, h: 116, type: 'stone', hp: 185 },
+        { x: 780, y: 400, w: 34, h: 150, type: 'stone', hp: 195, moveY: 55, speed: 1.4, phase: 0.5 }
+      ],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 378, y: 245, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 595, y: 215, w: 34, h: 118, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.35, phase: 0.6 },
+        { id: 'g3', x: 820, y: 250, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Harvest Crossfire', biome: 'autumn', bg: 'assets/bg/bg_07_autumn.jpg', weather: 'sandstorm', wind: 48, ammo: 11, fortHp: 6180, shieldHp: 560, shieldRegen: 38, tnt: 4, enemies: 8,
+      tipSi: 'High/low choice! Take the safe low ×2 → ×5 route, or risk the high ×3 → ×10 lane past ÷2!',
+      tipEn: 'High/low choice! Take the safe low ×2 → ×5 route, or risk the high ×3 → ×10 lane past ÷2!',
+      obstacles: [{ x: 470, y: 455, w: 34, h: 155, type: 'stone', hp: 205 }, { x: 585, y: 325, w: 38, h: 155, type: 'steel' }, { x: 805, y: 375, w: 34, h: 145, type: 'stone', hp: 210, moveY: 60, speed: 1.55, phase: 1.0 }],
+      bumpers: [{ x: 590, y: 100, w: 144, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 418, y: 350, w: 30, h: 98, mode: 'mul', val: 2, label: '×2', color: '#22c55e' },
+        { id: 'g2', x: 725, y: 305, w: 32, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g3', x: 408, y: 200, w: 30, h: 98, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+        { id: 'g4', x: 575, y: 215, w: 30, h: 92, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 50, speed: 1.75, phase: 0.2 },
+        { id: 'g5', x: 730, y: 188, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24' }
+      ]
+    },
+    { name: 'Copper Keep', biome: 'autumn', bg: 'assets/bg/bg_07_autumn.jpg', fortStyle: 'frontArmor', weather: 'sandstorm', wind: -52, ammo: 11, fortHp: 6420, shieldHp: 620, shieldRegen: 42, tnt: 4,
+      weakPoints: [{ rx: 162, ry: -205, r: 20, hp: 145 }],
+      tntPositions: [{ rx: 108, ry: -284 }, { rx: 180, ry: -284 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      windFans: [{ x: 445, y: 295, w: 62, h: 165, fx: 0, fy: -600, speed: 14 }],
+      enemies: 8,
+      tipSi: 'Reinforced Copper outer shell! Lob high through +8 → ×10 → ×3 behind the front steel wall!',
+      tipEn: 'Reinforced Copper outer shell! Lob high through +8 → ×10 → ×3 behind the front steel wall!',
+      obstacles: [{ x: 515, y: 365, w: 40, h: 245, type: 'steel' }, { x: 755, y: 410, w: 36, h: 200, type: 'steel' }],
+      bumpers: [{ x: 640, y: 96, w: 152, h: 18, angle: 0.23 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 188, w: 34, h: 114, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.4, phase: 0.5 },
+        { id: 'g3', x: 860, y: 225, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Gale Citadel', biome: 'autumn', bg: 'assets/bg/bg_07_autumn.jpg', weather: 'sandstorm', wind: -58, windShift: { amp: 36, speed: 0.72 }, ammo: 12, fortHp: 6700, shieldHp: 660, shieldRegen: 44, tnt: 4,
+      flaks: [{ rx: 36, cooldown: 0.46, hp: 145 }, { rx: 180, cooldown: 0.50, hp: 145 }],
+      lasers: [{ x: 745, y: 205, h: 198, onDur: 1.25, offDur: 1.8, phase: 0.5 }],
+      enemies: 8,
+      tipSi: 'Heavy gusting Autumn gale! Watch the live Wind gauge and line up ×5 → ×10 → FIRE → ×3!',
+      tipEn: 'Heavy gusting Autumn gale! Watch the live Wind gauge and line up ×5 → ×10 → FIRE → ×3!',
+      obstacles: [{ x: 465, y: 390, w: 36, h: 220, type: 'steel' }, { x: 635, y: 350, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.8, phase: 0.3 }, { x: 825, y: 385, w: 34, h: 155, type: 'stone', hp: 215, moveY: 60, speed: 1.6, phase: 1.7 }],
+      bumpers: [{ x: 580, y: 98, w: 148, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 238, w: 30, h: 100, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 550, y: 214, w: 34, h: 108, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.5, phase: 0.7 },
+        { id: 'g3', x: 705, y: 224, w: 32, h: 108, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 38, speed: 1.45, phase: 2.2 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 105, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Ironclad Monarch (BOSS)', biome: 'autumn', bg: 'assets/bg/bg_07_autumn.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'sandstorm', wind: -60, ammo: 12, fortHp: 7200, shieldHp: 780, shieldRegen: 50, tnt: 5,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.45, hp: 150 }, { rx: 180, cooldown: 0.49, hp: 150 }],
+      weakPoints: [{ rx: 64, ry: -205, r: 20, hp: 150 }, { rx: 152, ry: -115, r: 20, hp: 150 }],
+      windFans: [{ x: 465, y: 292, w: 62, h: 162, fx: 0, fy: -600, speed: 14 }],
+      lasers: [{ x: 760, y: 205, h: 200, onDur: 1.25, offDur: 1.8, phase: 0.4 }],
+      enemies: 8,
+      tipSi: 'AUTUMN BOSS: IRONCLAD MONARCH! Ride the updraft, dodge the Laser & blast the layered TNT weak points!',
+      tipEn: 'AUTUMN BOSS: IRONCLAD MONARCH! Ride the updraft, dodge the Laser & blast the layered TNT weak points!',
+      obstacles: [{ x: 450, y: 400, w: 36, h: 210, type: 'steel' }, { x: 630, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.85, phase: 0.2 }],
+      bumpers: [{ x: 602, y: 96, w: 148, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 540, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.5, phase: 0.6 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.2 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT X: SWAMP / ANCIENT SECTOR (STAGES 51–55) ---------- */
+    { name: 'Mire Outpost', biome: 'swamp', bg: 'assets/bg/bg_08_swamp.jpg', weather: 'rain', wind: 54, ammo: 11, fortHp: 6550, woodFort: true, shieldHp: 580, shieldRegen: 40, tnt: 4, enemies: 8,
+      tipSi: 'Misty Swamp crosswind! Arc cleanly over the mossy stone cover into ×5 → ×10 → FIRE and splinter the upper beams!',
+      tipEn: 'Misty Swamp crosswind! Arc cleanly over the mossy stone cover into ×5 → ×10 → FIRE and splinter the upper beams!',
+      obstacles: [{ x: 505, y: 465, w: 44, h: 145, type: 'stone', hp: 220 }, { x: 820, y: 475, w: 38, h: 135, type: 'stone', hp: 200 }],
+      bumpers: [],
+      gates: [
+        { id: 'g1', x: 385, y: 248, w: 30, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 610, y: 215, w: 34, h: 116, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.45, phase: 0.5 },
+        { id: 'g3', x: 825, y: 248, w: 32, h: 115, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Venom Corridor', biome: 'swamp', bg: 'assets/bg/bg_08_swamp.jpg', weather: 'rain', wind: -56, ammo: 12, fortHp: 6850, shieldHp: 640, shieldRegen: 42, tnt: 4, flak: { cooldown: 0.45, hp: 145 }, enemies: 8,
+      lasers: [{ x: 675, y: 210, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.3 }],
+      tipSi: 'Tight Venom Corridor! Use maxed Laser Aim Sight to thread +8 → ×10 → FIRE → ×3 above the ÷2 trap!',
+      tipEn: 'Tight Venom Corridor! Use maxed Laser Aim Sight to thread +8 → ×10 → FIRE → ×3 above the ÷2 trap!',
+      obstacles: [{ x: 460, y: 390, w: 36, h: 220, type: 'steel' }, { x: 630, y: 365, w: 36, h: 155, type: 'steel', moveY: 68, speed: 1.75, phase: 0.4 }, { x: 815, y: 390, w: 36, h: 150, type: 'stone', hp: 225, moveY: 55, speed: 1.55, phase: 1.8 }],
+      bumpers: [{ x: 585, y: 98, w: 145, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 240, w: 30, h: 96, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 545, y: 214, w: 34, h: 98, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.5, phase: 0.6 },
+        { id: 'g3', x: 545, y: 325, w: 30, h: 88, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 32, speed: 1.5, phase: 0.6 },
+        { id: 'g4', x: 745, y: 224, w: 32, h: 98, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+        { id: 'g5', x: 878, y: 255, w: 30, h: 96, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Sunken Vault', biome: 'swamp', bg: 'assets/bg/bg_08_swamp.jpg', fortStyle: 'frontArmor', weather: 'rain', wind: 58, ammo: 12, fortHp: 7150, shieldHp: 700, shieldRegen: 46, tnt: 5,
+      weakPoints: [{ rx: 158, ry: -105, r: 20, hp: 150 }],
+      tntPositions: [{ rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      windFans: [{ x: 445, y: 295, w: 62, h: 165, fx: 0, fy: -600, speed: 14 }],
+      enemies: 8,
+      tipSi: 'Shielded Sunken Vault! Lob high through +8 → ×10 → ×3 to detonate the rear chain-reaction TNT core!',
+      tipEn: 'Shielded Sunken Vault! Lob high through +8 → ×10 → ×3 to detonate the rear chain-reaction TNT core!',
+      obstacles: [{ x: 520, y: 365, w: 40, h: 245, type: 'steel' }, { x: 755, y: 410, w: 36, h: 200, type: 'steel' }],
+      bumpers: [{ x: 645, y: 96, w: 152, h: 18, angle: 0.23 }],
+      gates: [
+        { id: 'g1', x: 375, y: 245, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 188, w: 34, h: 114, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.4, phase: 0.5 },
+        { id: 'g3', x: 860, y: 225, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Bog Tempest', biome: 'swamp', bg: 'assets/bg/bg_08_swamp.jpg', weather: 'rain', wind: -66, windShift: { amp: 32, speed: 0.72 }, ammo: 12, fortHp: 7500, shieldHp: 740, shieldRegen: 48, tnt: 5,
+      flaks: [{ rx: 36, cooldown: 0.44, hp: 150 }, { rx: 180, cooldown: 0.48, hp: 150 }],
+      weakPoints: [{ rx: 68, ry: -215, r: 20, hp: 150 }, { rx: 152, ry: -108, r: 20, hp: 150 }],
+      lasers: [{ x: 745, y: 205, h: 198, onDur: 1.25, offDur: 1.8, phase: 0.5 }],
+      enemies: 8,
+      tipSi: 'Shifting Swamp Tempest & multi-tower defenses! Chain +8 → ×10 → FIRE → ×3 through the storm!',
+      tipEn: 'Shifting Swamp Tempest & multi-tower defenses! Chain +8 → ×10 → FIRE → ×3 through the storm!',
+      obstacles: [
+        { x: 515, y: 465, w: 40, h: 145, type: 'steel' },
+        { x: 515, y: 345, w: 40, h: 116, type: 'stone', hp: 220 },
+        { x: 775, y: 465, w: 40, h: 145, type: 'steel' },
+        { x: 775, y: 345, w: 40, h: 116, type: 'stone', hp: 230 }
+      ],
+      bumpers: [{ x: 635, y: 98, w: 148, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 238, w: 30, h: 102, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 595, y: 212, w: 34, h: 110, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.5, phase: 0.7 },
+        { id: 'g3', x: 705, y: 224, w: 32, h: 110, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 38, speed: 1.4, phase: 2.1 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 108, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Titan Overlord (BOSS)', biome: 'swamp', bg: 'assets/bg/bg_08_swamp.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'rain', wind: -64, ammo: 13, fortHp: 8200, shieldHp: 860, shieldRegen: 54, tnt: 6,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.44, hp: 160 }, { rx: 180, cooldown: 0.48, hp: 160 }],
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 160 }, { rx: 108, ry: -148, r: 20, hp: 165 }, { rx: 158, ry: -95, r: 20, hp: 160 }],
+      windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -610, speed: 14 }],
+      lasers: [
+        { x: 650, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.2 },
+        { x: 805, y: 215, h: 200, onDur: 1.25, offDur: 1.8, phase: 1.7 }
+      ],
+      enemies: 8,
+      tipSi: 'SWAMP BOSS: TITAN OVERLORD! Unleash +8 → ×10 → FIRE → ×3, shatter 3 Cores & ignite the 6-TNT chain!',
+      tipEn: 'SWAMP BOSS: TITAN OVERLORD! Unleash +8 → ×10 → FIRE → ×3, shatter 3 Cores & ignite the 6-TNT chain!',
+      obstacles: [{ x: 445, y: 400, w: 36, h: 210, type: 'steel' }, { x: 615, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.85, phase: 0.0 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }],
+      bumpers: [{ x: 605, y: 96, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 538, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.3 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT XI: DESERT DUSK SECTOR (STAGES 56–60) ---------- */
+    { name: 'Dune Mirage', biome: 'desert', bg: 'assets/bg/bg_01_desert.jpg', weather: 'sandstorm', wind: 56, windShift: { amp: 24, speed: 0.62 }, ammo: 12, fortHp: 8350, shieldHp: 680, shieldRegen: 46, tnt: 4, enemies: 8,
+      tipSi: 'Gusting tailwind! Pick the safe low ×2 → ×5 route, or clear the sandstone wall into ×3 → ×10!',
+      tipEn: 'Gusting tailwind! Pick the safe low ×2 → ×5 route, or clear the sandstone wall into ×3 → ×10!',
+      obstacles: [{ x: 465, y: 460, w: 36, h: 150, type: 'stone', hp: 225 }, { x: 580, y: 330, w: 38, h: 155, type: 'stone', hp: 235 }, { x: 805, y: 380, w: 34, h: 145, type: 'stone', hp: 220, moveY: 58, speed: 1.55, phase: 0.9 }],
+      bumpers: [{ x: 590, y: 98, w: 144, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 418, y: 350, w: 30, h: 98, mode: 'mul', val: 2, label: '×2', color: '#22c55e' },
+        { id: 'g2', x: 725, y: 305, w: 32, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g3', x: 408, y: 200, w: 30, h: 98, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+        { id: 'g4', x: 575, y: 215, w: 30, h: 90, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 48, speed: 1.75, phase: 0.2 },
+        { id: 'g5', x: 730, y: 188, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24' }
+      ]
+    },
+    { name: 'Canyon Gauntlet', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', weather: 'sandstorm', wind: -54, ammo: 12, fortHp: 8650, shieldHp: 720, shieldRegen: 48, tnt: 4,
+      tntPositions: [{ rx: 108, ry: -284 }, { rx: 144, ry: -284 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      windFans: [{ x: 445, y: 295, w: 62, h: 165, fx: 0, fy: -600, speed: 14 }],
+      enemies: 8,
+      tipSi: 'Narrow Canyon lane! Lob cleanly through +8 → ×10 → FIRE onto the rear TNT stockpile!',
+      tipEn: 'Narrow Canyon lane! Lob cleanly through +8 → ×10 → FIRE onto the rear TNT stockpile!',
+      obstacles: [{ x: 525, y: 375, w: 38, h: 235, type: 'steel' }, { x: 755, y: 375, w: 38, h: 235, type: 'stone', hp: 245 }],
+      bumpers: [{ x: 640, y: 96, w: 150, h: 18, angle: 0.22 }],
+      gates: [
+        { id: 'g1', x: 375, y: 242, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 188, w: 34, h: 114, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.45, phase: 0.5 },
+        { id: 'g3', x: 855, y: 228, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316' }
+      ]
+    },
+    { name: 'Scorpion Keep', biome: 'desert', bg: 'assets/bg/bg_01_desert.jpg', fortStyle: 'frontArmor', weather: 'sandstorm', wind: 58, ammo: 12, fortHp: 8950, shieldHp: 760, shieldRegen: 50, tnt: 4,
+      flaks: [{ rx: 36, cooldown: 0.44, hp: 155 }, { rx: 180, cooldown: 0.48, hp: 155 }],
+      weakPoints: [{ rx: 68, ry: -215, r: 20, hp: 160 }, { rx: 152, ry: -115, r: 20, hp: 160 }],
+      enemies: 8,
+      tipSi: 'Shielded front bunker & elevated twin guard towers! Chain ×5 → ×10 → FIRE → ×3!',
+      tipEn: 'Shielded front bunker & elevated twin guard towers! Chain ×5 → ×10 → FIRE → ×3!',
+      obstacles: [
+        { x: 490, y: 415, w: 42, h: 195, type: 'steel' },
+        { x: 695, y: 455, w: 38, h: 155, type: 'stone', hp: 240 },
+        { x: 695, y: 335, w: 38, h: 116, type: 'stone', hp: 220 }
+      ],
+      bumpers: [{ x: 600, y: 98, w: 148, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 238, w: 30, h: 102, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 565, y: 212, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.5, phase: 0.6 },
+        { id: 'g3', x: 750, y: 224, w: 32, h: 110, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+        { id: 'g4', x: 880, y: 255, w: 32, h: 105, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Sandstorm Spire', biome: 'canyon', bg: 'assets/bg/bg_02_canyon.jpg', weather: 'sandstorm', wind: -72, windShift: { amp: 28, speed: 0.74 }, ammo: 13, fortHp: 9300, shieldHp: 820, shieldRegen: 52, tnt: 5,
+      flaks: [{ rx: 36, cooldown: 0.44, hp: 160 }, { rx: 180, cooldown: 0.48, hp: 160 }],
+      lasers: [{ x: 745, y: 205, h: 198, onDur: 1.25, offDur: 1.8, phase: 0.4 }],
+      enemies: 8,
+      tipSi: 'Extreme -72 desert gale! Thread the tight gold ×10 slot right above the moving ÷2 trap!',
+      tipEn: 'Extreme -72 desert gale! Thread the tight gold ×10 slot right above the moving ÷2 trap!',
+      obstacles: [{ x: 460, y: 390, w: 36, h: 220, type: 'steel' }, { x: 645, y: 355, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.8, phase: 0.2 }, { x: 825, y: 385, w: 34, h: 155, type: 'stone', hp: 245, moveY: 60, speed: 1.6, phase: 1.7 }],
+      bumpers: [{ x: 585, y: 96, w: 148, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 370, y: 238, w: 30, h: 102, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 560, y: 214, w: 34, h: 98, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.55, phase: 0.0 },
+        { id: 'g3', x: 560, y: 326, w: 30, h: 90, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 36, speed: 1.55, phase: 0.0 },
+        { id: 'g4', x: 705, y: 224, w: 32, h: 108, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+        { id: 'g5', x: 878, y: 255, w: 32, h: 105, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Sun Emperor (BOSS)', biome: 'desert', bg: 'assets/bg/bg_01_desert.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'sandstorm', wind: -64, ammo: 13, fortHp: 9850, shieldHp: 940, shieldRegen: 58, tnt: 6,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 72, ry: -108 }, { rx: 144, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.43, hp: 165 }, { rx: 180, cooldown: 0.47, hp: 165 }],
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 165 }, { rx: 108, ry: -148, r: 20, hp: 170 }, { rx: 158, ry: -95, r: 20, hp: 165 }],
+      windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -610, speed: 14 }],
+      lasers: [{ x: 760, y: 205, h: 200, onDur: 1.25, offDur: 1.8, phase: 0.4 }],
+      enemies: 8,
+      tipSi: 'DESERT BOSS: SUN EMPEROR! Trigger the triple-linked TNT chain & crush all 3 Solar Cores!',
+      tipEn: 'DESERT BOSS: SUN EMPEROR! Trigger the triple-linked TNT chain & crush all 3 Solar Cores!',
+      obstacles: [{ x: 450, y: 400, w: 36, h: 210, type: 'steel' }, { x: 625, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.85, phase: 0.2 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 72, speed: 1.7, phase: 1.5 }],
+      bumpers: [{ x: 605, y: 96, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 538, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.3 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    /* ---------- ACT XII: COSMIC CITADEL SECTOR (STAGES 61–65) ---------- */
+    { name: 'Starlight Outpost', biome: 'nebula', bg: 'assets/bg/bg_06_cyber.jpg', weather: 'rain', wind: -48, ammo: 12, fortHp: 9100, shieldHp: 760, shieldRegen: 50, tnt: 4,
+      windFans: [{ x: 455, y: 295, w: 62, h: 165, fx: 0, fy: -600, speed: 14 }],
+      enemies: 8,
+      tipSi: 'Cosmic high-arc combo! Ride the updraft cleanly through +8 → ×10 → FIRE → ×3!',
+      tipEn: 'Cosmic high-arc combo! Ride the updraft cleanly through +8 → ×10 → FIRE → ×3!',
+      obstacles: [{ x: 485, y: 405, w: 38, h: 205, type: 'steel' }, { x: 765, y: 380, w: 36, h: 155, type: 'stone', hp: 245, moveY: 65, speed: 1.55, phase: 0.7 }],
+      bumpers: [{ x: 600, y: 98, w: 148, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 238, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 545, y: 212, w: 34, h: 114, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.45, phase: 0.5 },
+        { id: 'g3', x: 715, y: 222, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 108, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Pulse Barrier', biome: 'cyber', bg: 'assets/bg/bg_06_cyber.jpg', weather: 'rain', wind: 56, ammo: 13, fortHp: 9450, shieldHp: 820, shieldRegen: 52, tnt: 4, flak: { cooldown: 0.43, hp: 160 }, enemies: 8,
+      lasers: [
+        { x: 645, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.0 },
+        { x: 805, y: 215, h: 195, onDur: 1.25, offDur: 1.8, phase: 1.5 }
+      ],
+      tipSi: 'Twin Pulse Barriers! Time the alternating lasers & thread ×5 → ×10 → FIRE → ×3!',
+      tipEn: 'Twin Pulse Barriers! Time the alternating lasers & thread ×5 → ×10 → FIRE → ×3!',
+      obstacles: [{ x: 460, y: 390, w: 36, h: 220, type: 'steel' }, { x: 615, y: 360, w: 36, h: 155, type: 'steel', moveY: 68, speed: 1.75, phase: 0.5 }, { x: 825, y: 390, w: 36, h: 150, type: 'stone', hp: 250, moveY: 55, speed: 1.6, phase: 1.9 }],
+      bumpers: [{ x: 590, y: 96, w: 146, h: 18, angle: 0.2 }],
+      gates: [
+        { id: 'g1', x: 372, y: 238, w: 30, h: 96, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+        { id: 'g2', x: 540, y: 214, w: 34, h: 98, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.5, phase: 0.6 },
+        { id: 'g3', x: 725, y: 224, w: 32, h: 98, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+        { id: 'g4', x: 878, y: 255, w: 30, h: 96, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Void Bunker', biome: 'nebula', bg: 'assets/bg/bg_06_cyber.jpg', fortStyle: 'frontArmor', weather: 'rain', wind: -58, ammo: 13, fortHp: 9800, shieldHp: 880, shieldRegen: 54, tnt: 5,
+      weakPoints: [{ rx: 108, ry: -155, r: 20, hp: 165 }],
+      tntPositions: [{ rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+      windFans: [{ x: 445, y: 295, w: 62, h: 165, fx: 0, fy: -610, speed: 14 }],
+      enemies: 8,
+      tipSi: 'Heavy Void Steel Vault! Lob high through +8 → ×10 → ×3 into the volatile central TNT cluster!',
+      tipEn: 'Heavy Void Steel Vault! Lob high through +8 → ×10 → ×3 into the volatile central TNT cluster!',
+      obstacles: [{ x: 520, y: 365, w: 40, h: 245, type: 'steel' }, { x: 755, y: 405, w: 38, h: 205, type: 'steel' }],
+      bumpers: [{ x: 645, y: 96, w: 152, h: 18, angle: 0.23 }],
+      gates: [
+        { id: 'g1', x: 375, y: 242, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 615, y: 188, w: 34, h: 114, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.45, phase: 0.5 },
+        { id: 'g3', x: 860, y: 225, w: 32, h: 115, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Supernova Ridge', biome: 'cyber', bg: 'assets/bg/bg_06_cyber.jpg', weather: 'sandstorm', wind: -68, windShift: { amp: 36, speed: 0.76 }, ammo: 13, fortHp: 10250, shieldHp: 940, shieldRegen: 58, tnt: 5,
+      flaks: [{ rx: 36, cooldown: 0.42, hp: 165 }, { rx: 180, cooldown: 0.46, hp: 165 }],
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 170 }, { rx: 108, ry: -148, r: 20, hp: 170 }, { rx: 158, ry: -95, r: 20, hp: 170 }],
+      lasers: [{ x: 745, y: 205, h: 198, onDur: 1.25, offDur: 1.8, phase: 0.5 }],
+      enemies: 8,
+      tipSi: 'Extreme Supernova wind & layered decoy shields! Chain +8 → ×10 → FIRE → ×3 to shatter all 3 Cores!',
+      tipEn: 'Extreme Supernova wind & layered decoy shields! Chain +8 → ×10 → FIRE → ×3 to shatter all 3 Cores!',
+      obstacles: [
+        { x: 455, y: 395, w: 36, h: 215, type: 'steel' },
+        { x: 615, y: 345, w: 36, h: 160, type: 'steel', moveY: 82, speed: 1.85, phase: 0.0 },
+        { x: 810, y: 380, w: 36, h: 155, type: 'stone', hp: 255, moveY: 72, speed: 1.7, phase: 1.6 }
+      ],
+      bumpers: [{ x: 600, y: 96, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 540, y: 214, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 222, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 40, speed: 1.45, phase: 2.2 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 108, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
+    },
+    { name: 'Galaxy Overlord (BOSS)', biome: 'nebula', bg: 'assets/bg/bg_06_cyber.jpg', boss: true, fortStyle: 'heavyBoss', weather: 'rain', wind: -66, ammo: 14, fortHp: 11200, shieldHp: 1050, shieldRegen: 62, tnt: 6,
+      tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 72, ry: -108 }, { rx: 144, ry: -108 }, { rx: 240, ry: -20 }],
+      flaks: [{ rx: 36, cooldown: 0.42, hp: 175 }, { rx: 180, cooldown: 0.46, hp: 175 }],
+      weakPoints: [{ rx: 62, ry: -220, r: 20, hp: 175 }, { rx: 108, ry: -148, r: 20, hp: 180 }, { rx: 158, ry: -95, r: 20, hp: 175 }],
+      windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -615, speed: 14 }],
+      lasers: [
+        { x: 650, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.2 },
+        { x: 805, y: 215, h: 200, onDur: 1.25, offDur: 1.8, phase: 1.7 }
+      ],
+      enemies: 8,
+      tipSi: 'COSMIC BOSS: GALAXY OVERLORD! Unleash +8 → ×10 → FIRE → ×3, crush 3 Cosmic Cores & trigger the 6-TNT chain!',
+      tipEn: 'COSMIC BOSS: GALAXY OVERLORD! Unleash +8 → ×10 → FIRE → ×3, crush 3 Cosmic Cores & trigger the 6-TNT chain!',
+      obstacles: [{ x: 445, y: 400, w: 36, h: 210, type: 'steel' }, { x: 615, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.85, phase: 0.0 }, { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }],
+      bumpers: [{ x: 605, y: 96, w: 150, h: 18, angle: 0.19 }],
+      gates: [
+        { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+        { id: 'g2', x: 538, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.55, phase: 0.6 },
+        { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.3 },
+        { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+      ]
     }
   ];
+
+  // Expand Campaign with 7 Late-Game Sectors (Stages 66–100 → 100 Total Stages / 300★)
+  (function appendStages66To100() {
+    const LATE_SECTORS = [
+      {
+        title: 'Glacier Apex', biome: 'glacier', bg: 'assets/bg/bg_04_glacier.jpg', weather: 'snow',
+        names: ['Frost Gate', 'Icewind Gap', 'Cryo Vault', 'Permafrost Wall', 'Glacier Titan (BOSS)'],
+        hps: [10800, 11150, 11500, 11900, 12600], ammos: [13, 13, 13, 14, 14], winds: [-56, 54, -58, -70, -64],
+        shieldBase: 820, coreHp: 175
+      },
+      {
+        title: 'Volcano Core', biome: 'volcano', bg: 'assets/bg/bg_10_volcano.jpg', weather: 'sandstorm',
+        names: ['Ashfall Ridge', 'Lava Conduit', 'Caldera Shield', 'Magma Spire', 'Inferno King (BOSS)'],
+        hps: [11600, 12000, 12400, 12850, 13600], ammos: [13, 13, 13, 14, 14], winds: [60, -56, 62, -72, -66],
+        shieldBase: 880, coreHp: 185
+      },
+      {
+        title: 'Sakura Heights', biome: 'sakura', bg: 'assets/bg/bg_05_sakura.jpg', weather: 'snow',
+        names: ['Windbloom Keep', 'Mist Corridor', 'Jade Bastion', 'Crimson Pagoda', 'Storm Shogun (BOSS)'],
+        hps: [12400, 12800, 13200, 13700, 14500], ammos: [13, 13, 14, 14, 14], winds: [-54, 58, -60, -68, -64],
+        shieldBase: 940, coreHp: 190
+      },
+      {
+        title: 'Ocean Trench', biome: 'ocean', bg: 'assets/bg/bg_09_ocean.jpg', weather: 'rain',
+        names: ['Reef Barricade', 'Riptide Lane', 'Sunken Citadel', 'Maelstrom Tower', 'Kraken Fortress (BOSS)'],
+        hps: [13200, 13650, 14100, 14600, 15500], ammos: [13, 14, 14, 14, 14], winds: [62, -60, 60, -74, -66],
+        shieldBase: 1000, coreHp: 195
+      },
+      {
+        title: 'Autumn Ironworks', biome: 'autumn', bg: 'assets/bg/bg_07_autumn.jpg', weather: 'sandstorm',
+        names: ['Rust Bastion', 'Foundry Arch', 'Cinder Gate', 'Iron Gauntlet', 'Steel Warlord (BOSS)'],
+        hps: [14000, 14500, 15000, 15550, 16500], ammos: [14, 14, 14, 15, 15], winds: [-58, 60, -62, -74, -66],
+        shieldBase: 1060, coreHp: 205
+      },
+      {
+        title: 'Swamp Ruins', biome: 'swamp', bg: 'assets/bg/bg_08_swamp.jpg', weather: 'rain',
+        names: ['Blight Bridge', 'Shadow Keep', 'Moss Vault', 'Fog Citadel', 'Ancient Behemoth (BOSS)'],
+        hps: [14800, 15350, 15900, 16500, 17600], ammos: [14, 14, 14, 15, 15], winds: [60, -62, 62, -76, -68],
+        shieldBase: 1120, coreHp: 215
+      },
+      {
+        title: 'Grand Championship', biome: 'nebula', bg: 'assets/bg/bg_06_cyber.jpg', weather: 'rain',
+        names: ['Vanguard Outpost', 'Omega Matrix', 'Hyperion Wall', 'Apex Gauntlet', 'Final Overlord (ULTIMATE BOSS)'],
+        hps: [15800, 16500, 17200, 18000, 19500], ammos: [14, 15, 15, 15, 16], winds: [-60, 62, -64, -76, -66],
+        shieldBase: 1200, coreHp: 230
+      }
+    ];
+
+    LATE_SECTORS.forEach((sec, sIdx) => {
+      sec.names.forEach((name, slot) => {
+        const stageNum = 66 + sIdx * 5 + slot;
+        const isUltimate = stageNum === 100;
+        const bio = (sec.biome === 'nebula' && (slot === 1 || slot === 3)) ? 'cyber' : sec.biome;
+        const wth = (sec.biome === 'sakura' && slot >= 3) ? 'rain' : (sec.biome === 'nebula' && slot === 3) ? 'sandstorm' : sec.weather;
+        const fortHp = sec.hps[slot];
+        const ammo = sec.ammos[slot];
+        const wind = sec.winds[slot];
+        const shieldHp = Math.round(sec.shieldBase + slot * 45 + (isUltimate ? 150 : 0));
+        const shieldRegen = Math.round(52 + sIdx * 3 + slot * 2 + (isUltimate ? 8 : 0));
+        const obsHp = 240 + sIdx * 15;
+        const flakHp = 160 + sIdx * 8 + slot * 5;
+
+        if (slot === 0) {
+          // Slot 0: Split Decision Opening / Gusting Wind Assault
+          LEVELS.push({
+            name, biome: bio, bg: sec.bg, weather: wth, wind,
+            windShift: { amp: 20 + sIdx * 2, speed: 0.62 },
+            ammo, fortHp, shieldHp, shieldRegen, tnt: 4,
+            tntPositions: [{ rx: -26, ry: -20 }, { rx: 108, ry: -284 }, { rx: 108, ry: -108 }, { rx: 240, ry: -20 }],
+            enemies: 8,
+            tipSi: `${sec.title}: Choose the safe low ×2 → ×5 path or brave the high ×3 → ×10 lane past ÷2!`,
+            tipEn: `${sec.title}: Choose the safe low ×2 → ×5 path or brave the high ×3 → ×10 lane past ÷2!`,
+            obstacles: [
+              { x: 465, y: 460, w: 36, h: 150, type: 'stone', hp: obsHp },
+              { x: 580, y: 330, w: 38, h: 155, type: 'steel' },
+              { x: 805, y: 380, w: 34, h: 145, type: 'stone', hp: obsHp + 10, moveY: 56, speed: 1.55, phase: 0.8 }
+            ],
+            bumpers: [{ x: 592, y: 98, w: 146, h: 18, angle: 0.2 }],
+            gates: [
+              { id: 'g1', x: 416, y: 350, w: 30, h: 98, mode: 'mul', val: 2, label: '×2', color: '#22c55e' },
+              { id: 'g2', x: 725, y: 305, w: 32, h: 105, mode: 'mul', val: 5, label: '×5', color: '#38bdf8' },
+              { id: 'g3', x: 406, y: 202, w: 30, h: 98, mode: 'mul', val: 3, label: '×3', color: '#38bdf8' },
+              { id: 'g4', x: 575, y: 215, w: 30, h: 90, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 48, speed: 1.75, phase: 0.2 },
+              { id: 'g5', x: 730, y: 188, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24' }
+            ]
+          });
+        } else if (slot === 1) {
+          // Slot 1: Precision Corridor / Alternating Laser Matrix
+          LEVELS.push({
+            name, biome: bio, bg: sec.bg, weather: wth, wind, ammo, fortHp, shieldHp, shieldRegen, tnt: 4,
+            flak: { cooldown: Math.max(0.38, 0.44 - sIdx * 0.008), hp: flakHp },
+            lasers: [
+              { x: 645, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.0 },
+              { x: 805, y: 215, h: 195, onDur: 1.25, offDur: 1.8, phase: 1.5 }
+            ],
+            enemies: 8,
+            tipSi: `${sec.title}: Time the alternating lasers & thread +8 → ×10 → FIRE → ×3 through the corridor!`,
+            tipEn: `${sec.title}: Time the alternating lasers & thread +8 → ×10 → FIRE → ×3 through the corridor!`,
+            obstacles: [
+              { x: 460, y: 390, w: 36, h: 220, type: 'steel' },
+              { x: 615, y: 360, w: 36, h: 155, type: 'steel', moveY: 68, speed: 1.75, phase: 0.5 },
+              { x: 825, y: 390, w: 36, h: 150, type: 'stone', hp: obsHp + 15, moveY: 55, speed: 1.6, phase: 1.8 }
+            ],
+            bumpers: [{ x: 590, y: 96, w: 146, h: 18, angle: 0.2 }],
+            gates: [
+              { id: 'g1', x: 372, y: 238, w: 30, h: 98, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+              { id: 'g2', x: 540, y: 214, w: 34, h: 102, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.5, phase: 0.6 },
+              { id: 'g3', x: 725, y: 224, w: 32, h: 102, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+              { id: 'g4', x: 878, y: 255, w: 30, h: 98, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+            ]
+          });
+        } else if (slot === 2) {
+          // Slot 2: Heavy Front-Armored Vault + Rear/Central 5-TNT Chain
+          LEVELS.push({
+            name, biome: bio, bg: sec.bg, fortStyle: 'frontArmor', weather: wth, wind, ammo, fortHp, shieldHp, shieldRegen, tnt: 5,
+            weakPoints: [{ rx: 108, ry: -155, r: 20, hp: sec.coreHp }, { rx: 162, ry: -205, r: 20, hp: sec.coreHp }],
+            tntPositions: [{ rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 108, ry: -108 }, { rx: 180, ry: -108 }, { rx: 240, ry: -20 }],
+            windFans: [{ x: 445, y: 295, w: 62, h: 165, fx: 0, fy: -610, speed: 14 }],
+            enemies: 8,
+            tipSi: `${sec.title}: Armored front vault! Lob high through +8 → ×10 → FIRE → ×3 to detonate the rear TNT cluster!`,
+            tipEn: `${sec.title}: Armored front vault! Lob high through +8 → ×10 → FIRE → ×3 to detonate the rear TNT cluster!`,
+            obstacles: [
+              { x: 520, y: 365, w: 40, h: 245, type: 'steel' },
+              { x: 755, y: 405, w: 38, h: 205, type: 'steel' }
+            ],
+            bumpers: [{ x: 645, y: 96, w: 152, h: 18, angle: 0.23 }],
+            gates: [
+              { id: 'g1', x: 375, y: 242, w: 30, h: 105, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+              { id: 'g2', x: 565, y: 195, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 32, speed: 1.45, phase: 0.5 },
+              { id: 'g3', x: 720, y: 215, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+              { id: 'g4', x: 865, y: 235, w: 32, h: 112, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+            ]
+          });
+        } else if (slot === 3) {
+          // Slot 3: Extreme Storm Spire / Shifting Wind + Dual Flaks + Synced ×10/÷2 Trap
+          LEVELS.push({
+            name, biome: bio, bg: sec.bg, weather: wth, wind,
+            windShift: { amp: 32 + sIdx * 2, speed: 0.74 },
+            ammo, fortHp, shieldHp, shieldRegen, tnt: 5,
+            flaks: [
+              { rx: 36, cooldown: Math.max(0.38, 0.43 - sIdx * 0.008), hp: flakHp },
+              { rx: 180, cooldown: Math.max(0.41, 0.47 - sIdx * 0.008), hp: flakHp }
+            ],
+            weakPoints: [{ rx: 68, ry: -215, r: 20, hp: sec.coreHp }, { rx: 152, ry: -108, r: 20, hp: sec.coreHp }],
+            lasers: [{ x: 745, y: 205, h: 198, onDur: 1.25, offDur: 1.8, phase: 0.5 }],
+            enemies: 8,
+            tipSi: `${sec.title}: Extreme shifting storm! Thread ×10 right above the moving ÷2 trap & crush both Cores!`,
+            tipEn: `${sec.title}: Extreme shifting storm! Thread ×10 right above the moving ÷2 trap & crush both Cores!`,
+            obstacles: [
+              { x: 460, y: 390, w: 36, h: 220, type: 'steel' },
+              { x: 645, y: 355, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.8, phase: 0.2 },
+              { x: 825, y: 385, w: 34, h: 155, type: 'stone', hp: obsHp + 20, moveY: 60, speed: 1.65, phase: 1.7 }
+            ],
+            bumpers: [{ x: 585, y: 96, w: 148, h: 18, angle: 0.2 }],
+            gates: [
+              { id: 'g1', x: 370, y: 238, w: 30, h: 102, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+              { id: 'g2', x: 560, y: 214, w: 34, h: 98, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 36, speed: 1.55, phase: 0.0 },
+              { id: 'g3', x: 560, y: 326, w: 30, h: 90, mode: 'div', val: 2, label: '÷2', color: '#ef4444', moveY: 36, speed: 1.55, phase: 0.0 },
+              { id: 'g4', x: 705, y: 224, w: 32, h: 108, mode: 'fire', val: 2, label: '×2', color: '#f97316' },
+              { id: 'g5', x: 878, y: 255, w: 32, h: 105, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+            ]
+          });
+        } else {
+          // Slot 4: Sector BOSS / Stage 100 ULTIMATE BOSS
+          LEVELS.push({
+            name, biome: bio, bg: sec.bg, boss: true, fortStyle: 'heavyBoss', weather: wth, wind, ammo, fortHp,
+            shieldHp, shieldRegen, tnt: 6,
+            tntPositions: [{ rx: -26, ry: -20 }, { rx: 72, ry: -284 }, { rx: 144, ry: -284 }, { rx: 72, ry: -108 }, { rx: 144, ry: -108 }, { rx: 240, ry: -20 }],
+            flaks: [
+              { rx: 36, cooldown: Math.max(0.36, 0.42 - sIdx * 0.008), hp: flakHp + 15 },
+              { rx: 180, cooldown: Math.max(0.39, 0.46 - sIdx * 0.008), hp: flakHp + 15 }
+            ],
+            weakPoints: [
+              { rx: 62, ry: -220, r: 20, hp: sec.coreHp + 10 },
+              { rx: 108, ry: -148, r: 20, hp: sec.coreHp + 15 },
+              { rx: 158, ry: -95, r: 20, hp: sec.coreHp + 10 }
+            ],
+            windFans: [{ x: 465, y: 290, w: 64, h: 165, fx: 0, fy: -615, speed: 14 }],
+            lasers: isUltimate ? [
+              { x: 650, y: 205, h: 195, onDur: 1.25, offDur: 1.8, phase: 0.2 },
+              { x: 805, y: 215, h: 200, onDur: 1.25, offDur: 1.8, phase: 1.7 }
+            ] : [
+              { x: 760, y: 205, h: 200, onDur: 1.25, offDur: 1.8, phase: 0.4 }
+            ],
+            enemies: 8,
+            tipSi: isUltimate
+              ? 'STAGE 100 ULTIMATE BOSS: FINAL OVERLORD! Unleash +8 → ×10 → FIRE → ×3, crush 3 Cores & ignite the 6-TNT finale!'
+              : `${sec.title.toUpperCase()} BOSS: ${name.replace(' (BOSS)', '')}! Chain +8 → ×10 → FIRE → ×3 & detonate the 6-TNT fortress!`,
+            tipEn: isUltimate
+              ? 'STAGE 100 ULTIMATE BOSS: FINAL OVERLORD! Unleash +8 → ×10 → FIRE → ×3, crush 3 Cores & ignite the 6-TNT finale!'
+              : `${sec.title.toUpperCase()} BOSS: ${name.replace(' (BOSS)', '')}! Chain +8 → ×10 → FIRE → ×3 & detonate the 6-TNT fortress!`,
+            obstacles: [
+              { x: 445, y: 400, w: 36, h: 210, type: 'steel' },
+              { x: 615, y: 345, w: 36, h: 160, type: 'steel', moveY: 80, speed: 1.85, phase: 0.0 },
+              { x: 815, y: 380, w: 36, h: 160, type: 'steel', moveY: 75, speed: 1.7, phase: 1.6 }
+            ],
+            bumpers: [{ x: 605, y: 96, w: 150, h: 18, angle: 0.19 }],
+            gates: [
+              { id: 'g1', x: 368, y: 235, w: 30, h: 108, mode: 'add', val: 8, label: '+8', color: '#22c55e' },
+              { id: 'g2', x: 538, y: 215, w: 34, h: 112, mode: 'mul', val: 10, label: '×10', color: '#fbbf24', moveY: 34, speed: 1.55, phase: 0.6 },
+              { id: 'g3', x: 705, y: 220, w: 32, h: 112, mode: 'fire', val: 2, label: '×2', color: '#f97316', moveY: 42, speed: 1.45, phase: 2.3 },
+              { id: 'g4', x: 878, y: 255, w: 32, h: 110, mode: 'mul', val: 3, label: '×3', color: '#a855f7' }
+            ]
+          });
+        }
+      });
+    });
+  })();
+
+  // Ensure save.stars array always matches LEVELS.length without wiping existing stars
+  if (!Array.isArray(save.stars) || save.stars.length < LEVELS.length) {
+    save.stars = Array.from({ length: LEVELS.length }, (_, i) => Number(save.stars && save.stars[i]) || 0);
+  }
 
   function generateProceduralLevel(seedNum, titleStr, isDaily = false) {
     const biomeKeys = Object.keys(BIOMES);
@@ -3814,6 +5010,7 @@
   let mode = 'aim'; // 'aim' | 'flying' | 'win' | 'lose'
 
   let time = 0, score = 0, levelCoinsEarned = 0, victoryCoinsGrant = 0;
+  let isReplayMatch = false;
   let ammo = 6;
   let selectedShell = 'standard';
   let fury = 0, furyArmed = false;
@@ -3861,12 +5058,12 @@
     const starSvg = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>';
     const boltSvg = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>';
     const shieldSvg = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3z"/></svg>';
-    if (s >= 60) return { title: 'OVERLORD', ico: trophySvg };
-    if (s >= 38) return { title: 'LEGEND', ico: gemSvg };
-    if (s >= 26) return { title: 'MARSHAL', ico: crownSvg };
-    if (s >= 18) return { title: 'GENERAL', ico: starSvg };
-    if (s >= 10) return { title: 'CAPTAIN', ico: boltSvg };
-    if (s >= 4)  return { title: 'SERGEANT', ico: shieldSvg };
+    if (s >= 255) return { title: 'OVERLORD', ico: trophySvg };
+    if (s >= 195) return { title: 'LEGEND', ico: gemSvg };
+    if (s >= 135) return { title: 'MARSHAL', ico: crownSvg };
+    if (s >= 84) return { title: 'GENERAL', ico: starSvg };
+    if (s >= 45) return { title: 'CAPTAIN', ico: boltSvg };
+    if (s >= 18) return { title: 'SERGEANT', ico: shieldSvg };
     return { title: 'RECRUIT', ico: starSvg };
   }
   function getBaseDamage() { return 10 * (1 + save.upgrades.power * 0.15); }
@@ -4022,6 +5219,24 @@
     return save.lastDailyClaim !== getTodayKey();
   }
 
+  const SECTOR_TITLES = [
+    'Desert Frontier', 'Volcano Forge', 'Cyber Nebula', 'Red Rock Canyon', 'Emerald Jungle',
+    'Glacier Sector', 'Volcano Sector', 'Sakura Sector', 'Ocean Storm', 'Autumn Sector',
+    'Swamp Ancient', 'Desert Dusk', 'Cosmic Citadel', 'Glacier Apex', 'Volcano Core',
+    'Sakura Heights', 'Ocean Trench', 'Autumn Ironworks', 'Swamp Ruins', 'Grand Championship'
+  ];
+  let _stageGridCacheKey = '';
+  function scrollToActiveStageTile(smooth = false) {
+    const activeTile = stageGrid && stageGrid.querySelector('.stage-tile.active');
+    if (activeTile && typeof activeTile.scrollIntoView === 'function') {
+      try { activeTile.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); } catch (_) {}
+    }
+  }
+  const btnJumpStageEl = document.getElementById('btnJumpStage');
+  if (btnJumpStageEl) {
+    btnJumpStageEl.onclick = () => { sfx.unlock(); sfx.click(); scrollToActiveStageTile(true); };
+  }
+
   function switchTab(tabName) {
     activeTab = tabName;
     lobbyShell.classList.toggle('home-active', tabName === 'home');
@@ -4030,6 +5245,9 @@
     if (target) target.classList.remove('hidden');
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
     refreshLobbyUI();
+    if (tabName === 'stages') {
+      requestAnimationFrame(() => scrollToActiveStageTile(false));
+    }
   }
 
   function refreshLobbyUI() {
@@ -4043,7 +5261,7 @@
     rankAvatar.innerHTML = rk.ico;
     rankTitle.textContent = rk.title;
     rankStars.innerHTML = `${starGoldSvg} ${totalSt}/${LEVELS.length * 3}`;
-    lobbyCoins.textContent = save.coins;
+    lobbyCoins.textContent = save.coins.toLocaleString('en-US');
     if (heroSub) heroSub.textContent = t.heroSub;
     btnBattle.innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg> BATTLE NOW`;
 
@@ -4082,49 +5300,80 @@
       windFans = []; lasers = []; currentWeather = 'none'; currentWind = 0; weatherDrops = [];
     }
 
-    // Stages Grid (strict level progression lock)
+    // Stages Grid (100 stages with compact sector banners, DocumentFragment batching & cache diff)
     const lockSvg = '<svg class="st-lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>';
     stagesStarCount.innerHTML = `${starGoldSvg} ${totalSt}/${LEVELS.length * 3}`;
-    stageGrid.innerHTML = '';
-    LEVELS.forEach((lv, i) => {
-      const locked = !isStageUnlocked(i);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'stage-tile' + (!locked && i === latestIdx ? ' active' : '') + (lv.boss ? ' boss' : '') + (locked ? ' locked' : '');
-      btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
-      const s = save.stars[i] || 0;
-      btn.innerHTML = `
-        <div class="st-top"><span>STAGE ${i + 1}</span><span>${locked ? lockSvg : (lv.boss ? 'BOSS' : BIOMES[lv.biome].label)}</span></div>
-        <div class="st-name">${lv.name}</div>
-        <div class="st-stars">${locked ? `<span class="st-lock-tag">${lockSvg} LOCKED</span>` : (starGoldSvg.repeat(s) + starEmptySvg.repeat(3 - s))}</div>
-      `;
-      btn.onclick = () => {
-        sfx.unlock();
-        if (locked) {
-          triggerHaptic('hazard');
-          showToast(`Complete Stage ${i} first!`, false, true);
-          return;
+    if (btnJumpStageEl) btnJumpStageEl.textContent = `Current: Stage ${latestIdx + 1}`;
+    const gridKey = `${unlockedMax}|${latestIdx}|${save.stars.join('')}`;
+    if (_stageGridCacheKey !== gridKey) {
+      _stageGridCacheKey = gridKey;
+      stageGrid.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      LEVELS.forEach((lv, i) => {
+        if (i % 5 === 0) {
+          const secIdx = Math.floor(i / 5);
+          let secStars = 0;
+          for (let k = i; k < Math.min(LEVELS.length, i + 5); k++) secStars += (save.stars[k] || 0);
+          const hdr = document.createElement('div');
+          hdr.className = 'sector-banner' + (i + 5 >= LEVELS.length ? ' finale' : '');
+          hdr.innerHTML = `<span>SECTOR ${secIdx + 1} · ${SECTOR_TITLES[secIdx] || BIOMES[lv.biome].label} (${i + 1}–${Math.min(LEVELS.length, i + 5)})</span><span class="sector-stars">★ ${secStars}/15</span>`;
+          frag.appendChild(hdr);
         }
-        sfx.click();
-        startCampaign(i);
-      };
-      stageGrid.appendChild(btn);
-    });
+        const locked = !isStageUnlocked(i);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stage-tile' + (!locked && i === latestIdx ? ' active' : '') + (lv.boss ? ' boss' : '') + (locked ? ' locked' : '');
+        btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+        const s = save.stars[i] || 0;
+        btn.innerHTML = `
+          <div class="st-top"><span>STAGE ${i + 1}</span><span>${locked ? lockSvg : (lv.boss ? 'BOSS' : BIOMES[lv.biome].label)}</span></div>
+          <div class="st-name">${lv.name}</div>
+          <div class="st-stars">${locked ? `<span class="st-lock-tag">${lockSvg} LOCKED</span>` : (starGoldSvg.repeat(s) + starEmptySvg.repeat(3 - s))}</div>
+        `;
+        btn.onclick = () => {
+          sfx.unlock();
+          if (locked) {
+            triggerHaptic('hazard');
+            showToast(`Complete Stage ${i} first!`, false, true);
+            return;
+          }
+          sfx.click();
+          startCampaign(i);
+        };
+        frag.appendChild(btn);
+      });
+      stageGrid.appendChild(frag);
+    }
 
     // Garage: Skins
+    const coinSmSvg = '<svg class="ic" style="width:12px;height:12px;flex-shrink:0;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8"/><circle cx="12" cy="12" r="5.8" fill="none" stroke="#92400e" stroke-width="1.4"/></svg>';
+    const skinLockSvg = '<svg class="ic" style="width:11px;height:11px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     const eq = getSkin();
     equippedSkinTag.textContent = eq.name;
     skinGrid.innerHTML = '';
     TANK_SKINS.forEach(sk => {
       const owned = save.skinsOwned.includes(sk.id);
       const isEq = save.equippedSkin === sk.id;
+      const reqStars = sk.reqStars || 0;
+      const starLocked = !owned && reqStars > 0 && totalSt < reqStars;
+      const canBuy = !owned && !starLocked && save.coins >= sk.cost;
+      const priceTxt = sk.cost.toLocaleString('en-US');
+      const btnBg = isEq ? '#fbbf24' : owned ? '#38bdf8' : canBuy ? '#4ade80' : '#334155';
+      const btnColor = (isEq || owned || canBuy) ? '#0f172a' : (starLocked ? '#cbd5e1' : '#94a3b8');
+      const btnHtml = isEq
+        ? 'EQUIPPED ✓'
+        : owned
+          ? 'EQUIP'
+          : starLocked
+            ? `${skinLockSvg} ${reqStars}★ · ${priceTxt}`
+            : `${coinSmSvg} ${priceTxt}`;
       const card = document.createElement('div');
-      card.className = 'skin-card' + (isEq ? ' equipped' : '');
+      card.className = 'skin-card' + (isEq ? ' equipped' : '') + (starLocked ? ' locked' : '');
       card.innerHTML = `
         <div class="skin-swatch" style="background:linear-gradient(135deg,${sk.hull},${sk.turret}); color:${sk.accent};">${sk.icon}</div>
         <div class="skin-name">${sk.name}</div>
-        <button class="skin-btn" style="background:${isEq ? '#fbbf24' : owned ? '#38bdf8' : (save.coins >= sk.cost ? '#4ade80' : '#334155')}; color:${(isEq || owned || save.coins >= sk.cost) ? '#0f172a' : '#94a3b8'};">
-          ${isEq ? 'EQUIPPED ✓' : owned ? 'EQUIP' : `${sk.cost}`}
+        <button type="button" class="skin-btn${starLocked ? ' locked-btn' : (!owned && !canBuy ? ' cant-afford' : '')}" style="background:${btnBg}; color:${btnColor};">
+          ${btnHtml}
         </button>
       `;
       card.onclick = () => {
@@ -4132,23 +5381,30 @@
         if (owned) {
           save.equippedSkin = sk.id;
           persistSave(); sfx.click(); refreshLobbyUI();
+        } else if (starLocked) {
+          triggerHaptic('hazard');
+          showToast(`Earn ${reqStars}★ to unlock ${sk.name}! (${totalSt}/${reqStars}★)`, false, true);
         } else if (save.coins >= sk.cost) {
           save.coins -= sk.cost;
           save.skinsOwned.push(sk.id);
           save.equippedSkin = sk.id;
           persistSave(); sfx.coin(); vibrate(28); refreshLobbyUI();
+        } else {
+          triggerHaptic('hazard');
+          showToast(`Need ${(sk.cost - save.coins).toLocaleString('en-US')} more coins for ${sk.name}!`, false, true);
         }
       };
       skinGrid.appendChild(card);
     });
 
     // Garage: Upgrades
-    garageCoinsTag.textContent = `${save.coins}`;
+    garageCoinsTag.innerHTML = `${coinSmSvg} ${save.coins.toLocaleString('en-US')}`;
     upgList.innerHTML = '';
     UPGRADE_DEFS.forEach(def => {
       const lvl = save.upgrades[def.key] || 0;
       const isMax = lvl >= def.max;
-      const cost = def.baseCost + lvl * def.stepCost;
+      const cost = isMax ? 0 : getUpgradeCost(def, lvl);
+      const canAfford = !isMax && save.coins >= cost;
       let pips = '';
       for (let i = 0; i < def.max; i++) pips += `<span class="upg-pip ${i < lvl ? 'filled' : ''}"></span>`;
       const row = document.createElement('div');
@@ -4159,8 +5415,8 @@
           <p>${lang === 'si' ? def.descSi : def.descEn}</p>
           <div class="upg-pips">${pips}</div>
         </div>
-        <button class="btn-3d ${isMax || save.coins < cost ? 'btn-slate' : 'btn-gold'} upg-buy" ${isMax || save.coins < cost ? 'disabled' : ''}>
-          ${isMax ? 'MAX ✓' : `${cost}`}
+        <button type="button" class="btn-3d ${canAfford ? 'btn-gold' : 'btn-slate'} upg-buy" ${canAfford ? '' : 'disabled'}>
+          ${isMax ? 'MAX ✓' : `${coinSmSvg} ${cost.toLocaleString('en-US')}`}
         </button>
       `;
       row.querySelector('.upg-buy').onclick = () => {
@@ -4273,6 +5529,7 @@
   function enterLobby() {
     screenState = 'home';
     mode = 'lobby';
+    sfx.setMusicMode('lobby');
     lastMatchWon = false;
     lobbyShell.classList.remove('hidden');
     gameHud.classList.add('hidden');
@@ -4361,12 +5618,15 @@
   function refreshSettingsUI() {
     const s = save.settings;
     const hapticsOn = save.haptics !== false;
+    const musicOn = s.music !== false;
     const bS = document.getElementById('setSound');
+    const bM = document.getElementById('setMusic');
     const bH = document.getElementById('setHaptics');
     const bT = document.getElementById('setTut');
-    bS.textContent = s.sound ? 'ON' : 'OFF'; bS.classList.toggle('on', s.sound);
-    bH.textContent = hapticsOn ? 'ON' : 'OFF'; bH.classList.toggle('on', hapticsOn);
-    bT.textContent = s.tutorial ? 'ON' : 'OFF'; bT.classList.toggle('on', s.tutorial);
+    if (bS) { bS.textContent = s.sound ? 'ON' : 'OFF'; bS.classList.toggle('on', !!s.sound); }
+    if (bM) { bM.textContent = musicOn ? 'ON' : 'OFF'; bM.classList.toggle('on', musicOn); }
+    if (bH) { bH.textContent = hapticsOn ? 'ON' : 'OFF'; bH.classList.toggle('on', hapticsOn); }
+    if (bT) { bT.textContent = s.tutorial ? 'ON' : 'OFF'; bT.classList.toggle('on', !!s.tutorial); }
   }
 
   /* =========================================================================
@@ -4375,7 +5635,15 @@
   function buildFortress(L) {
     const fx = 975, fw = 216, fh = 264, colW = 72, rowH = 88;
     const blocks = [];
-    const layout = L.woodFort ? [
+    const layout = L.fortStyle === 'frontArmor' ? [
+      { c: 0, r: 0, mat: 'iron',  weight: 1.55 }, { c: 1, r: 0, mat: 'stone', weight: 1.2 },  { c: 2, r: 0, mat: 'stone', weight: 1.05 },
+      { c: 0, r: 1, mat: 'iron',  weight: 1.45 }, { c: 1, r: 1, mat: 'stone', weight: 1.1 },  { c: 2, r: 1, mat: 'wood',  weight: 0.9 },
+      { c: 0, r: 2, mat: 'iron',  weight: 1.35 }, { c: 1, r: 2, mat: 'wood',  weight: 0.85 }, { c: 2, r: 2, mat: 'wood',  weight: 0.8 }
+    ] : L.fortStyle === 'heavyBoss' ? [
+      { c: 0, r: 0, mat: 'iron',  weight: 1.4 },  { c: 1, r: 0, mat: 'iron',  weight: 1.6 },  { c: 2, r: 0, mat: 'iron',  weight: 1.4 },
+      { c: 0, r: 1, mat: 'stone', weight: 1.15 }, { c: 1, r: 1, mat: 'iron',  weight: 1.35 }, { c: 2, r: 1, mat: 'stone', weight: 1.15 },
+      { c: 0, r: 2, mat: 'stone', weight: 0.95 }, { c: 1, r: 2, mat: 'iron',  weight: 1.2 },  { c: 2, r: 2, mat: 'stone', weight: 0.95 }
+    ] : L.woodFort ? [
       { c: 0, r: 0, mat: 'stone', weight: 1.2 },  { c: 1, r: 0, mat: 'stone', weight: 1.35 }, { c: 2, r: 0, mat: 'stone', weight: 1.2 },
       { c: 0, r: 1, mat: 'wood',  weight: 1.0 },  { c: 1, r: 1, mat: 'stone', weight: 1.15 }, { c: 2, r: 1, mat: 'wood',  weight: 1.0 },
       { c: 0, r: 2, mat: 'wood',  weight: 0.85 }, { c: 1, r: 2, mat: 'wood',  weight: 0.95 }, { c: 2, r: 2, mat: 'wood',  weight: 0.85 }
@@ -4397,9 +5665,11 @@
       { x: fx - 26, y: GROUND_Y - 22 }, { x: fx + colW * 0.5, y: GROUND_Y - rowH * 3 - 20 },
       { x: fx + colW * 2.5, y: GROUND_Y - rowH * 3 - 20 }, { x: fx + colW * 1.5, y: GROUND_Y - rowH * 1.5 }
     ];
+    const customTnt = Array.isArray(L.tntPositions) && L.tntPositions.length > 0 ? L.tntPositions : null;
+    const tntCount = customTnt ? customTnt.length : (L.tnt || 0);
     const tnts = [];
-    for (let i = 0; i < (L.tnt || 0); i++) {
-      const s = tntSlots[i % tntSlots.length];
+    for (let i = 0; i < tntCount; i++) {
+      const s = customTnt ? { x: fx + customTnt[i].rx, y: GROUND_Y + customTnt[i].ry } : tntSlots[i % tntSlots.length];
       tnts.push({ x: s.x, y: s.y, vx: 0, vy: 0, rot: 0, vrot: 0, r: 20, alive: true, fuse: 0 });
     }
     const enemySlots = [
@@ -4450,6 +5720,7 @@
     currentLevel = L;
     screenState = 'game';
     mode = 'aim';
+    sfx.setMusicMode('battle');
     ammo = L.ammo + getExtraAmmo() + (save.bonusCrateReady ? 2 : 0);
     if (save.bonusCrateReady) {
       save.bonusCrateReady = false;
@@ -4458,6 +5729,7 @@
     selectedShell = 'standard';
     fury = 0; furyArmed = false;
     score = 0; levelCoinsEarned = 0; victoryCoinsGrant = 0;
+    isReplayMatch = (type === 'campaign' && (save.stars[levelIdx] || 0) > 0);
     bestSwarm = 1; volleyChainCount = 0; totalHits = 0; activeShotHitCount = 0;
     volleyHitGateIds = {}; gateChainCount = 0; feverActive = false; feverTimer = 0; feverZoomTimer = 0;
     clearHudEvent();
@@ -4714,10 +5986,12 @@
     if (furyArmed) return;
     fury = Math.min(100, fury + amount * (1 + save.upgrades.blast * 0.15));
   }
-  function awardCoins(amount) {
+  const REPLAY_COIN_RATE = 0.35;
+  function awardCoins(amount, rawExact = false) {
     if (amount <= 0) return;
-    levelCoinsEarned += amount;
-    save.coins += amount;
+    const finalAmt = (!rawExact && isReplayMatch) ? Math.max(1, Math.round(amount * REPLAY_COIN_RATE)) : Math.round(amount);
+    levelCoinsEarned += finalAmt;
+    save.coins += finalAmt;
   }
   function getActiveSwarmTotal() {
     let sum = 0;
@@ -5176,12 +6450,16 @@
       if (fort.shield.hp <= 0) shatterShield();
     }
     const splashR = (isHeavy ? 95 : onFire ? 78 : 54) * getBlastMult();
+    let hitMat = null, bestD = 9999;
     for (const b of fort.blocks) {
       if (!b.alive) continue;
       const cx = Math.max(b.x, Math.min(hitX, b.x + b.w));
       const cy = Math.max(b.y, Math.min(hitY, b.y + b.h));
       const d = Math.hypot(hitX - cx, hitY - cy);
-      if (d < splashR) damageBlock(b, effDmg * (d < 10 ? 1.0 : Math.max(0.28, 1 - d / splashR)), true);
+      if (d < splashR) {
+        if (d < bestD) { bestD = d; hitMat = b.mat; }
+        damageBlock(b, effDmg * (d < 10 ? 1.0 : Math.max(0.28, 1 - d / splashR)), true);
+      }
     }
     for (const tnt of fort.tnts) {
       if (tnt.alive && Math.hypot(tnt.x - hitX, tnt.y - hitY) < splashR + tnt.r) detonateTNT(tnt);
@@ -5191,7 +6469,9 @@
     if (activeShotHitCount % 5 === 1) awardCoins(1);
 
     const isBig = isHeavy || onFire || activeShotHitCount % 4 === 1 || fort.hp <= 0;
-    sfx.explode(isBig ? 1.5 : 0.85);
+    if (hitMat) sfx.hitMaterial(hitMat);
+    if (isBig) sfx.explode(1.5);
+    else if (!hitMat) sfx.explode(0.85);
     triggerHaptic('impact');
     shakeMag = Math.max(shakeMag, isBig ? 11 : 4);
     spawnExplosion(hitX, hitY, isBig ? 18 : 8, isBig ? 1.3 : 0.85);
@@ -5252,13 +6532,37 @@
       const swarmBonus = bestSwarm * 15;
       score += ammoBonus + swarmBonus;
       const stars = ammo >= 3 ? 3 : ammo >= 1 ? 2 : 1;
+      for (let si = 0; si < stars; si++) sfx.star(si);
       if (ammo >= 3) trackAchievement('sharp_shooter', 1);
-      let winCoins = 40 + stars * 18 + (currentLevel.boss ? 45 : 0) + ammo * 8;
+      const prevStars = (playType === 'campaign') ? (save.stars[levelIdx] || 0) : 0;
+      const isFirstClear = (playType !== 'campaign') || (prevStars === 0);
+      const stageNum = levelIdx + 1;
+      const stageScale = Math.round(stageNum * 5.5);
+      const bossBonus = currentLevel.boss ? (stageNum === LEVELS.length ? 400 : 110) : 0;
+      const baseClear = 50 + stageScale + bossBonus;
+      const ammoCoinBonus = Math.min(ammo, 6) * 6;
+      let winCoins = 0;
+      let payoutNote = '';
+      if (isFirstClear) {
+        const starBonus = stars * 20 + (stars === 3 ? 45 : 0);
+        winCoins = baseClear + starBonus + ammoCoinBonus;
+        payoutNote = stars === 3 ? ' · 3★ Mastery Bonus!' : ' · First Clear Bonus!';
+      } else {
+        const replayBase = Math.round((baseClear + ammoCoinBonus) * REPLAY_COIN_RATE);
+        let newStarBonus = 0;
+        if (stars > prevStars) {
+          newStarBonus = (stars - prevStars) * 20 + (stars === 3 && prevStars < 3 ? 45 : 0);
+          payoutNote = stars === 3 ? ' · New 3★ Bonus!' : ' · New Star Bonus!';
+        } else {
+          payoutNote = ' · Replay Payout (35%)';
+        }
+        winCoins = replayBase + newStarBonus;
+      }
       if (playType === 'daily' && save.dailyPuzzleDone !== getTodayKey()) {
         save.dailyPuzzleDone = getTodayKey();
         winCoins += 150;
       }
-      awardCoins(winCoins);
+      awardCoins(winCoins, true);
       victoryCoinsGrant = levelCoinsEarned;
 
       // Increment interstitial counter ONLY on completed mission (Victory)!
@@ -5273,12 +6577,15 @@
       }
       persistSave();
 
+      const isFinalStage = (playType === 'campaign' && levelIdx === LEVELS.length - 1);
       const bigStarFill = '<svg class="ic ic-gold" style="width:1em;height:1em;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>';
       const bigStarEmpty = '<svg class="ic" style="width:1em;height:1em;color:rgba(148,163,184,0.45);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>';
-      resultBadge.textContent = levelIdx === LEVELS.length - 1 ? 'GRAND CHAMPION!' : 'VICTORY!';
-      resultTitle.textContent = t.winTitle;
+      resultBadge.textContent = isFinalStage ? 'ULTIMATE GRAND CHAMPION!' : 'VICTORY!';
+      resultTitle.textContent = isFinalStage ? `CAMPAIGN COMPLETE — ${LEVELS.length}/${LEVELS.length}!` : t.winTitle;
       resultStars.innerHTML = bigStarFill.repeat(stars) + bigStarEmpty.repeat(3 - stars);
-      resultSub.textContent = `Fortress demolished! Rockets left: ${ammo} · Max Swarm: ×${bestSwarm}`;
+      resultSub.textContent = isFinalStage
+        ? `All ${LEVELS.length} stages conquered! Rockets left: ${ammo} · Max Swarm: ×${bestSwarm}`
+        : `Fortress demolished! Rockets left: ${ammo} · Max Swarm: ×${bestSwarm}${payoutNote}`;
 
       // Show Rewarded Ad 2× Coins button!
       const tvSvg = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>';
@@ -5290,8 +6597,9 @@
       btnNextLevel.textContent = levelIdx < LEVELS.length - 1 ? t.nextBtn(levelIdx + 2) : t.replayAll;
     } else {
       sfx.lose();
-      const consolation = Math.max(8, Math.round((1 - fort.hp / fort.maxHp) * 24));
-      awardCoins(consolation);
+      const baseCons = Math.max(6, Math.round((1 - fort.hp / fort.maxHp) * 16));
+      const consolation = isReplayMatch ? Math.max(3, Math.round(baseCons * REPLAY_COIN_RATE)) : baseCons;
+      awardCoins(consolation, true);
       persistSave();
 
       const bigStarEmpty = '<svg class="ic" style="width:1em;height:1em;color:rgba(148,163,184,0.45);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>';
@@ -5706,6 +7014,20 @@
 
     for (const b of bumpers) b.pulse = Math.max(0, b.pulse - dt * 4);
     for (const wf of windFans) wf.angle += wf.speed * dt;
+    if (currentLevel && currentLevel.windShift) {
+      const ws = currentLevel.windShift;
+      const nextWind = Math.round((currentLevel.wind || 0) + Math.sin(time * ws.speed) * ws.amp);
+      if (nextWind !== currentWind) {
+        currentWind = nextWind;
+        const arrow = currentWind > 0 ? '→' : currentWind < 0 ? '←' : '·';
+        const wTag = (currentWeather !== 'none' ? currentWeather : 'WIND').toUpperCase();
+        const windTxt = `${wTag} ${Math.abs(currentWind)} ${arrow}`;
+        if (windLbl && _hudPrev.windTxt !== windTxt) {
+          _hudPrev.windTxt = windTxt;
+          windLbl.textContent = windTxt;
+        }
+      }
+    }
     if (currentWeather !== 'none' && weatherDrops.length > 0) {
       const wDir = currentWind >= 0 ? 1 : -1;
       for (let wi = 0; wi < weatherDrops.length; wi++) {
@@ -5869,8 +7191,8 @@
                 spawnDebris(o.x, o.y, o.w, o.h, '#a8a29e', 10);
                 spawnExplosion(o.x + o.w / 2, o.y + o.h / 2, 16, 1.3);
                 sfx.explode(1.4); addFloater(o.x + o.w / 2, o.y, 'WALL!', '#fde047', 16);
-              } else { sfx.hitMetal(); spawnExplosion(m.x, m.y, 7, 0.75); }
-            } else { sfx.hitMetal(); spawnExplosion(m.x, m.y, 7, 0.75); }
+              } else { sfx.hitMaterial('stone'); spawnExplosion(m.x, m.y, 7, 0.75); }
+            } else { sfx.hitMaterial('steel'); spawnExplosion(m.x, m.y, 7, 0.75); }
             if (m.pierceLeft > 0) {
               m.pierceLeft--;
               if (m.piercedSet) m.piercedSet.add(o);
@@ -7887,7 +9209,22 @@
   document.getElementById('btnCloseSettings').onclick = () => {
     settingsOverlay.classList.add('hidden'); refreshLobbyUI();
   };
-  document.getElementById('setSound').onclick = () => { save.settings.sound = !save.settings.sound; persistSave(); refreshSettingsUI(); refreshLobbyUI(); };
+  document.getElementById('setSound').onclick = () => {
+    sfx.unlock();
+    save.settings.sound = !save.settings.sound;
+    persistSave();
+    refreshSettingsUI();
+    refreshLobbyUI();
+    if (save.settings.sound) sfx.click();
+  };
+  document.getElementById('setMusic').onclick = () => {
+    sfx.unlock();
+    save.settings.music = !(save.settings.music !== false);
+    persistSave();
+    sfx.syncMusicState();
+    refreshSettingsUI();
+    if (save.settings.sound) sfx.click();
+  };
   document.getElementById('setHaptics').onclick = () => {
     save.haptics = !(save.haptics !== false);
     save.settings.haptics = save.haptics;
@@ -7977,7 +9314,7 @@ btnFury.onclick = () => {
     sfx.unlock();
     adMob.showRewarded(`Claim 2× Coins (+${victoryCoinsGrant} Coins)`, () => {
       doubledCoinsThisMatch = true;
-      awardCoins(victoryCoinsGrant);
+      awardCoins(victoryCoinsGrant, true);
       persistSave();
       sfx.coin(); vibrate(35);
       statCoins.textContent = `+${levelCoinsEarned}`;
@@ -8143,6 +9480,9 @@ btnFury.onclick = () => {
       if (appPlugin && typeof appPlugin.addListener === 'function') {
         try {
           appPlugin.addListener('backButton', () => { handleHardwareBack(); });
+          appPlugin.addListener('appStateChange', (st) => {
+            if (typeof sfx !== 'undefined') sfx.setBackgroundPaused(!st || !st.isActive);
+          });
           capBound = true;
           return true;
         } catch (_) {}
@@ -8225,7 +9565,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.17';
+  const APP_VERSION = '1.1.0';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {

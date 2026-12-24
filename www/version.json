@@ -1,6 +1,6 @@
 {
-  "version": "1.0.17",
-  "releaseNotes": "Fixed interstitial ad timing (strictly every 3 completed missions on post-victory transition, zero mid-gameplay or retry ads) and optimized 60 FPS missile flight (capped DPR 1.5x, pre-cached gate/guard/tank sprites & gradients, removed slow-mo crawl & HUD blur stalls, diff-cached HUD, throttled pre-cached Web Audio)",
+  "version": "1.1.0",
+  "releaseNotes": "100 Campaign Stages (300★) across 20 sectors with auto-scroll map, rebalanced Garage skins/upgrades & 35% replay economy, soft toggleable Web Audio BG music & realistic layered SFX, 60 FPS optimizations, and every-3-missions AdMob timing.",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-24"
 }

@@ -1,7 +1,7 @@
 {
   "name": "Tank x10 Blast",
   "short_name": "Tank x10",
-  "description": "Artillery math-multiplier arcade game with 25 campaign stages, glowing multiplier gates, combo fever mode, and dynamic weather.",
+  "description": "Artillery math-multiplier arcade game with 100 campaign stages, glowing multiplier gates, combo fever mode, and dynamic weather.",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",
