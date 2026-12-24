@@ -1,6 +1,6 @@
 {
-  "version": "1.0.12",
-  "releaseNotes": "Angry Birds-style graphic overhaul: textured blocks with damage cracks, expressive enemies, detailed tank, sparking TNT, and layered explosions",
+  "version": "1.0.13",
+  "releaseNotes": "Electric Twilight Gold-Cobalt UI redesign with 3D logo, clean Home & Stages menus, non-blocking twilight Battle HUD, and glowing cyan/gold portals",
   "apkUrl": "https://github.com/mpsjayathilaka/tank-x10-blast/releases/latest/download/Tank-x10-Blast.apk",
   "updatedAt": "2026-12-24"
 }

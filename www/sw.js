@@ -1,11 +1,13 @@
-const CACHE_NAME = 'tank-x10-blast-v1.0.12';
+const CACHE_NAME = 'tank-x10-blast-v1.0.13';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.svg',
   './version.json',
+  './assets/tank_x10_blast_logo.png',
   './assets/loading_bg.jpg',
+  './assets/home_bg.jpg',
   './assets/app_icon_192.png',
   './assets/app_icon_512.png',
   './assets/bg/bg_01_desert.jpg'
