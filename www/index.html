@@ -891,18 +891,18 @@
   }
   .hud-event-pill {
     height: 32px;
-    max-width: min(32vw, 220px);
-    padding: 0 11px;
+    line-height: 28px;
+    max-width: min(44vw, 310px);
+    padding: 0 12px;
     border-radius: 11px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-block;
+    text-align: center;
     background: linear-gradient(180deg, #22d3ee 0%, #0284c7 52%, #0c4a6e 100%);
     border: 2px solid #fde047;
     color: #ffffff;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.35px;
     text-transform: uppercase;
     text-shadow: 0 1.5px 0 #050c1f;
     white-space: nowrap;
@@ -1900,9 +1900,10 @@
     }
     .hud-event-pill {
       height: 29px;
+      line-height: 25px;
       padding: 0 10px;
-      font-size: 10.5px;
-      max-width: min(32vw, 200px);
+      font-size: 10.2px;
+      max-width: min(42vw, 290px);
     }
     .toast-pill {
       top: 44px;
@@ -4330,14 +4331,15 @@
   function buildFortress(L) {
     const fx = 975, fw = 216, fh = 264, colW = 72, rowH = 88;
     const blocks = [];
+    // Cohesive Timber & Stone Castle architecture across all 25 levels
     const layout = L.woodFort ? [
       { c: 0, r: 0, mat: 'stone', weight: 1.2 },  { c: 1, r: 0, mat: 'stone', weight: 1.35 }, { c: 2, r: 0, mat: 'stone', weight: 1.2 },
-      { c: 0, r: 1, mat: 'wood',  weight: 1.0 },  { c: 1, r: 1, mat: 'stone', weight: 1.15 }, { c: 2, r: 1, mat: 'wood',  weight: 1.0 },
-      { c: 0, r: 2, mat: 'wood',  weight: 0.85 }, { c: 1, r: 2, mat: 'wood',  weight: 0.95 }, { c: 2, r: 2, mat: 'wood',  weight: 0.85 }
+      { c: 0, r: 1, mat: 'wood',  weight: 1.0 },  { c: 1, r: 1, mat: 'wood',  weight: 1.15 }, { c: 2, r: 1, mat: 'wood',  weight: 1.0 },
+      { c: 0, r: 2, mat: 'wood',  weight: 0.85 }, { c: 1, r: 2, mat: 'stone', weight: 0.95 }, { c: 2, r: 2, mat: 'wood',  weight: 0.85 }
     ] : [
-      { c: 0, r: 0, mat: 'stone', weight: 1.25 }, { c: 1, r: 0, mat: 'iron', weight: 1.45 }, { c: 2, r: 0, mat: 'stone', weight: 1.25 },
-      { c: 0, r: 1, mat: 'stone', weight: 1.05 }, { c: 1, r: 1, mat: 'stone', weight: 1.2 },  { c: 2, r: 1, mat: 'stone', weight: 1.05 },
-      { c: 0, r: 2, mat: 'wood',  weight: 0.85 }, { c: 1, r: 2, mat: L.boss ? 'iron' : 'stone', weight: 1.15 }, { c: 2, r: 2, mat: 'wood', weight: 0.85 }
+      { c: 0, r: 0, mat: 'stone', weight: 1.25 }, { c: 1, r: 0, mat: L.boss ? 'iron' : 'stone', weight: 1.45 }, { c: 2, r: 0, mat: 'stone', weight: 1.25 },
+      { c: 0, r: 1, mat: 'wood',  weight: 1.02 }, { c: 1, r: 1, mat: 'stone', weight: 1.22 }, { c: 2, r: 1, mat: 'wood',  weight: 1.02 },
+      { c: 0, r: 2, mat: 'stone', weight: 0.88 }, { c: 1, r: 2, mat: L.boss ? 'iron' : 'wood',  weight: 1.12 }, { c: 2, r: 2, mat: 'stone', weight: 0.88 }
     ];
     const wSum = layout.reduce((a, b) => a + b.weight, 0);
     for (const item of layout) {
@@ -4348,24 +4350,39 @@
         hp: bhp, maxHp: bhp, mat: item.mat, hitFlash: 0, alive: true, isKeep: item.c === 1 && item.r === 0
       });
     }
+    // Red sparking TNT barrels tucked cleanly beneath load-bearing timber joints & flanks (never blocking window guards!)
     const tntSlots = [
-      { x: fx - 26, y: GROUND_Y - 22 }, { x: fx + colW * 0.5, y: GROUND_Y - rowH * 3 - 20 },
-      { x: fx + colW * 2.5, y: GROUND_Y - rowH * 3 - 20 }, { x: fx + colW * 1.5, y: GROUND_Y - rowH * 1.5 }
+      { x: fx - 24, y: GROUND_Y - 22 },
+      { x: fx + colW, y: GROUND_Y - rowH - 20 },
+      { x: fx + colW * 2, y: GROUND_Y - rowH - 20 },
+      { x: fx + colW * 1.0, y: GROUND_Y - rowH * 2 - 20 }
     ];
     const tnts = [];
     for (let i = 0; i < (L.tnt || 0); i++) {
       const s = tntSlots[i % tntSlots.length];
       tnts.push({ x: s.x, y: s.y, vx: 0, vy: 0, rot: 0, vrot: 0, r: 20, alive: true, fuse: 0 });
     }
+    // Armored cartoon guards standing firmly atop roof battlements & inside castle window cutouts
     const enemySlots = [
-      { rx: 36, ry: -272 }, { rx: 108, ry: -272 }, { rx: 180, ry: -272 },
-      { rx: 36, ry: -190 }, { rx: 108, ry: -190 }, { rx: 180, ry: -190 },
-      { rx: 52, ry: -102 }, { rx: 164, ry: -102 }
+      { rx: 36,  ry: -276, col: 0, slotType: 'roof' },
+      { rx: 108, ry: -276, col: 1, slotType: 'roof' },
+      { rx: 180, ry: -276, col: 2, slotType: 'roof' },
+      { rx: 36,  ry: -131, col: 0, slotType: 'window' },
+      { rx: 180, ry: -131, col: 2, slotType: 'window' },
+      { rx: 108, ry: -131, col: 1, slotType: 'window' },
+      { rx: 36,  ry: -43,  col: 0, slotType: 'window' },
+      { rx: 180, ry: -43,  col: 2, slotType: 'window' }
     ];
     const enemies = [];
+    const guardHp = Math.max(24, Math.round(24 + (L.fortHp || 140) * 0.015));
     for (let i = 0; i < (L.enemies || 5); i++) {
       const s = enemySlots[i % enemySlots.length];
-      enemies.push({ x: fx + s.rx, y: GROUND_Y + s.ry, vx: 0, vy: 0, rot: 0, fallDist: 0, panic: 0, dizzy: 0, lookX: -1, lookY: -0.2, bobPhase: Math.random() * Math.PI * 2, knocked: false });
+      enemies.push({
+        x: fx + s.rx, y: GROUND_Y + s.ry, vx: 0, vy: 0, rot: 0, vrot: 0,
+        col: s.col, slotType: s.slotType, hp: guardHp, maxHp: guardHp, alive: true,
+        fallDist: 0, panic: 0, dizzy: 0, stagger: 0, lookX: -0.8, lookY: -0.1,
+        bobPhase: Math.random() * Math.PI * 2, knocked: false
+      });
     }
     const flakDefs = Array.isArray(L.flaks) ? L.flaks : (L.flak ? [L.flak] : []);
     const flaks = flakDefs.map((fd, idx) => {
@@ -4381,7 +4398,11 @@
     const shield = (L.shieldHp || 0) > 0 ? { hp: L.shieldHp, maxHp: L.shieldHp, regen: L.shieldRegen || 0, regenDelay: 0, flash: 0, crystalX: fx + fw / 2, crystalY: GROUND_Y - fh - 38 } : null;
     const weakPoints = (L.weakPoints || []).map(wp => ({ x: fx + wp.rx, y: GROUND_Y + wp.ry, r: wp.r || 18, hp: wp.hp || 60, maxHp: wp.hp || 60, alive: true, flash: 0 }));
     const realMax = blocks.reduce((s, b) => s + b.maxHp, 0);
-    return { x: fx, y: GROUND_Y, w: fw, h: fh, hp: realMax, maxHp: realMax, blocks, tnts, enemies, flak, flaks, shield, weakPoints, hitFlash: 0 };
+    return {
+      x: fx, y: GROUND_Y, w: fw, h: fh, hp: realMax, maxHp: realMax,
+      visualTopY: GROUND_Y - fh, flagX: fx + fw - 30, flagY: GROUND_Y - fh,
+      blocks, tnts, enemies, flak, flaks, shield, weakPoints, hitFlash: 0
+    };
   }
 
   function recalcFortHp() {
@@ -4976,21 +4997,49 @@
         if (other.fuse <= 0) other.fuse = 0.14 + Math.min(0.06, (dist / (rad + 85)) * 0.06);
       }
     }
-    // Radial blast knockback on enemy guards
+    // Radial blast stagger/pop on enemy guards (upright stagger or clean smoke puff KO — zero spinning off-screen!)
     for (const e of fort.enemies) {
+      if (!e.alive) continue;
       const dx = e.x - tnt.x, dy = e.y - tnt.y;
       const dist = Math.hypot(dx, dy);
       if (dist < rad + 95) {
-        const nx = dist > 1 ? dx / dist : 0.7, ny = dist > 1 ? dy / dist : -0.7;
-        const imp = (1 - dist / (rad + 115)) * 460;
-        e.knocked = true;
-        e.vx = nx * imp + (Math.random() - 0.5) * 90;
-        e.vy = ny * imp - 220 - Math.random() * 110;
+        const nx = dist > 1 ? dx / dist : 0.7;
+        const falloff = Math.max(0.35, 1 - dist / (rad + 115));
+        const blastDmg = Math.round(tntDmg * falloff * 0.72);
+        damageEnemy(e, blastDmg, nx * 135 * falloff, -145 - 50 * falloff);
       }
     }
     recalcFortHp();
     if (fort.hp <= 0 && !collapseTriggered) triggerFortressCollapse();
     updateGameHUD();
+  }
+
+  function popEnemy(e, label) {
+    if (!e || !e.alive) return;
+    e.alive = false;
+    e.vx = 0; e.vy = 0; e.rot = 0; e.vrot = 0;
+    spawnSmoke(e.x, e.y - 12, 4);
+    spawnExplosion(e.x, e.y - 12, 8, 0.78, ['#ffffff', '#fef08a', '#e2e8f0', '#cbd5e1']);
+    addFloater(e.x, e.y - 26, label || 'KO!', '#fef08a', 15);
+    score += 50;
+  }
+
+  function damageEnemy(e, dmg, knockVx = 0, knockVy = -135) {
+    if (!e || !e.alive) return;
+    const dealt = Math.max(4, Math.round(dmg));
+    e.hp -= dealt;
+    e.panic = 1;
+    e.dizzy = Math.max(e.dizzy || 0, 0.85);
+    e.stagger = 0.55;
+    if (e.hp <= 0) {
+      popEnemy(e, `-${dealt}`);
+      return;
+    }
+    e.knocked = true;
+    e.vx = Math.max(-155, Math.min(155, knockVx));
+    e.vy = Math.max(-195, Math.min(-75, knockVy));
+    e.vrot = Math.max(-1.6, Math.min(1.6, (knockVx >= 0 ? 1 : -1) * 1.15));
+    addFloater(e.x, e.y - 26, `-${dealt}`, '#fde68a', 14);
   }
 
   function shatterShield() {
@@ -5024,16 +5073,19 @@
       spawnExplosion(b.x + b.w / 2, b.y + b.h / 2, 16, 1.3);
       sfx.explode(1.5); shakeMag = Math.max(shakeMag, 10); awardCoins(4);
       for (const e of fort.enemies) {
-        if (!e.knocked && Math.abs(e.x - (b.x + b.w / 2)) < 58 && Math.abs(e.y - b.y) < 95) {
-          e.knocked = true; e.dizzy = 1; e.vx = 100 + Math.random() * 190; e.vy = -250 - Math.random() * 190;
-        } else if (!e.knocked && Math.hypot(e.x - (b.x + b.w / 2), e.y - (b.y + b.h / 2)) < 165) {
-          e.dizzy = Math.max(e.dizzy || 0, 0.95);
+        if (!e.alive) continue;
+        if (Math.abs(e.x - (b.x + b.w / 2)) < 56 && Math.abs(e.y - (b.y + b.h * 0.5)) < 88) {
+          damageEnemy(e, Math.max(16, e.maxHp * 0.65), (e.x >= b.x + b.w / 2 ? 1 : -1) * 95, -145);
+        } else if (Math.hypot(e.x - (b.x + b.w / 2), e.y - (b.y + b.h / 2)) < 165) {
+          e.dizzy = Math.max(e.dizzy || 0, 0.9);
+          e.panic = 1;
         }
       }
     } else if (dmg >= 14) {
       for (const e of fort.enemies) {
-        if (!e.knocked && Math.hypot(e.x - (b.x + b.w / 2), e.y - (b.y + b.h / 2)) < 120) {
+        if (e.alive && Math.hypot(e.x - (b.x + b.w / 2), e.y - (b.y + b.h / 2)) < 120) {
           e.dizzy = Math.max(e.dizzy || 0, 0.55);
+          e.panic = Math.max(e.panic || 0, 0.8);
         }
       }
     }
@@ -5102,7 +5154,7 @@
     for (const tnt of fort.tnts) if (tnt.alive) detonateTNT(tnt);
     for (const fl of (fort.flaks || [])) if (fl.alive) destroyFlak(fl);
     for (const e of fort.enemies) {
-      if (!e.knocked) { e.knocked = true; e.vx = 120 + Math.random() * 240; e.vy = -320 - Math.random() * 220; }
+      if (e.alive) popEnemy(e, 'KO!');
     }
     spawnExplosion(fort.x + fort.w / 2, GROUND_Y - fort.h * 0.45, 45, 2.2);
     spawnShockwave(fort.x + fort.w / 2, GROUND_Y - fort.h * 0.45, 280, '#fbbf24');
@@ -5211,7 +5263,7 @@
     if (!fort) return;
     let fortDamagedByFall = false;
 
-    // 1. Collapsing Fortress Block Gravity (column-by-column bottom-up solver — zero floating blocks!)
+    // 1. Collapsing Fortress Block Gravity (column-by-column bottom-up solver — solid settling, zero jitter!)
     for (let c = 0; c < 3; c++) {
       const colBlocks = [];
       for (let i = 0; i < fort.blocks.length; i++) {
@@ -5226,47 +5278,48 @@
         const targetY = supportY - b.h;
         if (b.y < targetY - 0.5) {
           b.falling = true;
-          b.vy += GRAVITY * 1.15 * dt;
+          b.vy += GRAVITY * 1.18 * dt;
           const dy = b.vy * dt;
           b.y += dy;
           b.fallDist += dy;
-          b.vrot += ((c - 1) * 0.45 + (b.row % 2 === 0 ? 0.3 : -0.3)) * dt;
-          b.rot = Math.max(-0.14, Math.min(0.14, b.rot + b.vrot * dt));
+          b.vrot += ((c - 1) * 0.25 + (b.row % 2 === 0 ? 0.16 : -0.16)) * dt;
+          b.rot = Math.max(-0.08, Math.min(0.08, b.rot + b.vrot * dt));
           if (b.y >= targetY) {
             const impactSpeed = b.vy;
             b.y = targetY;
-            if (impactSpeed > 175) {
-              b.vy = -impactSpeed * 0.18;
-              b.squash = 0.13;
-              b.vrot *= -0.45;
+            b.vy = 0;
+            b.falling = false;
+            b.vrot = 0;
+            if (impactSpeed > 150) {
+              b.squash = Math.min(0.14, impactSpeed / 1700);
               spawnDust(b.x + b.w * 0.5, targetY + b.h, 3);
-              if (b.fallDist > 38 || impactSpeed > 250) {
-                const fallDmg = Math.round(Math.min(b.maxHp * 0.45, Math.max(8, (impactSpeed - 190) * 0.085 + b.fallDist * 0.14)));
+              // Crush any standing guard trapped underneath this heavy falling block
+              for (const e of fort.enemies) {
+                if (e.alive && Math.abs(e.x - (b.x + b.w * 0.5)) < b.w * 0.52 && Math.abs(e.y - (targetY + b.h - 14)) < 36) {
+                  damageEnemy(e, Math.max(26, Math.round(impactSpeed * 0.14)), (e.x >= b.x + b.w * 0.5 ? 1 : -1) * 70, -90);
+                }
+              }
+              if (b.fallDist > 42 || impactSpeed > 240) {
+                const fallDmg = Math.round(Math.min(b.maxHp * 0.42, Math.max(8, (impactSpeed - 185) * 0.08 + b.fallDist * 0.13)));
                 damageBlock(b, fallDmg, true);
-                if (belowBlock && belowBlock.alive) damageBlock(belowBlock, Math.round(fallDmg * 0.32), true);
+                if (belowBlock && belowBlock.alive) damageBlock(belowBlock, Math.round(fallDmg * 0.3), true);
                 addFloater(b.x + b.w * 0.5, b.y + 18, `-${fallDmg}`, '#fde68a', 14);
                 sfx.hitMetal();
-                shakeMag = Math.max(shakeMag, 4.5);
+                shakeMag = Math.max(shakeMag, 4.2);
                 fortDamagedByFall = true;
               }
-              b.fallDist = 0;
-            } else {
-              b.vy = 0; b.falling = false; b.fallDist = 0;
             }
+            b.fallDist = 0;
           }
         } else {
           b.y = targetY;
-          if (b.vy < 0) {
-            b.vy += GRAVITY * 1.15 * dt;
-            b.y += b.vy * dt;
-            if (b.y >= targetY) { b.y = targetY; b.vy = 0; b.falling = false; }
-          } else {
-            b.vy = 0; b.falling = false; b.fallDist = 0;
-          }
-          b.rot *= Math.max(0, 1 - dt * 10);
-          b.vrot *= Math.max(0, 1 - dt * 10);
-          b.squash = Math.max(0, b.squash - dt * 2.8);
-          if (Math.abs(b.rot) < 0.002) b.rot = 0;
+          b.vy = 0;
+          b.falling = false;
+          b.fallDist = 0;
+          b.rot *= Math.max(0, 1 - dt * 14);
+          b.vrot = 0;
+          b.squash = Math.max(0, b.squash - dt * 3.4);
+          if (Math.abs(b.rot) < 0.004) b.rot = 0;
         }
         if (b.alive) {
           supportY = b.y;
@@ -5275,7 +5328,30 @@
       }
     }
 
-    // 2. TNT Barrels Gravity & Blast Knockback Motion
+    // Smoothly ease dynamic top bounding box for Red Pennant Flag, HP Bar & Boss Shield Crystal (NEVER float in mid-air!)
+    let targetTopY = GROUND_Y;
+    let flagBlk = null;
+    for (const b of fort.blocks) {
+      if (!b.alive) continue;
+      if (b.y < targetTopY) targetTopY = b.y;
+      if (!flagBlk) flagBlk = b;
+      else if (b.col === 2 && (flagBlk.col !== 2 || b.y < flagBlk.y)) flagBlk = b;
+      else if (flagBlk.col !== 2 && (b.y < flagBlk.y - 2 || (Math.abs(b.y - flagBlk.y) <= 2 && b.col > flagBlk.col))) flagBlk = b;
+    }
+    const easeK = Math.min(1, dt * 11);
+    fort.visualTopY = (fort.visualTopY == null) ? targetTopY : (fort.visualTopY + (targetTopY - fort.visualTopY) * easeK);
+    if (flagBlk) {
+      const tx = flagBlk.x + flagBlk.w * 0.62;
+      const ty = flagBlk.y;
+      fort.flagX = (fort.flagX == null) ? tx : (fort.flagX + (tx - fort.flagX) * easeK);
+      fort.flagY = (fort.flagY == null) ? ty : (fort.flagY + (ty - fort.flagY) * easeK);
+    }
+    if (fort.shield && fort.shield.hp > 0) {
+      const targetCrystalY = fort.visualTopY - 38;
+      fort.shield.crystalY += (targetCrystalY - fort.shield.crystalY) * easeK;
+    }
+
+    // 2. TNT Barrels Gravity & Blast Knockback Motion (strictly clamped to fortress pad)
     for (const tnt of fort.tnts) {
       if (!tnt.alive) continue;
       let surfY = GROUND_Y;
@@ -5290,85 +5366,124 @@
         tnt.vy += GRAVITY * 1.08 * dt;
         tnt.x += tnt.vx * dt;
         tnt.y += tnt.vy * dt;
-        tnt.rot += tnt.vrot * dt;
-        tnt.x = Math.max(fort.x - 95, Math.min(WORLD_W - 24, tnt.x));
+        tnt.rot = Math.max(-0.4, Math.min(0.4, tnt.rot + tnt.vrot * dt));
+        tnt.x = Math.max(fort.x - 75, Math.min(WORLD_W - 28, tnt.x));
         if (tnt.y >= restY) {
           tnt.y = restY;
-          if (Math.abs(tnt.vy) > 95) {
-            tnt.vy = -Math.abs(tnt.vy) * 0.34;
-            tnt.vx *= 0.65;
-            tnt.vrot *= 0.6;
+          if (Math.abs(tnt.vy) > 110) {
+            tnt.vy = -Math.abs(tnt.vy) * 0.24;
+            tnt.vx *= 0.55;
+            tnt.vrot *= 0.45;
             spawnDust(tnt.x, surfY - 2, 2);
           } else {
             tnt.vy = 0;
-            tnt.vx *= Math.max(0, 1 - dt * 8);
-            tnt.vrot *= Math.max(0, 1 - dt * 8);
-            tnt.rot *= Math.max(0, 1 - dt * 6);
+            tnt.vx *= Math.max(0, 1 - dt * 10);
+            tnt.vrot *= Math.max(0, 1 - dt * 10);
+            tnt.rot *= Math.max(0, 1 - dt * 8);
           }
         }
       }
     }
 
-    // 3. Standing Enemy Guards Gravity + Reactive Cartoon Panic/Dizzy Expressions
+    // 3. Upright-Stabilized Armored Guards Physics + Strict Fortress-Pad Bounds (ZERO endless spinning or off-screen rolling!)
     const anyTntPrimed = fort.tnts.some(t => t.alive && t.fuse > 0);
+    const padMinX = fort.x - 36;
+    const padMaxX = Math.min(WORLD_W - 26, fort.x + fort.w + 30);
     for (const e of fort.enemies) {
+      if (!e.alive) continue;
       e.dizzy = Math.max(0, (e.dizzy || 0) - dt * 1.15);
-      if (e.knocked) {
-        e.dizzy = 1;
-        e.x += e.vx * dt; e.y += e.vy * dt; e.vy += GRAVITY * 0.9 * dt; e.rot += 9 * dt;
-        if (e.y > GROUND_Y - 8 && e.vy > 0) {
-          e.y = GROUND_Y - 8;
-          if (e.vy > 110) {
-            e.vy = -e.vy * 0.32; e.vx *= 0.65;
-            if (particles.length < 110) spawnDust(e.x, GROUND_Y - 3, 2);
-          } else { e.vy = 0; e.vx *= Math.max(0, 1 - dt * 7); }
+      e.stagger = Math.max(0, (e.stagger || 0) - dt);
+
+      // Upright spring-damper clamped strictly to +-10 deg (+-0.175 rad)
+      e.vrot = (e.vrot || 0) + (-e.rot * 42 - (e.vrot || 0) * 11) * dt;
+      e.rot = Math.max(-0.175, Math.min(0.175, e.rot + e.vrot * dt));
+      if (Math.abs(e.rot) < 0.004 && Math.abs(e.vrot) < 0.02) { e.rot = 0; e.vrot = 0; }
+
+      // Track nearest rocket nervously, otherwise glance warily toward player tank
+      let nearDist = 380, nearMx = tank.x, nearMy = tank.y - 44;
+      for (let mi = 0; mi < missiles.length; mi++) {
+        const mm = missiles[mi];
+        const md = Math.hypot(mm.x - e.x, mm.y - e.y);
+        if (md < nearDist) { nearDist = md; nearMx = mm.x; nearMy = mm.y; }
+      }
+      const threat = anyTntPrimed ? 1 : (nearDist < 380 ? Math.min(1, (380 - nearDist) / 220) : 0);
+      const dLen = Math.max(1, Math.hypot(nearMx - e.x, nearMy - e.y));
+      e.lookX = (nearMx - e.x) / dLen;
+      e.lookY = (nearMy - e.y) / dLen;
+      if (threat > 0.05 || e.stagger > 0) {
+        e.panic = Math.min(1, (e.panic || 0) + dt * 8);
+      } else {
+        e.panic = Math.max(0, (e.panic || 0) - dt * 2.4);
+      }
+
+      // Compute support floor surface (roof block top, castle window sill, or ground)
+      let surfY = GROUND_Y;
+      if (e.slotType === 'window' && !e.knocked) {
+        // Check if a surviving block still houses this window guard
+        let housed = false;
+        for (const b of fort.blocks) {
+          if (b.alive && Math.abs(e.x - (b.x + b.w * 0.5)) < 26 && e.y >= b.y + 20 && e.y <= b.y + b.h + 14) {
+            surfY = b.y + 56;
+            housed = true;
+            break;
+          }
+        }
+        if (!housed) {
+          e.slotType = 'roof';
+          for (const b of fort.blocks) {
+            if (b.alive && e.x >= b.x - 10 && e.x <= b.x + b.w + 10 && b.y >= e.y - 14) {
+              if (b.y < surfY) surfY = b.y;
+            }
+          }
         }
       } else {
-        // Detect nearby incoming missiles for panicked cartoon eyes & raised arms!
-        let nearDist = 360, nearMx = e.x - 100, nearMy = e.y - 30;
-        for (let mi = 0; mi < missiles.length; mi++) {
-          const mm = missiles[mi];
-          const md = Math.hypot(mm.x - e.x, mm.y - e.y);
-          if (md < nearDist) { nearDist = md; nearMx = mm.x; nearMy = mm.y; }
-        }
-        const threat = anyTntPrimed ? 1 : (nearDist < 360 ? Math.min(1, (360 - nearDist) / 210) : 0);
-        if (threat > 0.05) {
-          e.panic = Math.min(1, (e.panic || 0) + dt * 7.5);
-          const dLen = Math.max(1, Math.hypot(nearMx - e.x, nearMy - e.y));
-          e.lookX = (nearMx - e.x) / dLen;
-          e.lookY = (nearMy - e.y) / dLen;
-        } else {
-          e.panic = Math.max(0, (e.panic || 0) - dt * 2.4);
-          e.lookX = -0.6; e.lookY = -0.1;
-        }
-
-        let surfY = GROUND_Y;
         for (const b of fort.blocks) {
-          if (b.alive && e.x >= b.x - 10 && e.x <= b.x + b.w + 10 && b.y >= e.y - 14) {
+          if (b.alive && e.x >= b.x - 10 && e.x <= b.x + b.w + 10 && b.y >= e.y - 16) {
             if (b.y < surfY) surfY = b.y;
           }
         }
-        const restY = surfY - 12;
-        if (e.y < restY - 1) {
-          e.vy += GRAVITY * 1.05 * dt;
-          const dy = e.vy * dt;
-          e.y += dy;
-          e.fallDist = (e.fallDist || 0) + dy;
-          e.panic = 1;
-          if (e.y >= restY) {
-            e.y = restY;
-            if (e.vy > 210 || e.fallDist > 75) {
-              e.knocked = true; e.dizzy = 1;
-              e.vx = (Math.random() - 0.35) * 150;
-              e.vy = -125;
+      }
+
+      const restY = surfY - 12;
+      const airborne = e.y < restY - 0.8 || e.vy < -2;
+
+      // Apply horizontal velocity with strict fortress-pad clamping & grounded friction
+      if (Math.abs(e.vx) > 1) {
+        e.x += e.vx * dt;
+        if (e.x < padMinX) { e.x = padMinX; e.vx = Math.abs(e.vx) * 0.25; }
+        else if (e.x > padMaxX) { e.x = padMaxX; e.vx = -Math.abs(e.vx) * 0.25; }
+        e.vx *= Math.max(0, 1 - dt * (airborne ? 2.4 : 13.5));
+        if (Math.abs(e.vx) < 4) e.vx = 0;
+      }
+
+      if (airborne) {
+        e.vy += GRAVITY * 1.05 * dt;
+        const dy = e.vy * dt;
+        e.y += dy;
+        if (dy > 0) e.fallDist = (e.fallDist || 0) + dy;
+        e.panic = 1;
+        if (e.y >= restY) {
+          const impactVy = e.vy;
+          e.y = restY;
+          e.vy = 0;
+          if (impactVy > 225 || e.fallDist > 76) {
+            // Heavy fall / crush -> pop cleanly with cartoon smoke puff!
+            popEnemy(e, 'KO!');
+            continue;
+          } else {
+            e.fallDist = 0;
+            e.knocked = false;
+            if (impactVy > 95) {
+              e.dizzy = Math.max(e.dizzy, 0.7);
               spawnDust(e.x, surfY - 2, 2);
-            } else {
-              e.vy = 0; e.fallDist = 0; e.dizzy = Math.max(e.dizzy, 0.7);
             }
           }
-        } else {
-          e.y = restY; e.vy = 0; e.fallDist = 0;
         }
+      } else {
+        e.y = restY;
+        e.vy = 0;
+        e.fallDist = 0;
+        if (Math.abs(e.vx) < 12) e.knocked = false;
       }
     }
 
@@ -5752,9 +5867,9 @@
       if (removed) continue;
 
       for (const e of fort.enemies) {
-        if (!e.knocked && Math.hypot(m.x - e.x, m.y - e.y) < 26 + m.r) {
-          e.knocked = true; e.vx = 140 + Math.random() * 140; e.vy = -280 - Math.random() * 120;
-          hitFortressArea(m.x, m.y, m.damage * 1.35, m.shell === 'heavy', m.onFire);
+        if (e.alive && Math.hypot(m.x - e.x, m.y - e.y) < 24 + m.r) {
+          damageEnemy(e, Math.max(m.damage * 1.4, e.maxHp), (m.vx >= 0 ? 1 : -1) * 115, -140);
+          hitFortressArea(m.x, m.y, m.damage * 1.25, m.shell === 'heavy', m.onFire);
           if (m.shell === 'freeze') applyFreezeEffect(m.x, m.y);
           missiles.splice(i, 1); removed = true; break;
         }
@@ -5844,9 +5959,20 @@
   }
 
   /* =========================================================================
-     CACHED OFFSCREEN CARTOON SPRITE ATLAS (Angry Birds / Clash 2D Art · 60 FPS)
+     CACHED OFFSCREEN CARTOON SPRITE ATLAS (Timber & Stone Castle 2D Art · 60 FPS)
      ========================================================================= */
-  const ART_CACHE = { blocks: {}, tnt: null, hexPattern: null, missiles: {} };
+  const ART_CACHE = { blocks: {}, battlements: {}, tnt: null, hexPattern: null, missiles: {} };
+
+  const BIOME_CASTLE_THEMES = {
+    desert:   { stone: ['#e7d3ad', '#cfa974', '#a87d4b', '#6d4c28'], wood: ['#df892e', '#b95d16', '#74360a'], moss: null, snow: false, warm: 'rgba(255,244,214,0.36)' },
+    canyon:   { stone: ['#e0b896', '#c28860', '#965d3b', '#5e3520'], wood: ['#cf6f27', '#a64d14', '#682b08'], moss: null, snow: false, warm: 'rgba(255,232,204,0.34)' },
+    jungle:   { stone: ['#c8d3c2', '#95a790', '#697c68', '#3c4c3e'], wood: ['#c47d30', '#925418', '#562f0b'], moss: 'rgba(74, 175, 45, 0.72)', snow: false, warm: 'rgba(236,253,225,0.3)' },
+    glacier:  { stone: ['#dce9f5', '#a9c4dc', '#7191b0', '#3d5570'], wood: ['#b78a5d', '#8a5d34', '#52341b'], moss: null, snow: true, warm: 'rgba(240,249,255,0.44)' },
+    twilight: { stone: ['#c9cde2', '#949cbe', '#626b91', '#343b5c'], wood: ['#c4752b', '#934c15', '#582909'], moss: null, snow: false, warm: 'rgba(238,242,255,0.32)' },
+    volcano:  { stone: ['#968f96', '#6b646d', '#463f48', '#262128'], wood: ['#ad5622', '#7d3712', '#471c07'], moss: null, snow: false, warm: 'rgba(254,215,170,0.24)' },
+    cyber:    { stone: ['#b0c5dc', '#7793b3', '#496382', '#263850'], wood: ['#b8732d', '#864c17', '#4e290a'], moss: null, snow: false, warm: 'rgba(224,242,254,0.34)' },
+    nebula:   { stone: ['#c2bce0', '#8d84b5', '#5e5585', '#342e52'], wood: ['#bc722c', '#8c4b15', '#522809'], moss: null, snow: false, warm: 'rgba(245,208,254,0.3)' }
+  };
 
   function makeOffscreen(w, h) {
     const c = document.createElement('canvas');
@@ -5854,72 +5980,92 @@
     return c;
   }
 
-  function buildBlockSprite(mat, isKeep) {
+  function buildBlockSprite(mat, isKeep, biomeKey = 'desert') {
+    const theme = BIOME_CASTLE_THEMES[biomeKey] || BIOME_CASTLE_THEMES.desert;
     const pad = 4, bw = 72, bh = 88;
     const c = makeOffscreen(bw + pad * 2, bh + pad * 2);
     const g = c.getContext('2d');
     g.translate(pad, pad);
 
-    // Base block clip & comic outline shape
+    // Base block clip & chunky hand-painted comic art
     g.save();
     g.beginPath(); g.roundRect(0, 0, bw, bh, 7); g.clip();
 
     if (mat === 'wood') {
-      // Warm painted timber planks with wood grain, end-caps & iron nails
+      // Hand-painted Timber Support Block: rich plank grain, vertical beam end caps & iron corner brackets
       const wg = g.createLinearGradient(0, 0, 0, bh);
-      wg.addColorStop(0, '#d97706'); wg.addColorStop(0.45, '#b45309'); wg.addColorStop(1, '#78350f');
+      wg.addColorStop(0, theme.wood[0]); wg.addColorStop(0.5, theme.wood[1]); wg.addColorStop(1, theme.wood[2]);
       g.fillStyle = wg; g.fillRect(0, 0, bw, bh);
 
-      // Horizontal plank seams & subtle plank tone variation
+      // Horizontal timber planks + crisp wavy wood grain
       const plankH = bh / 4;
       for (let p = 0; p < 4; p++) {
         const py = p * plankH;
-        g.fillStyle = p % 2 === 0 ? 'rgba(254, 240, 138, 0.09)' : 'rgba(41, 15, 2, 0.14)';
+        g.fillStyle = p % 2 === 0 ? 'rgba(255, 245, 210, 0.11)' : 'rgba(32, 12, 2, 0.16)';
         g.fillRect(0, py, bw, plankH);
-        // Subtle wavy wood grain lines
-        g.strokeStyle = 'rgba(69, 26, 3, 0.28)'; g.lineWidth = 1.1;
+        g.strokeStyle = 'rgba(54, 21, 4, 0.34)'; g.lineWidth = 1.2;
         g.beginPath();
-        g.moveTo(4, py + plankH * 0.35);
-        g.bezierCurveTo(bw * 0.35, py + plankH * 0.22, bw * 0.65, py + plankH * 0.55, bw - 4, py + plankH * 0.36);
-        g.moveTo(4, py + plankH * 0.72);
-        g.bezierCurveTo(bw * 0.3, py + plankH * 0.85, bw * 0.72, py + plankH * 0.62, bw - 4, py + plankH * 0.76);
+        g.moveTo(8, py + plankH * 0.34);
+        g.bezierCurveTo(bw * 0.34, py + plankH * 0.18, bw * 0.66, py + plankH * 0.56, bw - 8, py + plankH * 0.36);
+        g.moveTo(8, py + plankH * 0.72);
+        g.bezierCurveTo(bw * 0.32, py + plankH * 0.88, bw * 0.7, py + plankH * 0.6, bw - 8, py + plankH * 0.76);
         g.stroke();
         if (p > 0) {
-          g.fillStyle = 'rgba(28, 12, 2, 0.55)'; g.fillRect(0, py - 1, bw, 2);
-          g.fillStyle = 'rgba(254, 215, 170, 0.28)'; g.fillRect(0, py + 1, bw, 1.2);
+          g.fillStyle = 'rgba(20, 8, 2, 0.65)'; g.fillRect(0, py - 1.1, bw, 2.2);
+          g.fillStyle = 'rgba(254, 226, 175, 0.32)'; g.fillRect(0, py + 1.1, bw, 1.3);
         }
       }
-      // Reinforced side end-caps
-      g.fillStyle = 'rgba(69, 26, 3, 0.32)';
-      g.fillRect(0, 0, 7, bh); g.fillRect(bw - 7, 0, 7, bh);
-      // Warm glossy top bevel & cool bottom shade
-      g.fillStyle = 'rgba(254, 243, 199, 0.38)'; g.fillRect(2, 1.5, bw - 4, 4.5);
-      g.fillStyle = 'rgba(28, 10, 2, 0.36)'; g.fillRect(0, bh - 7, bw, 7);
-      // Gleaming iron corner nails
-      const nails = [[5.5, 9], [bw - 5.5, 9], [5.5, 31], [bw - 5.5, 31], [5.5, 55], [bw - 5.5, 55], [5.5, 78], [bw - 5.5, 78]];
-      for (const [nx, ny] of nails) {
-        g.fillStyle = '#0f172a'; g.beginPath(); g.arc(nx + 0.6, ny + 0.8, 2.3, 0, Math.PI * 2); g.fill();
-        g.fillStyle = '#94a3b8'; g.beginPath(); g.arc(nx, ny, 2.1, 0, Math.PI * 2); g.fill();
-        g.fillStyle = '#f8fafc'; g.beginPath(); g.arc(nx - 0.6, ny - 0.6, 0.8, 0, Math.PI * 2); g.fill();
+
+      // Heavy vertical load-bearing side timber end-caps & top/bottom lintel beam strips
+      const postGrad = g.createLinearGradient(0, 0, 10, 0);
+      postGrad.addColorStop(0, theme.wood[0]); postGrad.addColorStop(1, theme.wood[2]);
+      g.fillStyle = postGrad;
+      g.fillRect(0, 0, 9, bh); g.fillRect(bw - 9, 0, 9, bh);
+      g.fillStyle = 'rgba(20, 8, 2, 0.55)';
+      g.fillRect(9, 0, 1.8, bh); g.fillRect(bw - 10.8, 0, 1.8, bh);
+      // Warm glossy top bevel & cool bottom shadow
+      g.fillStyle = 'rgba(255, 247, 214, 0.42)'; g.fillRect(2, 1.5, bw - 4, 4.5);
+      g.fillStyle = 'rgba(24, 9, 2, 0.42)'; g.fillRect(0, bh - 7, bw, 7);
+
+      // Dark Iron L-Corner Brackets with Gleaming Rivets!
+      const drawBracket = (bx, by, sx, sy) => {
+        g.save();
+        g.translate(bx, by);
+        g.scale(sx, sy);
+        g.fillStyle = '#334155'; g.strokeStyle = '#090f1d'; g.lineWidth = 1.8;
+        g.beginPath();
+        g.moveTo(0, 0); g.lineTo(18, 0); g.lineTo(18, 7.5); g.lineTo(7.5, 7.5); g.lineTo(7.5, 18); g.lineTo(0, 18);
+        g.closePath(); g.fill(); g.stroke();
+        g.fillStyle = 'rgba(226, 232, 240, 0.35)'; g.fillRect(1.5, 1.5, 14, 2);
+        for (const [rx, ry] of [[4.2, 4.2], [13.5, 3.8], [3.8, 13.5]]) {
+          g.fillStyle = '#090f1d'; g.beginPath(); g.arc(rx + 0.5, ry + 0.6, 1.9, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#cbd5e1'; g.beginPath(); g.arc(rx, ry, 1.6, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      };
+      drawBracket(0, 0, 1, 1);
+      drawBracket(bw, 0, -1, 1);
+      drawBracket(0, bh, 1, -1);
+      drawBracket(bw, bh, -1, -1);
+      if (theme.moss) {
+        g.fillStyle = theme.moss;
+        g.beginPath(); g.arc(14, 4, 4.5, 0, Math.PI * 2); g.arc(21, 3, 3.2, 0, Math.PI * 2); g.fill();
       }
     } else if (mat === 'iron') {
-      // Armored Boss Steel: brushed steel plates, diagonal metallic sheen, rivets & hazard stripes
+      // Armored Boss Steel: riveted steel fortress plating, diagonal sheen & gold-black trim
       const ig = g.createLinearGradient(0, 0, bw, bh);
       ig.addColorStop(0, '#94a3b8'); ig.addColorStop(0.35, '#64748b'); ig.addColorStop(0.72, '#334155'); ig.addColorStop(1, '#1e293b');
       g.fillStyle = ig; g.fillRect(0, 0, bw, bh);
 
-      // Diagonal brushed steel gleam
-      g.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      g.fillStyle = 'rgba(255, 255, 255, 0.15)';
       g.beginPath(); g.moveTo(8, 0); g.lineTo(30, 0); g.lineTo(0, 44); g.lineTo(0, 22); g.closePath(); g.fill();
       g.beginPath(); g.moveTo(42, 0); g.lineTo(54, 0); g.lineTo(8, bh); g.lineTo(0, bh); g.closePath(); g.fill();
 
-      // Recessed inner armor panel seam
-      g.strokeStyle = 'rgba(15, 23, 42, 0.45)'; g.lineWidth = 2;
+      g.strokeStyle = 'rgba(15, 23, 42, 0.5)'; g.lineWidth = 2.2;
       g.strokeRect(7, 13, bw - 14, bh - 26);
-      g.strokeStyle = 'rgba(226, 232, 240, 0.25)'; g.lineWidth = 1.2;
+      g.strokeStyle = 'rgba(226, 232, 240, 0.28)'; g.lineWidth = 1.2;
       g.strokeRect(8.5, 14.5, bw - 17, bh - 29);
 
-      // Top & bottom yellow-black hazard chevron trim bands
       for (const bandY of [0, bh - 10]) {
         g.save();
         g.beginPath(); g.rect(0, bandY, bw, 10); g.clip();
@@ -5931,85 +6077,134 @@
           g.closePath(); g.fill();
         }
         g.restore();
-        g.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        g.fillStyle = 'rgba(15, 23, 42, 0.6)';
         g.fillRect(0, bandY === 0 ? 10 : bh - 11, bw, 1.5);
       }
 
-      // Perimeter armor rivets with specular glints
       const rivets = [[11, 18], [bw - 11, 18], [11, bh / 2], [bw - 11, bh / 2], [11, bh - 18], [bw - 11, bh - 18]];
       for (const [rx, ry] of rivets) {
         g.fillStyle = '#0f172a'; g.beginPath(); g.arc(rx + 0.7, ry + 0.9, 2.7, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#cbd5e1'; g.beginPath(); g.arc(rx, ry, 2.4, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#ffffff'; g.beginPath(); g.arc(rx - 0.8, ry - 0.8, 0.9, 0, Math.PI * 2); g.fill();
       }
-      g.fillStyle = 'rgba(255, 255, 255, 0.25)'; g.fillRect(2, 1.5, bw - 4, 2.5);
-      g.fillStyle = 'rgba(2, 6, 23, 0.35)'; g.fillRect(0, bh - 4, bw, 4);
+      g.fillStyle = 'rgba(255, 255, 255, 0.26)'; g.fillRect(2, 1.5, bw - 4, 2.5);
+      g.fillStyle = 'rgba(2, 6, 23, 0.38)'; g.fillRect(0, bh - 4, bw, 4);
     } else {
-      // Chiseled Beveled Stone Masonry: warm top highlight, cool bottom shade, recessed mortar & subtle moss/grime
+      // Hand-Painted Beveled Castle Stone Masonry (biome-tinted!)
       const sg = g.createLinearGradient(0, 0, 0, bh);
-      sg.addColorStop(0, '#cbd5e1'); sg.addColorStop(0.28, '#94a3b8'); sg.addColorStop(0.75, '#64748b'); sg.addColorStop(1, '#334155');
+      sg.addColorStop(0, theme.stone[0]); sg.addColorStop(0.32, theme.stone[1]); sg.addColorStop(0.75, theme.stone[2]); sg.addColorStop(1, theme.stone[3]);
       g.fillStyle = sg; g.fillRect(0, 0, bw, bh);
 
-      // Staggered chiseled ashlar brick courses
       const rows = [
-        { y: 0, h: 29, splits: [36] },
-        { y: 29, h: 30, splits: [20, 54] },
-        { y: 59, h: 29, splits: [38] }
+        { y: 0, h: 29, splits: [35] },
+        { y: 29, h: 30, splits: [21, 53] },
+        { y: 59, h: 29, splits: [39] }
       ];
-      const tints = ['rgba(254,243,199,0.14)', 'rgba(15,23,42,0.1)', 'rgba(226,232,240,0.12)', 'rgba(30,41,59,0.12)'];
+      const tints = ['rgba(255,250,235,0.16)', 'rgba(15,23,42,0.11)', 'rgba(255,255,255,0.1)', 'rgba(15,23,42,0.14)'];
       let bIdx = 0;
       for (const row of rows) {
         const xs = [0, ...row.splits, bw];
         for (let k = 0; k < xs.length - 1; k++) {
           const bx = xs[k], w = xs[k + 1] - xs[k];
           g.fillStyle = tints[(bIdx++) % tints.length];
-          g.fillRect(bx + 1, row.y + 1, w - 2, row.h - 2);
-          // Warm chiseled top/left bevel highlight & cool bottom/right shade
-          g.fillStyle = 'rgba(255, 251, 235, 0.34)'; g.fillRect(bx + 2, row.y + 1.5, w - 4, 2.5);
-          g.fillStyle = 'rgba(15, 23, 42, 0.28)'; g.fillRect(bx + 1, row.y + row.h - 3, w - 2, 2.5);
+          g.fillRect(bx + 1.5, row.y + 1.5, w - 3, row.h - 3);
+          // Warm chiseled top/left bevel & cool recessed bottom/right edge
+          g.fillStyle = theme.warm; g.fillRect(bx + 2, row.y + 1.5, w - 4, 2.8);
+          g.fillStyle = 'rgba(15, 23, 42, 0.3)'; g.fillRect(bx + 1, row.y + row.h - 3.2, w - 2, 2.8);
         }
         if (row.y > 0) {
-          g.fillStyle = 'rgba(15, 23, 42, 0.55)'; g.fillRect(0, row.y - 1, bw, 2.2);
+          g.fillStyle = 'rgba(15, 23, 42, 0.62)'; g.fillRect(0, row.y - 1.2, bw, 2.4);
         }
         for (const sx of row.splits) {
-          g.fillStyle = 'rgba(15, 23, 42, 0.5)'; g.fillRect(sx - 1, row.y, 2, row.h);
+          g.fillStyle = 'rgba(15, 23, 42, 0.56)'; g.fillRect(sx - 1.1, row.y, 2.2, row.h);
         }
       }
-      // Subtle grime speckles & corner moss tufts
-      g.fillStyle = 'rgba(15, 23, 42, 0.14)';
-      for (const [gx, gy, gr] of [[12, 16, 2.2], [58, 12, 1.8], [30, 44, 2.4], [62, 74, 2], [16, 76, 1.9]]) {
+      // Subtle weathered stone pits
+      g.fillStyle = 'rgba(15, 23, 42, 0.16)';
+      for (const [gx, gy, gr] of [[12, 16, 2.2], [58, 13, 1.8], [30, 44, 2.4], [62, 74, 2], [16, 76, 1.9]]) {
         g.beginPath(); g.arc(gx, gy, gr, 0, Math.PI * 2); g.fill();
       }
-      g.fillStyle = 'rgba(101, 163, 13, 0.52)';
-      g.beginPath(); g.arc(6, 5, 5, 0, Math.PI * 2); g.arc(12, 4, 3.5, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(bw - 7, bh - 5, 4.5, 0, Math.PI * 2); g.arc(bw - 13, bh - 4, 3, 0, Math.PI * 2); g.fill();
-      // Overall block warm top highlight & cool bottom edge
-      g.fillStyle = 'rgba(255, 251, 235, 0.32)'; g.fillRect(2, 1.5, bw - 4, 3.5);
-      g.fillStyle = 'rgba(15, 23, 42, 0.34)'; g.fillRect(0, bh - 6, bw, 6);
+      // Biome-specific natural accent (moss in Jungle, frost cap in Glacier)
+      if (theme.moss) {
+        g.fillStyle = theme.moss;
+        g.beginPath(); g.arc(7, 5, 5.5, 0, Math.PI * 2); g.arc(14, 4, 3.8, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(bw - 8, bh - 5, 5, 0, Math.PI * 2); g.arc(bw - 15, bh - 4, 3.2, 0, Math.PI * 2); g.fill();
+      }
+      if (theme.snow) {
+        g.fillStyle = 'rgba(248, 252, 255, 0.85)';
+        g.beginPath(); g.roundRect(1, 0, bw - 2, 6, [5, 5, 4, 4]); g.fill();
+      }
+      g.fillStyle = theme.warm; g.fillRect(2, 1.5, bw - 4, 3.5);
+      g.fillStyle = 'rgba(15, 23, 42, 0.36)'; g.fillRect(0, bh - 6, bw, 6);
     }
 
-    // Keep gateway (arched wooden double-door with iron strap hinges)
+    // Castle Keep Arched Timber Double-Door with Iron Strap Hinges & Brass Rings
     if (isKeep) {
       const dg = g.createLinearGradient(12, 20, 60, bh);
-      dg.addColorStop(0, '#92400e'); dg.addColorStop(0.5, '#78350f'); dg.addColorStop(1, '#3b1504');
-      g.fillStyle = '#0f172a';
+      dg.addColorStop(0, '#a15318'); dg.addColorStop(0.5, '#7c380c'); dg.addColorStop(1, '#3b1504');
+      g.fillStyle = '#090f1d';
       g.beginPath(); g.roundRect(10, 18, bw - 20, bh - 16, [24, 24, 0, 0]); g.fill();
       g.fillStyle = dg;
       g.beginPath(); g.roundRect(13, 21, bw - 26, bh - 20, [21, 21, 0, 0]); g.fill();
-      g.strokeStyle = 'rgba(28, 10, 2, 0.65)'; g.lineWidth = 2;
+      g.strokeStyle = 'rgba(28, 10, 2, 0.7)'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(bw / 2, 21); g.lineTo(bw / 2, bh); g.stroke();
-      // Iron strap bands & brass door rings
       g.fillStyle = '#334155';
       g.fillRect(13, 42, bw - 26, 4.5); g.fillRect(13, 66, bw - 26, 4.5);
-      g.strokeStyle = '#fbbf24'; g.lineWidth = 2;
+      g.strokeStyle = '#fbbf24'; g.lineWidth = 2.1;
       g.beginPath(); g.arc(bw / 2 - 7, 56, 3.6, 0, Math.PI * 2); g.arc(bw / 2 + 7, 56, 3.6, 0, Math.PI * 2); g.stroke();
     }
     g.restore();
 
-    // Crisp dark comic outer border
-    g.strokeStyle = '#0f172a'; g.lineWidth = 3.2;
+    // Bold dark cartoon ink outline
+    g.strokeStyle = '#0f172a'; g.lineWidth = 3.4;
     g.beginPath(); g.roundRect(0, 0, bw, bh, 7); g.stroke();
     return c;
+  }
+
+  function buildBattlementSprite(mat, biomeKey = 'desert') {
+    const theme = BIOME_CASTLE_THEMES[biomeKey] || BIOME_CASTLE_THEMES.desert;
+    const bw = 76, bh = 22;
+    const c = makeOffscreen(bw, bh);
+    const g = c.getContext('2d');
+    // Draw 3 chunky beveled castle crenelation merlons
+    const merlons = [
+      { x: 3,  w: 20, h: 15 },
+      { x: 28, w: 20, h: 15 },
+      { x: 53, w: 20, h: 15 }
+    ];
+    for (const m of merlons) {
+      const grad = g.createLinearGradient(0, 3, 0, 3 + m.h);
+      if (mat === 'wood') {
+        grad.addColorStop(0, theme.wood[0]); grad.addColorStop(1, theme.wood[2]);
+      } else if (mat === 'iron') {
+        grad.addColorStop(0, '#94a3b8'); grad.addColorStop(1, '#334155');
+      } else {
+        grad.addColorStop(0, theme.stone[0]); grad.addColorStop(0.55, theme.stone[1]); grad.addColorStop(1, theme.stone[2]);
+      }
+      g.fillStyle = grad;
+      g.strokeStyle = '#0f172a';
+      g.lineWidth = 2.8;
+      g.beginPath(); g.roundRect(m.x, 4, m.w, m.h, [5, 5, 2, 2]); g.fill(); g.stroke();
+      g.fillStyle = theme.snow ? 'rgba(255,255,255,0.88)' : 'rgba(255,251,235,0.42)';
+      g.fillRect(m.x + 2.5, 5.5, m.w - 5, 3);
+    }
+    return c;
+  }
+
+  function getCastleBlockSprite(biomeKey, mat, isKeep) {
+    const bKey = BIOME_CASTLE_THEMES[biomeKey] ? biomeKey : 'desert';
+    const mKey = mat === 'iron' ? 'iron' : mat === 'wood' ? 'wood' : 'stone';
+    const key = `${bKey}_${mKey}_${isKeep ? 'K' : 'N'}`;
+    if (!ART_CACHE.blocks[key]) ART_CACHE.blocks[key] = buildBlockSprite(mKey, isKeep, bKey);
+    return ART_CACHE.blocks[key];
+  }
+
+  function getCastleBattlementSprite(biomeKey, mat) {
+    const bKey = BIOME_CASTLE_THEMES[biomeKey] ? biomeKey : 'desert';
+    const mKey = mat === 'iron' ? 'iron' : mat === 'wood' ? 'wood' : 'stone';
+    const key = `${bKey}_${mKey}`;
+    if (!ART_CACHE.battlements[key]) ART_CACHE.battlements[key] = buildBattlementSprite(mKey, bKey);
+    return ART_CACHE.battlements[key];
   }
 
   function buildTntSprite() {
@@ -6154,12 +6349,11 @@
 
   function initCartoonArtCache() {
     if (ART_CACHE.tnt) return;
-    ART_CACHE.blocks.stone = buildBlockSprite('stone', false);
-    ART_CACHE.blocks.stoneKeep = buildBlockSprite('stone', true);
-    ART_CACHE.blocks.wood = buildBlockSprite('wood', false);
-    ART_CACHE.blocks.woodKeep = buildBlockSprite('wood', true);
-    ART_CACHE.blocks.iron = buildBlockSprite('iron', false);
-    ART_CACHE.blocks.ironKeep = buildBlockSprite('iron', true);
+    getCastleBlockSprite('desert', 'stone', false);
+    getCastleBlockSprite('desert', 'stone', true);
+    getCastleBlockSprite('desert', 'wood', false);
+    getCastleBlockSprite('desert', 'iron', false);
+    getCastleBattlementSprite('desert', 'stone');
     ART_CACHE.tnt = buildTntSprite();
     ART_CACHE.hexPattern = buildHexShieldPattern();
     getRocketSprite({ isBoosted: false, onFire: false });
@@ -6169,37 +6363,35 @@
   }
 
   function drawBlockCracks(b, br) {
-    if (br > 0.7) return;
+    if (br >= 0.66) return;
     ctx.save();
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (br <= 0.7) {
-      // Stage 2 (35-70%): crisp hairline fractures with bright bevel highlight
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(b.x + 15, b.y + 7); ctx.lineTo(b.x + 27, b.y + 26); ctx.lineTo(b.x + 21, b.y + 44);
-      ctx.moveTo(b.x + 27, b.y + 26); ctx.lineTo(b.x + 41, b.y + 34);
-      ctx.stroke();
+    // Stage 1 (<66% HP): clear hairline fractures + light highlight bevel
+    ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(b.x + 15, b.y + 7); ctx.lineTo(b.x + 27, b.y + 26); ctx.lineTo(b.x + 21, b.y + 44);
+    ctx.moveTo(b.x + 27, b.y + 26); ctx.lineTo(b.x + 41, b.y + 34);
+    ctx.stroke();
 
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.1;
-      ctx.beginPath();
-      ctx.moveTo(b.x + 14, b.y + 6); ctx.lineTo(b.x + 26, b.y + 25); ctx.lineTo(b.x + 20, b.y + 43);
-      ctx.moveTo(b.x + 26, b.y + 25); ctx.lineTo(b.x + 40, b.y + 33);
-      ctx.stroke();
-    }
-    if (br < 0.35) {
-      // Stage 3 (<35%): deep jagged fractures + chipped corners + inner grime
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(b.x + 14, b.y + 6); ctx.lineTo(b.x + 26, b.y + 25); ctx.lineTo(b.x + 20, b.y + 43);
+    ctx.moveTo(b.x + 26, b.y + 25); ctx.lineTo(b.x + 40, b.y + 33);
+    ctx.stroke();
+
+    if (br < 0.33) {
+      // Stage 2 (<33% HP): deep jagged fractures + dark chipped corners + battle wear
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
       ctx.fillRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4);
-      ctx.strokeStyle = '#020617'; ctx.lineWidth = 3.2;
+      ctx.strokeStyle = '#020617'; ctx.lineWidth = 3.3;
       ctx.beginPath();
       ctx.moveTo(b.x + 56, b.y + 6); ctx.lineTo(b.x + 44, b.y + 30); ctx.lineTo(b.x + 52, b.y + 52); ctx.lineTo(b.x + 34, b.y + 78);
       ctx.moveTo(b.x + 20, b.y + 43); ctx.lineTo(b.x + 10, b.y + 66);
       ctx.moveTo(b.x + 44, b.y + 30); ctx.lineTo(b.x + 26, b.y + 25);
       ctx.stroke();
-      // Chipped top-right & bottom-left dark notches
       ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.moveTo(b.x + b.w - 11, b.y); ctx.lineTo(b.x + b.w, b.y); ctx.lineTo(b.x + b.w, b.y + 12); ctx.lineTo(b.x + b.w - 6, b.y + 7); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(b.x, b.y + b.h - 10); ctx.lineTo(b.x + 8, b.y + b.h); ctx.lineTo(b.x, b.y + b.h); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(b.x + b.w - 12, b.y); ctx.lineTo(b.x + b.w, b.y); ctx.lineTo(b.x + b.w, b.y + 13); ctx.lineTo(b.x + b.w - 6, b.y + 7); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(b.x, b.y + b.h - 11); ctx.lineTo(b.x + 9, b.y + b.h); ctx.lineTo(b.x, b.y + b.h); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
@@ -6530,7 +6722,7 @@
     const bestRec = save.bestShots && save.bestShots[getStageKey()];
     if (bestRec && Array.isArray(bestRec.pts) && bestRec.pts.length > 2) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(251,191,36,0.52)';
+      ctx.strokeStyle = 'rgba(251,191,36,0.48)';
       ctx.lineWidth = 2.6;
       ctx.setLineDash([4, 9]);
       ctx.beginPath();
@@ -6542,13 +6734,52 @@
       });
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = '800 10px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.strokeStyle = 'rgba(15,23,42,0.9)'; ctx.lineWidth = 3;
+      ctx.font = '900 11px system-ui, sans-serif';
       const bTxt = `BEST SHOT: +${bestRec.score} pts${bestRec.swarm > 1 ? ` · ×${bestRec.swarm}` : ''}`;
-      ctx.strokeText(bTxt, peakPt.x, Math.max(26, peakPt.y - 10));
+      const bw = Math.ceil(ctx.measureText(bTxt).width) + 20;
+      const bh = 22;
+      const boxHitsObstacleOrGate = (cx, cy) => {
+        const l0 = cx - bw / 2, r0 = cx + bw / 2, t0 = cy - bh / 2, b0 = cy + bh / 2;
+        if (t0 < 78 || l0 < 36 || r0 > WORLD_W - 36) return true;
+        for (const g of gates) {
+          const rx = Math.max(g.w * 0.5, 44) + 26;
+          const ry = g.h * 0.5 + 28;
+          if (r0 > g.x - rx && l0 < g.x + rx && b0 > g.y - ry && t0 < g.y + ry) return true;
+        }
+        for (const o of obstacles) {
+          if (o.alive && r0 > o.x - 16 && l0 < o.x + o.w + 16 && b0 > o.y - 16 && t0 < o.y + o.h + 16) return true;
+        }
+        for (const wf of windFans) {
+          if (r0 > wf.x - wf.w / 2 - 16 && l0 < wf.x + wf.w / 2 + 16 && b0 > wf.y - wf.h / 2 - 16 && t0 < wf.y + wf.h / 2 + 16) return true;
+        }
+        for (const ls of lasers) {
+          if (r0 > ls.x - 24 && l0 < ls.x + 24 && b0 > ls.y - 16 && t0 < ls.y + ls.h + 16) return true;
+        }
+        if (fort && fort.hp > 0 && r0 > fort.x - 20 && b0 > (fort.visualTopY || (GROUND_Y - fort.h)) - 86) return true;
+        return false;
+      };
+      // Try clean positions above trajectory arc peak; fallback safely below top-left HUD bar!
+      const candidates = [
+        [peakPt.x, peakPt.y - 30],
+        [peakPt.x, peakPt.y - 58],
+        [peakPt.x - 95, peakPt.y - 34],
+        [peakPt.x + 95, peakPt.y - 34],
+        [248, 92],
+        [360, 92],
+        [480, 92],
+        [248, 120]
+      ];
+      let bx = 248, by = 92;
+      for (const [cx, cy] of candidates) {
+        if (!boxHitsObstacleOrGate(cx, cy)) { bx = cx; by = cy; break; }
+      }
+      ctx.fillStyle = 'rgba(10, 24, 56, 0.88)';
+      ctx.strokeStyle = 'rgba(245, 190, 61, 0.85)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 999); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#fde047';
-      ctx.fillText(bTxt, peakPt.x, Math.max(26, peakPt.y - 10));
+      ctx.fillText(bTxt, bx, by + 0.5);
       ctx.restore();
     }
 
@@ -6629,23 +6860,117 @@
   }
 
   function drawObstacles() {
+    const theme = BIOME_CASTLE_THEMES[(currentLevel && currentLevel.biome) || 'desert'] || BIOME_CASTLE_THEMES.desert;
     for (const o of obstacles) {
       if (!o.alive) continue;
       ctx.save();
       const isSteel = o.type === 'steel';
-      const grad = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y);
-      if (o.hitFlash > 0.2) { grad.addColorStop(0, '#fff'); grad.addColorStop(1, '#fde047'); }
-      else if (isSteel) { grad.addColorStop(0, '#475569'); grad.addColorStop(0.5, '#94a3b8'); grad.addColorStop(1, '#334155'); }
-      else { grad.addColorStop(0, '#92400e'); grad.addColorStop(0.5, '#b45309'); grad.addColorStop(1, '#78350f'); }
-      ctx.fillStyle = grad; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 8); ctx.fill(); ctx.stroke();
+      const isGrounded = !o.moveY && (o.y + o.h >= GROUND_Y - 14);
+      const hpRatio = o.maxHp ? Math.max(0, o.hp / o.maxHp) : 1;
+
+      if (isGrounded) {
+        // Soft ground contact shadow & anchored plinth under grounded pillars/barriers
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
+        ctx.beginPath(); ctx.ellipse(o.x + o.w / 2, GROUND_Y + 2, o.w * 0.85, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Subtle glowing hover-thruster jets under floating/moving shield barriers
+        const pulse = 0.55 + 0.35 * Math.sin(time * 9 + o.x);
+        ctx.fillStyle = `rgba(56, 189, 248, ${(pulse * 0.55).toFixed(2)})`;
+        ctx.beginPath(); ctx.ellipse(o.x + o.w / 2, o.y + o.h + 5, o.w * 0.48, 5, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
       if (isSteel) {
-        ctx.fillStyle = 'rgba(251,191,36,0.8)';
-        ctx.fillRect(o.x + 4, o.y + 8, o.w - 8, 8); ctx.fillRect(o.x + 4, o.y + o.h - 16, o.w - 8, 8);
-      } else if (o.hp < o.maxHp) {
-        const r = Math.max(0, o.hp / o.maxHp);
-        ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillRect(o.x - 4, o.y - 12, o.w + 8, 7);
-        ctx.fillStyle = '#f59e0b'; ctx.fillRect(o.x - 3, o.y - 11, (o.w + 6) * r, 5);
+        // Riveted Steel Shield Barrier with bold cartoon outline, beveled steel sheen & hazard caps
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 8); ctx.clip();
+        const sg = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y);
+        if (o.hitFlash > 0.2) {
+          sg.addColorStop(0, '#ffffff'); sg.addColorStop(1, '#fde047');
+        } else {
+          sg.addColorStop(0, '#334155'); sg.addColorStop(0.28, '#94a3b8'); sg.addColorStop(0.65, '#475569'); sg.addColorStop(1, '#1e293b');
+        }
+        ctx.fillStyle = sg; ctx.fillRect(o.x, o.y, o.w, o.h);
+        // Diagonal metallic specular gleam
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.fillRect(o.x + 4, o.y + 4, 6, o.h - 8);
+        // Top & bottom yellow-black hazard chevron bands
+        for (const hy of [o.y + 5, o.y + o.h - 17]) {
+          ctx.fillStyle = '#facc15'; ctx.fillRect(o.x, hy, o.w, 11);
+          ctx.fillStyle = '#18181b';
+          for (let sx = o.x - 10; sx < o.x + o.w + 12; sx += 11) {
+            ctx.beginPath();
+            ctx.moveTo(sx, hy + 11); ctx.lineTo(sx + 5, hy); ctx.lineTo(sx + 9.5, hy); ctx.lineTo(sx + 4.5, hy + 11);
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(o.x, hy - 1, o.w, 1.5); ctx.fillRect(o.x, hy + 11, o.w, 1.5);
+        }
+        // Rivets along steel shield center plate
+        for (let ry = o.y + 28; ry <= o.y + o.h - 26; ry += 26) {
+          for (const rx of [o.x + 7, o.x + o.w - 7]) {
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(rx + 0.6, ry + 0.7, 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(rx, ry, 2.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 8); ctx.stroke();
+        if (isGrounded) {
+          ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.roundRect(o.x - 6, GROUND_Y - 13, o.w + 12, 13, [4, 4, 2, 2]); ctx.fill(); ctx.stroke();
+        }
+      } else {
+        // Chunky Hand-Painted Timber & Stone Castle Pillar with iron bands & stone cap!
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 7); ctx.clip();
+        const pg = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y);
+        if (o.hitFlash > 0.2) {
+          pg.addColorStop(0, '#ffffff'); pg.addColorStop(1, '#fde047');
+        } else {
+          pg.addColorStop(0, theme.wood[0]); pg.addColorStop(0.42, theme.wood[1]); pg.addColorStop(1, theme.wood[2]);
+        }
+        ctx.fillStyle = pg; ctx.fillRect(o.x, o.y, o.w, o.h);
+        // Vertical timber plank seams & highlight
+        ctx.fillStyle = 'rgba(255, 245, 210, 0.24)'; ctx.fillRect(o.x + 3, o.y + 3, 5, o.h - 6);
+        ctx.strokeStyle = 'rgba(38, 14, 2, 0.45)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(o.x + o.w * 0.5, o.y); ctx.lineTo(o.x + o.w * 0.5, o.y + o.h); ctx.stroke();
+        // Horizontal iron reinforcement straps with rivets
+        for (let sy = o.y + 22; sy < o.y + o.h - 18; sy += 46) {
+          ctx.fillStyle = '#334155'; ctx.fillRect(o.x, sy, o.w, 8);
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.35)'; ctx.fillRect(o.x, sy + 1, o.w, 2);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(o.x, sy - 1, o.w, 1.5); ctx.fillRect(o.x, sy + 8, o.w, 1.5);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath(); ctx.arc(o.x + 7, sy + 4, 1.8, 0, Math.PI * 2); ctx.arc(o.x + o.w - 7, sy + 4, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+        // Progressive cracks on damaged pillar (<66% & <33%)
+        if (hpRatio < 0.66) {
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = hpRatio < 0.33 ? 2.8 : 2;
+          ctx.beginPath();
+          ctx.moveTo(o.x + 4, o.y + o.h * 0.35); ctx.lineTo(o.x + o.w * 0.6, o.y + o.h * 0.48); ctx.lineTo(o.x + o.w - 4, o.y + o.h * 0.42);
+          if (hpRatio < 0.33) {
+            ctx.moveTo(o.x + o.w * 0.6, o.y + o.h * 0.48); ctx.lineTo(o.x + o.w * 0.25, o.y + o.h * 0.72);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 7); ctx.stroke();
+
+        // Beveled stone top capital cap
+        ctx.fillStyle = theme.stone[1]; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.roundRect(o.x - 4, o.y - 3, o.w + 8, 12, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = theme.warm; ctx.fillRect(o.x - 1, o.y - 1, o.w + 2, 3);
+        if (isGrounded) {
+          // Grounded beveled stone pedestal base
+          ctx.fillStyle = theme.stone[2];
+          ctx.beginPath(); ctx.roundRect(o.x - 6, GROUND_Y - 14, o.w + 12, 14, [4, 4, 2, 2]); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = theme.warm; ctx.fillRect(o.x - 3, GROUND_Y - 12, o.w + 6, 2.5);
+        }
+        if (o.hp < o.maxHp) {
+          ctx.fillStyle = 'rgba(9,22,54,0.88)'; ctx.strokeStyle = '#f5be3d'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.roundRect(o.x - 5, o.y - 16, o.w + 10, 8, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hpRatio > 0.5 ? '#22c55e' : hpRatio > 0.25 ? '#fbbf24' : '#ef4444';
+          ctx.beginPath(); ctx.roundRect(o.x - 3.5, o.y - 14.5, Math.max(2, (o.w + 7) * hpRatio), 5, 3); ctx.fill();
+        }
       }
       ctx.restore();
     }
@@ -6658,105 +6983,89 @@
       const isHazard = g.mode === 'div' || g.mode === 'sub';
       const isFireGate = g.mode === 'fire';
       const isMoltenGold = !isHazard && !isFireGate && (g.val >= 10 || g.color === '#fbbf24' || g.color === '#f59e0b');
-      const isElectricCyan = !isHazard && !isFireGate && !isMoltenGold;
-      const auraColor = isMoltenGold ? '#fbbf24' : (isElectricCyan ? '#22d3ee' : g.color);
-      const auraInner = isMoltenGold ? '#fef08a' : (isElectricCyan ? '#67e8f9' : g.color);
+      const isGreenGate = !isHazard && !isFireGate && !isMoltenGold && (g.mode === 'add' || g.color === '#22c55e');
+      const isPurpleGate = !isHazard && !isFireGate && !isMoltenGold && !isGreenGate && g.color === '#a855f7';
+
+      // Cohesive Neon-Arcade Ring Palette: Green / Electric Cyan / Molten Gold / Fire / Purple / Crimson Hazard
+      const pal = isHazard
+        ? { outer: '#ef4444', mid: '#f87171', core: '#fecaca', txt1: '#ffffff', txt2: '#fca5a5', stroke: '#450a0a' }
+        : isMoltenGold
+        ? { outer: '#f97316', mid: '#fbbf24', core: '#fef9c3', txt1: '#fffbeb', txt2: '#fde047', stroke: '#451a03' }
+        : isFireGate
+        ? { outer: '#ea580c', mid: '#fb923c', core: '#fef08a', txt1: '#fff7ed', txt2: '#fdba74', stroke: '#431407' }
+        : isGreenGate
+        ? { outer: '#16a34a', mid: '#4ade80', core: '#dcfce7', txt1: '#ffffff', txt2: '#86efac', stroke: '#052e16' }
+        : isPurpleGate
+        ? { outer: '#9333ea', mid: '#c084fc', core: '#f5d0fe', txt1: '#ffffff', txt2: '#e9d5ff', stroke: '#3b0764' }
+        : { outer: '#0284c7', mid: '#22d3ee', core: '#e0f2fe', txt1: '#ffffff', txt2: '#67e8f9', stroke: '#082f49' };
+
       const pulseWave = 0.5 + 0.5 * Math.sin(time * (isMoltenGold ? 5.2 : 4.2) + g.x * 0.03);
-      const sc = 1 + g.pulse * 0.28 + (g.aimHighlighted ? 0.09 : 0);
+      const sc = 1 + g.pulse * 0.25 + (g.aimHighlighted ? 0.08 : 0);
       ctx.translate(g.x, g.y); ctx.scale(sc, sc);
-      if (spent) ctx.globalAlpha = 0.4;
+      if (spent) ctx.globalAlpha = 0.36;
 
-      // Vivid Electric Cyan (×3 / +) & Molten Gold (×10) Multi-Ring Outer Glow
-      const outerRx = g.w * (isMoltenGold ? 3.2 : (isElectricCyan ? 2.85 : 2.35)) * (1 + pulseWave * 0.07);
-      const outerRy = g.h * (isMoltenGold ? 0.96 : (isElectricCyan ? 0.9 : 0.82)) * (1 + pulseWave * 0.05);
-      const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, outerRy);
-      glow.addColorStop(0, auraInner + (g.aimHighlighted ? 'f2' : 'd8'));
-      glow.addColorStop(0.38, auraColor + (isMoltenGold ? '88' : '6e'));
-      glow.addColorStop(0.72, (isMoltenGold ? '#f97316' : auraColor) + '2c');
-      glow.addColorStop(1, auraColor + '00');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.ellipse(0, 0, outerRx, outerRy, 0, 0, Math.PI * 2); ctx.fill();
+      // Glowing Oval Energy Ring geometry (matches portal hitbox cleanly!)
+      const rx = Math.max(26, g.w * 0.96);
+      const ry = Math.max(46, g.h * 0.5);
 
-      // Pulsing Energy Aura Rim around Portal (electric cyan / molten gold flare ring)
-      if (!isHazard && !spent) {
-        ctx.save();
-        ctx.strokeStyle = isMoltenGold
-          ? `rgba(254, 240, 138, ${(0.58 + pulseWave * 0.34).toFixed(2)})`
-          : (isFireGate ? `rgba(251, 146, 60, ${(0.55 + pulseWave * 0.32).toFixed(2)})`
-            : `rgba(103, 232, 249, ${(0.56 + pulseWave * 0.32).toFixed(2)})`);
-        ctx.lineWidth = isMoltenGold ? 4.2 : 3.4;
-        ctx.beginPath();
-        ctx.roundRect(-g.w / 2 - 9, -g.h / 2 - 6, g.w + 18, g.h + 12, 20);
-        ctx.stroke();
-        ctx.strokeStyle = isMoltenGold
-          ? `rgba(249, 115, 22, ${(0.34 + pulseWave * 0.24).toFixed(2)})`
-          : `rgba(34, 211, 238, ${(0.32 + pulseWave * 0.22).toFixed(2)})`;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(-g.w / 2 - 14, -g.h / 2 - 10, g.w + 28, g.h + 20, 24);
-        ctx.stroke();
-        ctx.restore();
-      }
+      // 1. Soft Radiant Outer Bloom Halo
+      const bloomR = ry * (isMoltenGold ? 1.55 : 1.42) * (1 + pulseWave * 0.06);
+      const bloom = ctx.createRadialGradient(0, 0, ry * 0.32, 0, 0, bloomR);
+      bloom.addColorStop(0, pal.mid + (g.aimHighlighted ? '42' : '24'));
+      bloom.addColorStop(0.52, pal.outer + (isMoltenGold ? '68' : '56'));
+      bloom.addColorStop(0.82, pal.outer + '22');
+      bloom.addColorStop(1, pal.outer + '00');
+      ctx.fillStyle = bloom;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx * 2.05, bloomR, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Chunky beveled metallic arch frame + dark comic outline
-      const fw = g.w + 8, fh = g.h + 4;
-      const frameGrad = ctx.createLinearGradient(-fw / 2, 0, fw / 2, 0);
-      frameGrad.addColorStop(0, isHazard ? '#7f1d1d' : (isMoltenGold ? '#b45309' : '#1e3a8a'));
-      frameGrad.addColorStop(0.35, isHazard ? '#b91c1c' : (isMoltenGold ? '#fde047' : '#38bdf8'));
-      frameGrad.addColorStop(0.8, isHazard ? '#450a0a' : (isMoltenGold ? '#92400e' : '#0f172a'));
-      frameGrad.addColorStop(1, '#090f1d');
-      ctx.fillStyle = frameGrad; ctx.strokeStyle = '#090f1d'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(-fw / 2, -fh / 2, fw, fh, 16); ctx.fill(); ctx.stroke();
+      // 2. Translucent Shimmering Portal Aperture Interior (open center so rockets visibly pass through!)
+      const fillG = ctx.createRadialGradient(0, 0, 4, 0, 0, ry);
+      fillG.addColorStop(0, isHazard ? 'rgba(69,10,10,0.34)' : 'rgba(7,17,40,0.22)');
+      fillG.addColorStop(0.75, pal.outer + '3a');
+      fillG.addColorStop(1, pal.mid + '72');
+      ctx.fillStyle = fillG;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Translucent shimmering plasma interior
+      // 3. Outer Swirling Energy Ring Wisps (animated rotating plasma arcs!)
       ctx.save();
-      ctx.beginPath(); ctx.roundRect(-g.w / 2 + 1, -g.h / 2 + 2, g.w - 2, g.h - 4, 12); ctx.clip();
-      const pg = ctx.createLinearGradient(0, -g.h / 2, 0, g.h / 2);
-      pg.addColorStop(0, auraColor + 'dd'); pg.addColorStop(0.5, auraInner + '88'); pg.addColorStop(1, auraColor + 'dd');
-      ctx.fillStyle = pg; ctx.fillRect(-g.w / 2, -g.h / 2, g.w, g.h);
-      // Rising shimmering plasma scan bands
-      ctx.fillStyle = 'rgba(255,255,255,0.42)';
-      const off = (time * 86) % 22;
-      for (let sy = -g.h / 2 + off; sy < g.h / 2; sy += 22) ctx.fillRect(-g.w / 2, sy, g.w, 4.5);
-      // Animated vertical plasma arc core
-      ctx.strokeStyle = 'rgba(255,255,255,0.68)'; ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      for (let py = -g.h / 2; py <= g.h / 2; py += 12) {
-        const px = Math.sin(time * 7.5 + py * 0.11) * (g.w * 0.24);
-        if (py === -g.h / 2) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      ctx.lineCap = 'round';
+      const spin = time * (isMoltenGold ? 2.6 : 2.1) + g.x * 0.01;
+      for (let w = 0; w < 3; w++) {
+        const a0 = spin + (w * Math.PI * 2) / 3;
+        const a1 = a0 + 1.25;
+        ctx.strokeStyle = w === 0 ? pal.core : pal.mid;
+        ctx.globalAlpha = (spent ? 0.35 : 0.72) * (0.75 + 0.25 * pulseWave);
+        ctx.lineWidth = w === 0 ? 4.5 : 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx + 5 + w * 2, ry + 5 + w * 2, 0, a0, a1);
+        ctx.stroke();
       }
-      ctx.stroke();
       ctx.restore();
 
-      // Crisp inner energy rim
-      ctx.strokeStyle = g.aimHighlighted ? '#ffffff' : auraInner; ctx.lineWidth = g.aimHighlighted ? 3.5 : 2.6;
-      ctx.beginPath(); ctx.roundRect(-g.w / 2 + 1, -g.h / 2 + 2, g.w - 2, g.h - 4, 12); ctx.stroke();
+      // 4. Crisp Multi-Layer Glowing Energy Ring Rim (dark comic rim -> vibrant outer -> white-hot plasma core!)
+      ctx.strokeStyle = 'rgba(5, 12, 31, 0.72)';
+      ctx.lineWidth = 11.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
 
-      // Chunky riveted metallic top & bottom emitter caps
-      for (const cy of [-g.h / 2 - 9, g.h / 2 - 6]) {
-        const capG = ctx.createLinearGradient(-g.w / 2 - 8, cy, g.w / 2 + 8, cy + 15);
-        capG.addColorStop(0, isHazard ? '#991b1b' : (isMoltenGold ? '#d97706' : '#1d4ed8'));
-        capG.addColorStop(0.45, isHazard ? '#450a0a' : (isMoltenGold ? '#78350f' : '#172554'));
-        capG.addColorStop(1, '#090f1d');
-        ctx.fillStyle = capG; ctx.strokeStyle = '#090f1d'; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.roundRect(-g.w / 2 - 8, cy, g.w + 16, 15, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.fillRect(-g.w / 2 - 4, cy + 2, g.w + 8, 2.5);
-        // Side rivets & glowing center crystal LED
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(-g.w / 2 - 2, cy + 7.5, 1.8, 0, Math.PI * 2); ctx.arc(g.w / 2 + 2, cy + 7.5, 1.8, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = auraInner;
-        ctx.beginPath(); ctx.arc(0, cy + 7.5, 4.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(-1, cy + 6.5, 1.5, 0, Math.PI * 2); ctx.fill();
-      }
+      ctx.strokeStyle = pal.outer;
+      ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
 
-      // Animated spark glints orbiting portal frame (extra bright for ×3 & ×10)
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.strokeStyle = g.aimHighlighted ? '#ffffff' : pal.core;
+      ctx.lineWidth = g.aimHighlighted ? 3.2 : 2.3;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // 5. Orbiting Energy Sparkle Motes along Ring Perimeter
       const sparkCount = isMoltenGold ? 4 : 3;
       for (let sp = 0; sp < sparkCount; sp++) {
-        const sa = time * (isMoltenGold ? 4.0 : 3.2) + (sp * Math.PI * 2) / sparkCount + g.x * 0.02;
-        const sx = Math.cos(sa) * (g.w * 0.85), sy = Math.sin(sa) * (g.h * 0.42);
-        const ss = (isMoltenGold ? 3.8 : 3.1) + Math.sin(time * 9 + sp) * 1.4;
-        ctx.fillStyle = isMoltenGold ? '#fef9c3' : (isElectricCyan ? '#e0f2fe' : '#fde68a');
+        const sa = time * (isMoltenGold ? 3.6 : 2.9) + (sp * Math.PI * 2) / sparkCount + g.x * 0.02;
+        const sx = Math.cos(sa) * (rx + 4), sy = Math.sin(sa) * (ry + 4);
+        const ss = (isMoltenGold ? 4.2 : 3.2) + Math.sin(time * 9 + sp) * 1.2;
+        ctx.fillStyle = pal.core;
         ctx.beginPath();
         ctx.moveTo(sx, sy - ss); ctx.lineTo(sx + ss * 0.35, sy - ss * 0.35);
         ctx.lineTo(sx + ss, sy); ctx.lineTo(sx + ss * 0.35, sy + ss * 0.35);
@@ -6765,43 +7074,38 @@
         ctx.closePath(); ctx.fill();
       }
 
-      // Glossy Electric Twilight sapphire-gold comic-beveled multiplier badge
-      const badgeG = ctx.createLinearGradient(0, -24, 0, 24);
-      badgeG.addColorStop(0, isHazard ? '#450a0a' : (isMoltenGold ? '#451a03' : '#132b5e'));
-      badgeG.addColorStop(1, '#071128');
-      ctx.fillStyle = badgeG;
-      ctx.strokeStyle = '#050c1f'; ctx.lineWidth = 5.5;
-      ctx.beginPath(); ctx.roundRect(-41, -24, 82, 48, 14); ctx.stroke();
-      ctx.strokeStyle = g.aimHighlighted ? '#ffffff' : auraInner; ctx.lineWidth = 3.2;
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.beginPath(); ctx.roundRect(-36, -20, 72, 16, [9, 9, 4, 4]); ctx.fill();
-
-      // Bold 3D outlined comic numerals (with vector flame icon for fire gates — zero OS emojis!)
+      // 6. Crisp High-Contrast Centered Multiplier Text (glossy arcade 3D outline — zero boxy clutter!)
       const cleanLabel = String(g.label || '').replace(/🔥/g, '');
-      ctx.font = '900 25px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 4.5; ctx.strokeStyle = '#020617';
+      const fontSz = cleanLabel.length >= 3 ? 25 : 27;
+      ctx.font = `900 ${fontSz}px system-ui, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+
       if (isFireGate) {
-        // Vector flame badge left of ×2
+        // Crisp vector flame emblem directly above ×2 inside ring
         ctx.save();
-        ctx.translate(-22, 0);
-        ctx.fillStyle = '#f97316';
+        ctx.translate(0, -21);
+        ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#090f1d'; ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(0, -10); ctx.quadraticCurveTo(8, -2, 6, 6); ctx.quadraticCurveTo(0, 12, -6, 6); ctx.quadraticCurveTo(-8, -1, 0, -10);
-        ctx.fill();
+        ctx.moveTo(0, -10); ctx.quadraticCurveTo(8, -2, 6, 6); ctx.quadraticCurveTo(0, 11, -6, 6); ctx.quadraticCurveTo(-8, -1, 0, -10);
+        ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fef08a';
         ctx.beginPath();
-        ctx.moveTo(0, -4); ctx.quadraticCurveTo(4, 1, 2.8, 5.5); ctx.quadraticCurveTo(0, 8, -2.8, 5.5); ctx.quadraticCurveTo(-4, 1, 0, -4);
+        ctx.moveTo(0, -4); ctx.quadraticCurveTo(4, 1, 2.8, 5.2); ctx.quadraticCurveTo(0, 7.5, -2.8, 5.2); ctx.quadraticCurveTo(-4, 1, 0, -4);
         ctx.fill();
         ctx.restore();
-        ctx.strokeText(cleanLabel, 11, 2.5);
-        ctx.fillStyle = '#fdba74';
-        ctx.fillText(cleanLabel, 11, 0.5);
-      } else {
-        ctx.strokeText(cleanLabel, 0, 2.5);
-        ctx.fillStyle = isHazard ? '#fca5a5' : (isMoltenGold ? '#fef08a' : '#7dd3fc');
-        ctx.fillText(cleanLabel, 0, 0.5);
       }
+
+      const txtY = isFireGate ? 8 : 1;
+      const txtGrad = ctx.createLinearGradient(0, txtY - 14, 0, txtY + 14);
+      txtGrad.addColorStop(0, pal.txt1);
+      txtGrad.addColorStop(1, pal.txt2);
+      ctx.lineWidth = 7.5; ctx.strokeStyle = '#050c1f';
+      ctx.strokeText(cleanLabel, 0, txtY + 2);
+      ctx.lineWidth = 4.2; ctx.strokeStyle = pal.stroke;
+      ctx.strokeText(cleanLabel, 0, txtY);
+      ctx.fillStyle = txtGrad;
+      ctx.fillText(cleanLabel, 0, txtY);
       ctx.restore();
     }
   }
@@ -6978,32 +7282,51 @@
   function drawFortress() {
     if (!fort) return;
     if (!ART_CACHE.tnt) initCartoonArtCache();
-    const f = fort, fx = f.x, topY = GROUND_Y - f.h, hpRatio = Math.max(0, f.hp / f.maxHp);
+    const f = fort, fx = f.x;
+    const dynTopY = (f.visualTopY != null) ? f.visualTopY : (GROUND_Y - f.h);
+    const hpRatio = Math.max(0, f.hp / f.maxHp);
+    const biomeKey = (currentLevel && currentLevel.biome) || 'desert';
     ctx.save();
-    // Dual-layer soft ambient ground contact shadow beneath fortress base
-    const sh = ctx.createRadialGradient(fx + f.w / 2, GROUND_Y + 4, 34, fx + f.w / 2, GROUND_Y + 4, f.w * 0.72);
-    sh.addColorStop(0, 'rgba(0,0,0,0.62)'); sh.addColorStop(0.62, 'rgba(0,0,0,0.28)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(fx + f.w / 2, GROUND_Y + 4, f.w * 0.72, 16, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(2, 6, 23, 0.56)';
-    ctx.beginPath(); ctx.ellipse(fx + f.w / 2, GROUND_Y + 1, f.w * 0.54, 6.5, 0, 0, Math.PI * 2); ctx.fill();
 
-    if (f.hp > 0) {
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(fx + f.w - 28, topY); ctx.lineTo(fx + f.w - 28, topY - 78); ctx.stroke();
-      ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(fx + f.w - 28, topY - 80, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      const wave = Math.sin(time * 5.5) * 7;
-      const fg = ctx.createLinearGradient(fx + f.w - 26, topY - 76, fx + f.w + 32, topY - 42);
-      if (currentLevel.boss) { fg.addColorStop(0, '#c084fc'); fg.addColorStop(1, '#6b21a8'); }
-      else { fg.addColorStop(0, '#ef4444'); fg.addColorStop(1, '#991b1b'); }
-      ctx.fillStyle = fg; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(fx + f.w - 26, topY - 76);
-      ctx.quadraticCurveTo(fx + f.w, topY - 72 + wave, fx + f.w + 32, topY - 64);
-      ctx.lineTo(fx + f.w + 20, topY - 54); ctx.lineTo(fx + f.w + 34, topY - 42);
-      ctx.quadraticCurveTo(fx + f.w, topY - 44 + wave, fx + f.w - 26, topY - 44); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Dual-layer soft ambient ground contact shadow beneath fortress base
+    const sh = ctx.createRadialGradient(fx + f.w / 2, GROUND_Y + 4, 34, fx + f.w / 2, GROUND_Y + 4, f.w * 0.74);
+    sh.addColorStop(0, 'rgba(0,0,0,0.62)'); sh.addColorStop(0.62, 'rgba(0,0,0,0.28)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(fx + f.w / 2, GROUND_Y + 4, f.w * 0.74, 16, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.56)';
+    ctx.beginPath(); ctx.ellipse(fx + f.w / 2, GROUND_Y + 1, f.w * 0.55, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Find highest surviving block in each column so top-tier castle crenelations & flag anchor dynamically!
+    const topColBlk = [null, null, null];
+    for (const b of f.blocks) {
+      if (!b.alive) continue;
+      if (!topColBlk[b.col] || b.y < topColBlk[b.col].y) topColBlk[b.col] = b;
     }
 
-    // Cached Textured Destructible Blocks + Glowing Windows + 3-Stage Progressive Cracks
+    // Dynamically anchored Red/Boss Pennant Flag (mounted cleanly to top surviving battlement — NEVER floats!)
+    if (f.hp > 0) {
+      const flX = (f.flagX != null) ? f.flagX : (fx + f.w - 30);
+      const flY = (f.flagY != null) ? f.flagY : dynTopY;
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(flX, flY - 4); ctx.lineTo(flX, flY - 72); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(flX, flY - 4); ctx.lineTo(flX, flY - 72); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(flX, flY - 74, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const wave = Math.sin(time * 5.5) * 6;
+      const fg = ctx.createLinearGradient(flX + 2, flY - 70, flX + 54, flY - 38);
+      if (currentLevel.boss) { fg.addColorStop(0, '#c084fc'); fg.addColorStop(1, '#6b21a8'); }
+      else { fg.addColorStop(0, '#ef4444'); fg.addColorStop(1, '#991b1b'); }
+      ctx.fillStyle = fg; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(flX + 2, flY - 70);
+      ctx.quadraticCurveTo(flX + 26, flY - 67 + wave, flX + 54, flY - 58);
+      ctx.lineTo(flX + 43, flY - 50);
+      ctx.lineTo(flX + 56, flY - 40);
+      ctx.quadraticCurveTo(flX + 26, flY - 42 + wave, flX + 2, flY - 42);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Cached Biome-Tinted Timber & Stone Castle Blocks + Crenelations + Window Cutouts + Progressive Cracks
     for (const b of f.blocks) {
       if (!b.alive) continue;
       const br = Math.max(0, b.hp / b.maxHp);
@@ -7011,39 +7334,48 @@
       if (b.rot || b.squash) {
         ctx.translate(b.x + b.w / 2, b.y + b.h);
         if (b.rot) ctx.rotate(b.rot);
-        if (b.squash) ctx.scale(1 + b.squash * 0.45, 1 - b.squash * 0.45);
+        if (b.squash) ctx.scale(1 + b.squash * 0.38, 1 - b.squash * 0.38);
         ctx.translate(-(b.x + b.w / 2), -(b.y + b.h));
       }
-      const key = (b.mat === 'iron' ? 'iron' : b.mat === 'wood' ? 'wood' : 'stone') + (b.isKeep ? 'Keep' : '');
-      const spr = ART_CACHE.blocks[key];
+      const spr = getCastleBlockSprite(biomeKey, b.mat, b.isKeep);
       if (spr) {
         ctx.drawImage(spr, b.x - 4, b.y - 4);
       }
-      if (!b.isKeep) {
-        // Arched embrasure window with warm flickering torchlight inside
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.roundRect(b.x + 22, b.y + 23, 28, 35, [14, 14, 3, 3]); ctx.fill();
-        const flick = 0.54 + Math.sin(time * 9 + b.x) * 0.16;
-        ctx.fillStyle = `rgba(251,146,60,${flick.toFixed(2)})`;
-        ctx.beginPath(); ctx.roundRect(b.x + 26, b.y + 29, 20, 25, [9, 9, 2, 2]); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,251,235,0.22)'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(b.x + 21, b.y + 59.5); ctx.lineTo(b.x + 51, b.y + 59.5); ctx.stroke();
+      // Draw chunky castle crenelation merlons along top of highest surviving block in each column!
+      if (topColBlk[b.col] === b) {
+        const battSpr = getCastleBattlementSprite(biomeKey, b.mat);
+        if (battSpr) ctx.drawImage(battSpr, b.x - 2, b.y - 16);
       }
-      // 3-Stage Progressive Damage Cracks (>70% intact, 35-70% hairline, <35% deep fractures & chipped corners)
+      if (!b.isKeep) {
+        // Arched medieval castle window cutout (deep shaded embrasure + chiseled sill — frames window guards!)
+        ctx.fillStyle = '#090f1d';
+        ctx.beginPath(); ctx.roundRect(b.x + 17, b.y + 18, 38, 44, [18, 18, 4, 4]); ctx.fill();
+        const winGrad = ctx.createLinearGradient(0, b.y + 20, 0, b.y + 60);
+        winGrad.addColorStop(0, '#1e293b');
+        winGrad.addColorStop(0.55, '#33251b');
+        winGrad.addColorStop(1, 'rgba(251, 146, 60, 0.42)');
+        ctx.fillStyle = winGrad;
+        ctx.beginPath(); ctx.roundRect(b.x + 20, b.y + 21, 32, 38, [15, 15, 3, 3]); ctx.fill();
+        // Chiseled stone/timber window sill lip
+        ctx.fillStyle = b.mat === 'wood' ? '#78350f' : '#94a3b8';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(b.x + 14, b.y + 57, 44, 7, 3); ctx.fill(); ctx.stroke();
+      }
+      // 2-Stage Progressive Damage Cracks (<66% & <33% HP)
       drawBlockCracks(b, br);
       if (b.hitFlash > 0.18) {
-        ctx.fillStyle = `rgba(254, 249, 195, ${(b.hitFlash * 0.55).toFixed(2)})`;
+        ctx.fillStyle = `rgba(254, 249, 195, ${(b.hitFlash * 0.52).toFixed(2)})`;
         ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 7); ctx.fill();
       }
       ctx.restore();
     }
 
     if (hpRatio > 0 && hpRatio < 0.45) {
-      ctx.fillStyle = 'rgba(30,41,59,0.34)';
-      ctx.beginPath(); ctx.arc(fx + f.w * 0.45 + Math.sin(time * 2) * 8, topY - 12 - (time * 20) % 40, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(30,41,59,0.32)';
+      ctx.beginPath(); ctx.arc(fx + f.w * 0.45 + Math.sin(time * 2) * 8, dynTopY - 12 - (time * 20) % 40, 14, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Curved Wooden TNT Barrels with Iron Hoops & Live Flickering Sparking Fuse
+    // Red Sparking TNT Barrels with Lit Animated Fuses
     for (const tnt of f.tnts) {
       if (!tnt.alive) continue;
       ctx.save(); ctx.translate(tnt.x, tnt.y);
@@ -7056,7 +7388,6 @@
         ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
         ctx.beginPath(); ctx.ellipse(0, 0, 19, 21, 0, 0, Math.PI * 2); ctx.fill();
       }
-      // Live flickering sparking fuse tip at (10, -29)
       const spX = 10, spY = -29;
       const spR = (primed ? 9.5 : 6.2) + Math.sin(time * (primed ? 55 : 26) + tnt.x) * 2.2;
       ctx.fillStyle = '#f97316';
@@ -7075,99 +7406,91 @@
       ctx.restore();
     }
 
-    // Expressive Angry Birds-Style Enemy Guards (calm/smug idle · panicked wide eyes & raised arms · dizzy impact!)
+    // Upright Armored Cartoon Castle Guards (standing in castle windows & atop battlements — ZERO spinning!)
     for (let ei = 0; ei < f.enemies.length; ei++) {
       const e = f.enemies[ei];
-      const panicked = !e.knocked && (e.panic || 0) > 0.28;
-      const dizzy = e.knocked || (e.dizzy || 0) > 0.25;
-      const bob = e.knocked ? 0 : (panicked ? Math.abs(Math.sin(time * 18 + e.bobPhase)) * -5 : Math.sin(time * 4.2 + e.bobPhase) * 2.5);
+      if (!e.alive) continue;
+      const panicked = (e.panic || 0) > 0.25 || (e.stagger || 0) > 0;
+      const dizzy = (e.dizzy || 0) > 0.35;
+      const bob = panicked ? Math.abs(Math.sin(time * 18 + e.bobPhase)) * -4 : Math.sin(time * 3.8 + e.bobPhase) * 1.8;
       ctx.save();
-      ctx.translate(e.x, e.y + bob); ctx.rotate(e.rot);
+      ctx.translate(e.x, e.y + bob);
+      ctx.rotate(Math.max(-0.175, Math.min(0.175, e.rot || 0)));
 
-      // Tiny waving arms (raised & flailing in panic, or holding tiny pennant calmly!)
+      // Grounded little armored boots
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-7.5, 9, 6, 4.5, 2); ctx.roundRect(1.5, 9, 6, 4.5, 2); ctx.fill(); ctx.stroke();
+
+      // Expressive waving arms (raised in panic when rockets fly near!)
       ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.6; ctx.lineCap = 'round';
-      const armWave = Math.sin(time * (panicked ? 24 : 5) + e.bobPhase);
+      const armWave = Math.sin(time * (panicked ? 22 : 4.5) + e.bobPhase);
       if (panicked || dizzy) {
         ctx.beginPath();
         ctx.moveTo(-8, -2); ctx.lineTo(-15, -13 + armWave * 4);
         ctx.moveTo(8, -2); ctx.lineTo(15, -13 - armWave * 4);
         ctx.stroke();
-        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4; ctx.stroke();
       } else {
         ctx.beginPath();
-        ctx.moveTo(-8, -1); ctx.lineTo(-13, 4 + armWave * 2);
-        ctx.moveTo(8, -1); ctx.lineTo(14, -4 + armWave * 3);
+        ctx.moveTo(-8, -1); ctx.lineTo(-13, 4 + armWave * 1.5);
+        ctx.moveTo(8, -1); ctx.lineTo(13, 3 - armWave * 1.5);
         ctx.stroke();
-        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.4; ctx.stroke();
-        // Tiny waving defender flag on even-indexed calm guards
-        if (ei % 2 === 0) {
-          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.moveTo(14, -4 + armWave * 3); ctx.lineTo(16, -21 + armWave * 3); ctx.stroke();
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath(); ctx.moveTo(16, -21 + armWave * 3); ctx.lineTo(25, -18 + armWave * 2); ctx.lineTo(16, -14 + armWave * 3); ctx.closePath(); ctx.fill();
-        }
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4; ctx.stroke();
       }
 
-      // Rounded armored tunic + belt buckle
-      ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.roundRect(-9.5, -8.5, 19, 21, 7); ctx.fill(); ctx.stroke();
+      // Armored steel-and-crimson castle tunic + belt buckle
+      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.roundRect(-9.5, -8.5, 19, 20, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-5, -6, 10, 14);
       ctx.fillStyle = '#1e293b'; ctx.fillRect(-8.5, 3, 17, 3.5);
       ctx.fillStyle = '#fbbf24'; ctx.fillRect(-2.5, 2.5, 5, 4.5);
 
-      // Shaded expressive round head
+      // Shaded expressive round face
       const faceG = ctx.createRadialGradient(-2.5, -19, 1.5, 0, -17, 10);
       faceG.addColorStop(0, '#ffedd5'); faceG.addColorStop(0.75, '#fed7aa'); faceG.addColorStop(1, '#ea9a66');
       ctx.fillStyle = faceG; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.3;
       ctx.beginPath(); ctx.arc(0, -17, 9.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-      // Glossy rounded steel/crimson helmet with rim & specular shine dot
+      // Glossy rounded steel castle knight helmet with rim & crest spike
       const helmG = ctx.createLinearGradient(-10, -28, 10, -18);
-      helmG.addColorStop(0, '#ef4444'); helmG.addColorStop(0.45, '#991b1b'); helmG.addColorStop(1, '#450a0a');
+      helmG.addColorStop(0, '#cbd5e1'); helmG.addColorStop(0.45, '#64748b'); helmG.addColorStop(1, '#334155');
       ctx.fillStyle = helmG; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.3;
       ctx.beginPath(); ctx.arc(0, -19.5, 10.4, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.fillRect(-11, -20.5, 22, 3.2); ctx.strokeRect(-11, -20.5, 22, 3.2);
-      ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.beginPath(); ctx.ellipse(-3.5, -25, 3.4, 1.7, -0.35, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#475569'; ctx.fillRect(-11.2, -20.5, 22.4, 3.4); ctx.strokeRect(-11.2, -20.5, 22.4, 3.4);
+      ctx.fillStyle = 'rgba(255,255,255,0.58)'; ctx.beginPath(); ctx.ellipse(-3.5, -25, 3.4, 1.7, -0.35, 0, Math.PI * 2); ctx.fill();
 
-      // Reactive Angry Birds-style cartoon eyes, eyebrows & mouth!
+      // Reactive Angry Birds-style eyes tracking the tank / incoming rockets!
+      const pxOff = (e.lookX || -0.75) * 1.4, pyOff = (e.lookY || -0.15) * 1.0;
       if (dizzy) {
-        // Dizzy X / spiral eyes + orbiting stun stars
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.9;
         for (const ex of [-3.6, 3.6]) {
           ctx.beginPath(); ctx.moveTo(ex - 2.2, -16.8); ctx.lineTo(ex + 2.2, -12.6); ctx.moveTo(ex + 2.2, -16.8); ctx.lineTo(ex - 2.2, -12.6); ctx.stroke();
         }
         ctx.beginPath(); ctx.arc(0, -9.8, 2.2, Math.PI, 0); ctx.stroke();
-        // Orbiting yellow stun stars above helmet
         ctx.fillStyle = '#fde047';
         for (let st = 0; st < 2; st++) {
           const sa = time * 8 + st * Math.PI;
-          ctx.beginPath(); ctx.arc(Math.cos(sa) * 10, -32 + Math.sin(sa) * 3, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(Math.cos(sa) * 10, -32 + Math.sin(sa) * 3, 2.4, 0, Math.PI * 2); ctx.fill();
         }
       } else if (panicked) {
-        // HUGE wide panicked eyes tracking incoming missile + raised worried brows + screaming O mouth + sweat drop!
-        const pxOff = (e.lookX || -0.7) * 1.4, pyOff = (e.lookY || -0.2) * 1.1;
         ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(-3.6, -15, 3.3, 0, Math.PI * 2); ctx.arc(3.6, -15, 3.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#0f172a';
         ctx.beginPath(); ctx.arc(-3.6 + pxOff, -15 + pyOff, 1.3, 0, Math.PI * 2); ctx.arc(3.6 + pxOff, -15 + pyOff, 1.3, 0, Math.PI * 2); ctx.fill();
-        // Worried high eyebrows
         ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(-6.5, -18.2); ctx.lineTo(-1.8, -19.6); ctx.moveTo(1.8, -19.6); ctx.lineTo(6.5, -18.2); ctx.stroke();
-        // Open screaming mouth
         ctx.fillStyle = '#7f1d1d'; ctx.beginPath(); ctx.ellipse(0, -10.3, 2.5, 3, 0, 0, Math.PI * 2); ctx.fill();
-        // Blue panic sweat drop
         ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(10.5, -19 + (time * 18) % 6, 2, 0, Math.PI * 2); ctx.fill();
       } else {
-        // Calm/smug Angry Birds eyebrows & eyes
         ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(-3.4, -14.8, 2.5, 0, Math.PI * 2); ctx.arc(3.4, -14.8, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-3.4, -14.8, 2.6, 0, Math.PI * 2); ctx.arc(3.4, -14.8, 2.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-4.1, -14.8, 1.25, 0, Math.PI * 2); ctx.arc(2.7, -14.8, 1.25, 0, Math.PI * 2); ctx.fill();
-        // Smug angled comic eyebrows
-        ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 2.1;
+        ctx.beginPath(); ctx.arc(-3.4 + pxOff * 0.85, -14.8 + pyOff * 0.6, 1.25, 0, Math.PI * 2); ctx.arc(3.4 + pxOff * 0.85, -14.8 + pyOff * 0.6, 1.25, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 2.0;
         ctx.beginPath(); ctx.moveTo(-6.2, -17.5); ctx.lineTo(-1, -16.4); ctx.moveTo(1, -16.4); ctx.lineTo(6.2, -17.5); ctx.stroke();
-        // Confident smirk
         ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(-2.8, -10.8); ctx.quadraticCurveTo(0, -9.2, 3.2, -11.4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-2.6, -10.8); ctx.quadraticCurveTo(0, -9.8, 2.8, -11.2); ctx.stroke();
       }
       ctx.restore();
     }
@@ -7186,11 +7509,12 @@
     // Hexagonal Energy-Grid Boss Shield Dome + Faceted Crystal Generator
     if (f.shield && f.shield.hp > 0) {
       const s = f.shield;
+      const domeH = Math.max(120, (GROUND_Y - dynTopY) * 1.18);
       ctx.save();
       ctx.beginPath();
-      ctx.ellipse(fx + f.w / 2, GROUND_Y, f.w * 0.78, f.h * 1.18, 0, Math.PI, 0);
+      ctx.ellipse(fx + f.w / 2, GROUND_Y, f.w * 0.78, domeH, 0, Math.PI, 0);
       ctx.closePath();
-      const dome = ctx.createRadialGradient(fx + f.w / 2, GROUND_Y - f.h * 0.4, 36, fx + f.w / 2, GROUND_Y - f.h * 0.4, 220);
+      const dome = ctx.createRadialGradient(fx + f.w / 2, GROUND_Y - domeH * 0.35, 36, fx + f.w / 2, GROUND_Y - domeH * 0.35, 220);
       dome.addColorStop(0, 'rgba(56,189,248,0.06)');
       dome.addColorStop(1, s.flash > 0.2 ? 'rgba(255,255,255,0.58)' : 'rgba(56,189,248,0.34)');
       ctx.fillStyle = dome; ctx.fill();
@@ -7198,12 +7522,11 @@
         ctx.save(); ctx.clip();
         ctx.translate(0, -((time * 16) % 24));
         ctx.fillStyle = ART_CACHE.hexPattern;
-        ctx.fillRect(fx - f.w, GROUND_Y - f.h * 1.35, f.w * 3, f.h * 1.5);
+        ctx.fillRect(fx - f.w, GROUND_Y - domeH * 1.25, f.w * 3, domeH * 1.4);
         ctx.restore();
       }
       ctx.strokeStyle = s.flash > 0.2 ? '#ffffff' : '#38bdf8'; ctx.lineWidth = 4.2;
-      ctx.beginPath(); ctx.ellipse(fx + f.w / 2, GROUND_Y, f.w * 0.78, f.h * 1.18, 0, Math.PI, 0); ctx.stroke();
-      // Faceted pulsing crystal emitter at top of shield
+      ctx.beginPath(); ctx.ellipse(fx + f.w / 2, GROUND_Y, f.w * 0.78, domeH, 0, Math.PI, 0); ctx.stroke();
       const cy = s.crystalY + Math.sin(time * 5) * 4;
       const cg = ctx.createLinearGradient(s.crystalX - 14, cy - 20, s.crystalX + 14, cy + 20);
       cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.35, '#7dd3fc'); cg.addColorStop(1, '#0284c7');
@@ -7215,22 +7538,38 @@
       ctx.restore();
     }
 
-    if (screenState !== 'home') {
-      const barW = 206, barH = 18, barX = fx + f.w / 2 - barW / 2, barY = topY - 112;
-      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.beginPath(); ctx.roundRect(barX - 3, barY - 3, barW + 6, barH + 6, 11); ctx.fill();
+    // Dynamically anchored Dark-Sapphire Gold-Bordered HP Bar (tracks surviving castle top — NEVER floats!)
+    if (screenState !== 'home' && f.hp > 0) {
+      const barW = 204, barH = 20, barX = fx + f.w / 2 - barW / 2;
+      const barY = Math.max(76, dynTopY - 96);
+      const trackG = ctx.createLinearGradient(0, barY - 3, 0, barY + barH + 3);
+      trackG.addColorStop(0, '#132b5e'); trackG.addColorStop(1, '#071128');
+      ctx.fillStyle = trackG;
+      ctx.strokeStyle = '#f5be3d'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(barX - 3, barY - 3, barW + 6, barH + 6, 12); ctx.fill(); ctx.stroke();
+
       const hpg = ctx.createLinearGradient(barX, barY, barX + barW, barY);
       if (hpRatio > 0.5) { hpg.addColorStop(0, '#22c55e'); hpg.addColorStop(1, '#84cc16'); }
       else if (hpRatio > 0.25) { hpg.addColorStop(0, '#f59e0b'); hpg.addColorStop(1, '#fbbf24'); }
       else { hpg.addColorStop(0, '#ef4444'); hpg.addColorStop(1, '#f97316'); }
       ctx.fillStyle = hpg;
-      if (hpRatio > 0) { ctx.beginPath(); ctx.roundRect(barX, barY, barW * hpRatio, barH, 9); ctx.fill(); }
-      ctx.fillStyle = '#fff'; ctx.font = '900 12px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(`HP ${Math.ceil(f.hp)} / ${f.maxHp}`, barX + barW / 2, barY + barH / 2 + 0.5);
+      if (hpRatio > 0) {
+        ctx.beginPath(); ctx.roundRect(barX, barY, Math.max(8, barW * hpRatio), barH, 9); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.beginPath(); ctx.roundRect(barX + 3, barY + 2, Math.max(2, barW * hpRatio - 6), 5, 4); ctx.fill();
+      }
+      ctx.font = '900 12px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3; ctx.strokeStyle = '#050c1f';
+      const hpTxt = `HP ${Math.ceil(f.hp)} / ${f.maxHp}`;
+      ctx.strokeText(hpTxt, barX + barW / 2, barY + barH / 2 + 0.5);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(hpTxt, barX + barW / 2, barY + barH / 2 + 0.5);
 
       if (f.shield && f.shield.hp > 0) {
         const sr = f.shield.hp / f.shield.maxHp;
-        ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.beginPath(); ctx.roundRect(barX - 2, barY - 16, barW + 4, 10, 6); ctx.fill();
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(barX, barY - 14, barW * sr, 6, 4); ctx.fill();
+        ctx.fillStyle = 'rgba(9, 22, 54, 0.92)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(barX - 2, barY - 15, barW + 4, 10, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(barX, barY - 13, Math.max(4, barW * sr), 6, 4); ctx.fill();
       }
     }
     ctx.restore();
@@ -7908,7 +8247,7 @@ btnFury.onclick = () => {
 </div>
 <script>
 (function() {
-  const APP_VERSION = '1.0.13';
+  const APP_VERSION = '1.0.14';
   const VERSION_URL = 'https://mpsjayathilaka.github.io/tank-x10-blast/version.json';
 
   function isNewer(remote, local) {
